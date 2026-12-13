@@ -1,0 +1,58 @@
+include = ["../ruleset.toml", "../monsters.toml"]
+map = "bog"
+
+[ruleset]
+name = "The Bog"
+description = "Campaign 4: slimes out of the reeds, grunts behind them."
+
+[match]
+mode = "pvm"
+player_count = 2
+round_time = 0
+pickup_interval = 600
+stage_intermission = 200
+stage_heal = 25
+stage_revive = true
+# One hit ends you. A fallen partner is back when the stage is cleared,
+# and everyone down starts the mission again, at once.
+stage_retry = "mission"
+
+# No swords and no quiver refill: spent arrows lie where they land to be
+# picked back up, at most three on the ground, and a dash catches one flying.
+[players]
+bow_regen = 0
+
+# Stage 1: slimes hop in from the reeds; they are slow but hit hard.
+[[stages]]
+
+[[stages.waves]]
+spawns = [
+  { monster = "slime", count = 3, delay = 60, interval = 60, per_player = 1, at = "reeds" },
+]
+
+# Stage 2: slimes and grunts together.
+[[stages]]
+max_alive = 8
+
+[[stages.waves]]
+spawns = [
+  { monster = "slime", count = 3, delay = 30, interval = 45, per_player = 1, at = "reeds" },
+  { monster = "grunt", count = 3, delay = 90, interval = 45, per_player = 1, at = "reeds" },
+]
+
+# Stage 3: the bog empties.
+[[stages]]
+max_alive = 10
+
+[[stages.waves]]
+spawns = [
+  { monster = "slime", count = 5, delay = 30, interval = 30, per_player = 2, at = "reeds" },
+]
+
+[[stages.waves]]
+trigger = "remaining"
+alive = 2
+spawns = [
+  { monster = "grunt", count = 4, delay = 0, interval = 25, per_player = 1, at = "reeds" },
+  { monster = "wolf", count = 2, delay = 60, interval = 30, at = "reeds" },
+]

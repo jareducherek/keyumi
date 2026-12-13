@@ -1,0 +1,71 @@
+# Build trees: build/ (Ninja), build-*/ (sanitizer and release builds), and
+# whatever an IDE makes. scikit-build-core builds under build/skbuild.
+build/
+Build/
+build-*/
+out/
+cmake-build-*/
+CMakeUserPresets.json
+compile_commands.json
+Testing/
+.cache/
+*.log
+*.tmp
+*.bak
+
+# Compiled objects, libraries and programs, should a build land in the tree
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.app
+*.pdb
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Training runs, and what the training tools write by default: moments under
+# runs/moments, scorecards in runs/scorecards.jsonl.
+runs/
+checkpoints/
+*.kmlp
+*.zip
+# The shipped bots are the exception: the client plays these.
+!bots/**/*.kmlp
+# The solo champion's checkpoint, 40 MB, for the lab to carry on; it stays local.
+bots/solo/champion.pt
+
+# The client's live tuning (F2), saved beside the settings file; a copy in
+# config/ is a local sandbox override.
+config/tuning.toml
+tuning.toml
+
+# Client output: --screenshot captures, recorded replays, crash logs
+shot_*.png
+replays/
+crash.log
+
+# Coding-agent instructions and skills, kept local
+AGENTS.md
+.cursor/
+
+# Editors and the OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# FetchContent downloads, when CI (or anyone) keeps them outside the build
+.fetchcontent/

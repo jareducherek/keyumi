@@ -1,0 +1,156 @@
+# What every sound in the game plays: which file, at what pitch, and how loud.
+#
+# This is the client's alone. The simulation never reads it, so changing it
+# changes no ruleset hash and breaks no replay; config/monsters.toml is the
+# wrong place for a sound.
+#
+# A sound is a file under assets/, or a table with the file and a pitch and
+# gain to play it at:
+#     parry = "sfx/parry.wav"
+#     jump = { file = "sfx/jump.wav", pitch = 0.85, gain = 0.15 }
+# An empty file, "", is silence. Pitch is a playback rate (0.5 an octave
+# down); gain runs from 0 to 1. The game adds its own small random spread to
+# both on every play, and shapes some by what happened (a harder draw, a
+# bigger hit). Every file and this file itself are optional: a sound that is
+# missing is silent, and without this file the game falls back to the same
+# choices built in.
+#
+# The placeholder effects are all leveled to the same loudness (see
+# tools/gen_placeholder_sfx.py), so the gains below are the whole mix: what
+# matters (hits, parries, deaths) near 1, the routine (shots, steps, hops)
+# well under it, and the interface softest.
+
+# ---- What each event in a match plays --------------------------------------
+# The names are the simulation's effect events (FxKind in game_state.hpp).
+[events]
+arrow_fired = { file = "sfx/arrow_fire.wav", gain = 0.6 }
+arrow_hit = { file = "sfx/arrow_hit.wav", gain = 1.0 }
+arrow_broke = { file = "sfx/arrow_break.wav", gain = 0.5 }
+wall_bounce = { file = "sfx/bounce.wav", gain = 0.5 }
+sword_swing = { file = "sfx/swing.wav", gain = 0.55 }
+sword_hit = { file = "sfx/sword_hit.wav", gain = 1.0 }
+parry = { file = "sfx/parry.wav", gain = 0.85 }
+dash = { file = "sfx/dash.wav", gain = 0.6 }
+explosion = { file = "sfx/explosion.wav", gain = 1.0 }
+pickup_spawned = { file = "sfx/pickup_spawn.wav", gain = 0.6 }
+pickup_taken = { file = "sfx/pickup.wav", gain = 0.8 }
+death = { file = "sfx/death.wav", gain = 1.0 }
+jump = { file = "sfx/jump.wav", gain = 0.4 }
+land = { file = "sfx/land.wav", gain = 0.35 }
+monster_spawned = { file = "sfx/monster_spawn.wav", gain = 0.45 }
+monster_windup = { file = "sfx/monster_windup.wav", gain = 0.6 }
+monster_strike = { file = "sfx/monster_strike.wav", gain = 0.8 }
+# The stage_cleared stinger in [stingers] marks this one.
+stage_cleared = ""
+stage_started = { file = "sfx/stage_start.wav", gain = 0.7 }
+world_changed = { file = "sfx/world_shift.wav", gain = 0.8 }
+arrow_stuck = { file = "sfx/arrow_stick.wav", gain = 0.5 }
+arrow_collected = { file = "sfx/arrow_collect.wav", gain = 0.55 }
+arrow_caught = { file = "sfx/arrow_catch.wav", gain = 0.8 }
+stomp = { file = "sfx/stomp.wav", gain = 0.85 }
+shield_broke = { file = "sfx/shield_pop.wav", gain = 0.85 }
+respawn = { file = "sfx/respawn.wav", gain = 0.7 }
+arrow_clash = { file = "sfx/arrow_clash.wav", gain = 0.7 }
+dash_jump = { file = "sfx/dash_jump.wav", gain = 0.6 }
+monster_hurt = { file = "sfx/monster_hurt.wav", gain = 0.55 }
+monster_dazed = { file = "sfx/monster_dazed.wav", gain = 0.7 }
+head_clash = { file = "sfx/bounce.wav", gain = 0.85 }
+
+# ---- An event a monster made: over [events] -----------------------------------
+# A monster's hops and landings are background, and its death routine next to
+# a player's.
+[monster]
+jump = { file = "sfx/jump.wav", pitch = 0.85, gain = 0.15 }
+land = { file = "sfx/land.wav", pitch = 0.75, gain = 0.15 }
+death = { file = "sfx/monster_death.wav", gain = 0.55 }
+
+# ---- An event one kind made: over [monster] and [events] ----------------------
+# Named as in config/monsters.toml. Bigger kinds play louder and lower; the
+# ones that come in swarms, softer.
+[monster.grunt]
+monster_windup = { file = "sfx/grunt_growl.wav", gain = 0.5 }
+
+[monster.archer]
+monster_windup = { file = "sfx/archer_draw.wav", gain = 0.5 }
+arrow_fired = { file = "sfx/arrow_fire.wav", pitch = 1.1, gain = 0.45 }
+
+[monster.bat]
+monster_spawned = { file = "sfx/bat_flutter.wav", gain = 0.35 }
+monster_windup = { file = "sfx/bat_screech.wav", gain = 0.4 }
+death = { file = "sfx/bat_death.wav", gain = 0.4 }
+
+[monster.brute]
+monster_windup = { file = "sfx/brute_roar.wav", gain = 0.8 }
+monster_strike = { file = "sfx/heavy_slam.wav", gain = 1.0 }
+monster_hurt = { file = "sfx/brute_hurt.wav", gain = 0.8 }
+death = { file = "sfx/brute_death.wav", gain = 0.85 }
+
+[monster.imp]
+monster_windup = { file = "sfx/imp_cackle.wav", gain = 0.5 }
+arrow_fired = { file = "sfx/firebolt.wav", gain = 0.5 }
+death = { file = "sfx/imp_pop.wav", gain = 0.5 }
+
+[monster.slime]
+monster_windup = { file = "sfx/slime_gurgle.wav", gain = 0.45 }
+jump = { file = "sfx/slime_hop.wav", gain = 0.25 }
+land = { file = "sfx/slime_squish.wav", gain = 0.25 }
+monster_hurt = { file = "sfx/slime_squish.wav", pitch = 1.3, gain = 0.5 }
+death = { file = "sfx/slime_splat.wav", gain = 0.55 }
+
+[monster.wolf]
+monster_windup = { file = "sfx/wolf_snarl.wav", gain = 0.55 }
+monster_strike = { file = "sfx/wolf_bite.wav", gain = 0.8 }
+death = { file = "sfx/wolf_yelp.wav", gain = 0.5 }
+
+[monster.totem]
+monster_windup = { file = "sfx/totem_hum.wav", gain = 0.55 }
+arrow_fired = { file = "sfx/totem_volley.wav", gain = 0.5 }
+monster_hurt = { file = "sfx/stone_hit.wav", gain = 0.7 }
+death = { file = "sfx/stone_crumble.wav", gain = 0.7 }
+
+[monster.shaman]
+monster_windup = { file = "sfx/shaman_cast.wav", gain = 0.6 }
+arrow_fired = { file = "sfx/firebolt.wav", pitch = 0.9, gain = 0.5 }
+death = { file = "sfx/shaman_death.wav", gain = 0.6 }
+
+[monster.warlord]
+monster_windup = { file = "sfx/warlord_roar.wav", gain = 0.9 }
+monster_strike = { file = "sfx/heavy_slam.wav", pitch = 0.85, gain = 1.0 }
+monster_hurt = { file = "sfx/brute_hurt.wav", pitch = 0.8, gain = 0.85 }
+monster_dazed = { file = "sfx/heavy_slam.wav", pitch = 1.2, gain = 0.8 }
+death = { file = "sfx/warlord_death.wav", gain = 1.0 }
+
+[monster.target]
+death = { file = "sfx/target_break.wav", gain = 0.6 }
+
+# ---- What the client hears in the state, with no event of its own -------------
+# dry_fire: the bow loosed with an empty quiver. wall_slide: loops while
+# anyone slides down a wall.
+[client]
+dry_fire = { file = "sfx/dry_fire.wav", gain = 0.45 }
+wall_slide = { file = "sfx/wall_slide.wav", gain = 0.3 }
+
+# ---- The menus and panels ---------------------------------------------------------
+[ui]
+move = { file = "sfx/ui_move.wav", gain = 0.35 }
+confirm = { file = "sfx/ui_confirm.wav", gain = 0.5 }
+back = { file = "sfx/ui_back.wav", gain = 0.5 }
+unlock = { file = "sfx/unlock.wav", gain = 0.85 }
+
+# ---- Music: loops, crossfaded as the scene changes ----------------------------------
+# The menu theme on every menu, the match theme in play and in replays, and
+# the boss theme from the stage a rival comes in on, or the first stage that
+# brings in one of `bosses` (monster kinds).
+[music]
+menu = "music/menu.wav"
+match = "music/match.wav"
+boss = "music/boss.wav"
+bosses = ["warlord"]
+
+# ---- Stingers: short phrases over the music, which ducks under them -----------------
+[stingers]
+countdown = "music/countdown.wav"
+round_won = "music/round_won.wav"
+match_won = "music/match_won.wav"
+stage_cleared = "music/stage_cleared.wav"
+defeat = "music/defeat.wav"

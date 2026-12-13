@@ -1,0 +1,35 @@
+[map]
+name = "Pillars trial"
+description = "The standard arena with eight targets hung where they take some getting to: over the high ledges, under the block, in the alcoves, and in the side seams."
+tags = ["platforming", "wrapping", "pvm", "trials"]
+players = [1, 1]
+symmetry = ["mirror_x"]
+
+[arena]
+wrap = { x = true, y = true }
+
+[gravity]
+player = 32
+arrow = 8
+
+# Pillars, with a target at each letter, one to a group (a map has at most
+# eight) so each line of the trial puts its target on its own spot.
+[tiles]
+monsters = { a = "t1", b = "t2", c = "t3", d = "t4", e = "t5", f = "t6", g = "t7", h = "t8" }
+rows = """
+###....######....###
+#..................#
+#...a..........b...#
+#...---......---...#
+....................
+........####........
+###......cd......###
+#e................f#
+#......------......#
+#..................#
+g..................h
+###..............###
+###1............2###
+#####..######..#####
+###....######....###
+"""

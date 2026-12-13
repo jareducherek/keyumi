@@ -1,0 +1,9 @@
+# LeakSanitizer suppressions for the sanitizer build in CI
+# (LSAN_OPTIONS=suppressions=tests/sanitizers/lsan.supp). Keyumi's own code
+# should never need a line here: add one only for a leak in a library that
+# Keyumi cannot fix, with the reason beside it, as
+#
+#   leak:function_or_library_name
+#
+# Leak checking runs on Linux only; LeakSanitizer does not run on macOS on
+# Apple silicon.

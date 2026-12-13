@@ -1,0 +1,61 @@
+# How a map looks: a map names one with `theme = "NAME"` under [map], and a
+# map without one, or naming one not here, gets the standard one. A theme
+# changes only what is drawn, never how the level plays.
+#
+# Colours are "#rrggbb", used where a tile is missing:
+#   backdrop   around the arena
+#   floor      the arena behind everything, under its grid
+#   grid       one line a world unit, a scale for the eye
+#   wall       wall fill
+#   edge       wall outlines and solid arena edges
+#   ledge      one-way ledges
+#
+# Tiles, written by tools/gen_sprites.py at 14 pixels a unit, replace the
+# colours when they exist under sprites/themes/NAME/: back.png behind the
+# arena from its top left (every back_tile units, its own width at 14 pixels
+# a unit unless set), wall.png inside each block (wall_tile, 1; square
+# variants side by side, one picked for each tile by where it is), top.png
+# along a block's top wherever it is open to the sky (top_tile, 1), side.png,
+# bottom.png, and corner.png where a block meets the air, and ledge.png for
+# one-way ledges (ledge_tile, 1). The client picks up a new or changed one
+# while it runs.
+
+[standard]
+backdrop = "#12141a"
+floor = "#1c202a"
+grid = "#262b38"
+wall = "#3a4052"
+edge = "#485268"
+ledge = "#96a0b9"
+
+[forest]
+backdrop = "#0d130f"
+floor = "#1d2a1c"
+grid = "#253523"
+wall = "#3a2a22"
+edge = "#5a9a3e"
+ledge = "#a08a5c"
+
+[dungeon]
+backdrop = "#100e12"
+floor = "#24202a"
+grid = "#2d2834"
+wall = "#4a4250"
+edge = "#6a5f72"
+ledge = "#a89880"
+
+[ice]
+backdrop = "#0c121a"
+floor = "#1e2d3c"
+grid = "#283a4c"
+wall = "#5c7f9c"
+edge = "#9cc4e0"
+ledge = "#c8e4f4"
+
+[lava]
+backdrop = "#140c0a"
+floor = "#2a1814"
+grid = "#361e18"
+wall = "#3c2a26"
+edge = "#c8502a"
+ledge = "#e0a050"

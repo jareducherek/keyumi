@@ -1,0 +1,31 @@
+[map]
+name = "Glade"
+description = "A clearing in the wood: open ground with branches to climb, gaps in the ground that drop you in from the treetops, and the way in from the east. The first campaign mission."
+tags = ["platforming", "pvm", "campaign", "wrapping"]
+players = [1, 2]
+symmetry = []
+theme = "forest"
+
+[arena]
+wrap = { x = true, y = true }
+
+[tiles]
+monsters = { e = "east" }
+rows = """
+####....########....####
+........................
+.....................e..
+.....------......------.
+........................
+........................
+...-----......-----.....
+........................
+.....................e..
+........------.....----.
+........................
+........................
+...-----.......#####....
+........................
+.1.2.................e..
+####....########....####
+"""

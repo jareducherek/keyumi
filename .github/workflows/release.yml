@@ -1,0 +1,91 @@
+# A release: push a tag named for the VERSION file (v0.2.0 for 0.2.0) and
+# this builds and tests the game for macOS and Linux, packages each, and
+# attaches the zips to a draft GitHub release for a person to look over and
+# publish. Windows joins once its build has been brought up (docs/reference.md).
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: package (${{ matrix.os }})
+    strategy:
+      fail-fast: true
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: The tag names this version
+        shell: bash
+        run: |
+          version="$(head -n1 VERSION)"
+          if [ "${GITHUB_REF_NAME#v}" != "$version" ]; then
+            echo "::error::the tag $GITHUB_REF_NAME does not match VERSION ($version)"
+            exit 1
+          fi
+
+      - name: Linux packages
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libgl1-mesa-dev
+      - name: macOS packages
+        if: runner.os == 'macOS'
+        run: brew install ninja
+
+      # raylib is always built here, for the oldest system the package claims:
+      # macOS 11 on a Mac.
+      - name: Configure
+        shell: bash
+        run: |
+          options=(-G Ninja -DCMAKE_BUILD_TYPE=Release -DKEYUMI_WERROR=ON -DKEYUMI_SYSTEM_RAYLIB=OFF)
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            options+=(-DCMAKE_OSX_DEPLOYMENT_TARGET=11.0)
+          fi
+          cmake -S . -B build "${options[@]}"
+      - name: Build
+        run: cmake --build build --parallel
+      - name: Test
+        run: ctest --test-dir build --output-on-failure --parallel 4
+      - name: The game runs on macOS 11
+        if: runner.os == 'macOS'
+        run: |
+          minos="$(otool -l build/keyumi_client | awk '/minos/ { print $2; exit }')"
+          if [ "$minos" != "11.0" ]; then
+            echo "::error::keyumi_client is built for macOS $minos, not 11.0"
+            exit 1
+          fi
+      - name: Package
+        run: cmake --build build --target package_game
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package-${{ runner.os }}
+          path: build/dist/*.zip
+          if-no-files-found: error
+
+  release:
+    needs: package
+    runs-on: ubuntu-latest
+    # The one step that writes: it makes the release.
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          pattern: package-*
+          merge-multiple: true
+      - name: Draft the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" dist/*.zip
+          --repo "$GITHUB_REPOSITORY" --title "Keyumi ${GITHUB_REF_NAME#v}"
+          --generate-notes --draft --verify-tag

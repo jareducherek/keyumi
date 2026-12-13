@@ -1,0 +1,341 @@
+# Bestiary: the monster kinds and abilities PvM modes draw on. A mode
+# includes this file and then lays out its own stages.
+#
+# A monster is data. It has a hitbox (circle, box, or capsule), a locomotion
+# style (walk, hover, hop, still), a brain preset that decides how it fights
+# (brute, skirmisher, swarm, sniper, turret, support), how a hit it lives
+# through rocks it (stagger, knockback, armor), how fast it turns
+# (turn_time), and up to four abilities. An ability is one of five types -
+# melee, projectile, lunge, slam, summon - with its own range band and frame
+# data; a lunge goes straight, along the ground, or as a leap. A new monster
+# is a new section; nothing about it needs code.
+
+# ---- Abilities -------------------------------------------------------------
+
+# A quick swipe in front.
+[ability.claw]
+type = "melee"
+range_max = 0.8
+reach = 0.9
+arc = 140
+damage = 12
+startup = 22
+active = 5
+recovery = 14
+cooldown = 35
+
+# A small, fast nip.
+[ability.bite]
+type = "melee"
+range_max = 0.5
+reach = 0.6
+arc = 100
+damage = 6
+startup = 16
+active = 4
+recovery = 8
+cooldown = 24
+
+# A huge, slow sweep that is easy to see coming.
+[ability.cleave]
+type = "melee"
+range_max = 1.3
+reach = 1.6
+arc = 180
+damage = 30
+startup = 34
+active = 6
+recovery = 24
+cooldown = 70
+
+# Everything around the body, on a long fuse.
+[ability.ground_slam]
+type = "slam"
+range_max = 1.2
+reach = 1.8
+damage = 25
+startup = 42
+active = 4
+recovery = 30
+cooldown = 150
+
+# A slime landing on you.
+[ability.splat]
+type = "slam"
+range_max = 0.6
+reach = 0.7
+damage = 10
+startup = 20
+active = 3
+recovery = 16
+cooldown = 50
+
+# A single aimed shot that follows the target through the windup.
+[ability.arrow]
+type = "projectile"
+range_min = 3
+range_max = 13
+speed = 18
+damage = 10
+startup = 30
+active = 0
+recovery = 16
+cooldown = 75
+track = true
+
+# A slower magic bolt at middle range. Its aim latches when the windup
+# starts, so a player who sees the glow and moves is not where it lands.
+[ability.firebolt]
+type = "projectile"
+range_min = 1.5
+range_max = 10
+speed = 14
+damage = 12
+startup = 28
+active = 0
+recovery = 12
+cooldown = 60
+
+# A fan of five shots: step between them or take one.
+[ability.volley]
+type = "projectile"
+range_min = 1
+range_max = 10
+count = 5
+spread = 14
+speed = 12
+damage = 8
+startup = 40
+active = 0
+recovery = 24
+cooldown = 110
+
+# A leap at the target in an arc, hitting whatever it comes down on. Its
+# landing ends it, and a wall in the way stops it short.
+[ability.pounce]
+type = "lunge"
+lunge = "leap"
+range_min = 1.5
+range_max = 6
+speed = 19
+damage = 18
+startup = 26
+active = 14
+recovery = 22
+cooldown = 90
+wall_stun = 20
+
+# Calls in a pair of bats, up to four at a time.
+[ability.call_bats]
+type = "summon"
+summon = "bat"
+count = 2
+summon_cap = 4
+range_max = 14
+startup = 45
+active = 0
+recovery = 20
+cooldown = 240
+
+# A charge along the floor, wound up for over half a second so it can be
+# jumped or met. Only at a target on its own level, and one that runs into a
+# wall leaves the charger dazed for a second: bait it.
+[ability.charge]
+type = "lunge"
+lunge = "ground"
+range_min = 2.5
+range_max = 9
+speed = 17
+damage = 30
+startup = 36
+active = 18
+recovery = 30
+cooldown = 150
+wall_stun = 60
+
+# A roar that calls two grunts to the fight, up to three at a time.
+[ability.war_cry]
+type = "summon"
+summon = "grunt"
+count = 2
+summon_cap = 3
+range_max = 20
+startup = 50
+active = 0
+recovery = 24
+cooldown = 360
+
+# ---- Monsters ----------------------------------------------------------------
+#
+# Under one-hit rules most kinds die to one hit (`hits = 1`), whatever its
+# damage; bosses take a few, shown over them as pips.
+
+# The baseline: walks in and claws.
+[monster.grunt]
+hitbox = "circle"
+radius = 0.5
+hp = 45
+hits = 1
+locomotion = "walk"
+move_speed = 4.5
+brain = "brute"
+turn_time = 10
+abilities = ["claw"]
+
+# Keeps its distance with a clear line, and bites back if cornered.
+
+[monster.archer]
+hitbox = "capsule"
+radius = 0.35
+half_height = 0.3
+hp = 30
+hits = 1
+locomotion = "walk"
+move_speed = 3.5
+brain = "sniper"
+turn_time = 8
+abilities = ["arrow", "bite"]
+
+# Small, fast, and never alone: bats surround the target.
+
+[monster.bat]
+hitbox = "circle"
+radius = 0.3
+hp = 14
+hits = 1
+locomotion = "hover"
+move_speed = 6.5
+move_accel = 40
+brain = "swarm"
+abilities = ["bite"]
+
+# Slow and wide. Telegraphs everything, and everything hurts.
+
+[monster.brute]
+hitbox = "box"
+radius = 0.15
+half_width = 0.7
+half_height = 0.7
+hp = 180
+hits = 3
+locomotion = "walk"
+move_speed = 2.6
+move_accel = 12
+brain = "brute"
+turn_time = 24
+abilities = ["cleave", "ground_slam"]
+# Too big to stomp: it throws you off.
+stomp = "bounce"
+# A hit rocks it back and cuts off a swing, but not one it has begun winding up.
+stagger = 18
+knockback = 5
+armor = "startup"
+
+# Darts in with fire, backs off while it reloads, and flees when hurt.
+
+[monster.imp]
+hitbox = "circle"
+radius = 0.4
+hp = 35
+hits = 1
+locomotion = "hover"
+move_speed = 5.5
+brain = "skirmisher"
+flee_health = 0.3
+turn_time = 6
+abilities = ["firebolt", "claw"]
+
+# Bounds forward and lands on you. Touching it stings too. Each bound is short
+# and low, and it sits a while between them, long enough to land on.
+
+[monster.slime]
+hitbox = "capsule"
+radius = 0.4
+half_width = 0.3
+hp = 50
+hits = 1
+contact_damage = 6
+locomotion = "hop"
+move_speed = 4.5
+jump_speed = 8
+hop_interval = 80
+brain = "brute"
+turn_time = 16
+abilities = ["splat"]
+
+# Hunts in packs and leaps from range.
+
+[monster.wolf]
+hitbox = "capsule"
+radius = 0.35
+half_width = 0.35
+hp = 40
+hits = 1
+locomotion = "walk"
+move_speed = 6
+move_accel = 40
+brain = "swarm"
+turn_time = 6
+abilities = ["pounce", "bite"]
+
+# Never moves. Fans out volleys at anyone in range.
+
+[monster.totem]
+hitbox = "box"
+half_width = 0.45
+half_height = 0.8
+radius = 0.05
+hp = 120
+hits = 2
+locomotion = "still"
+brain = "turret"
+turn_time = 14
+abilities = ["volley"]
+# Carved stone: landing on it is only landing.
+stomp = "bounce"
+
+# Hangs back behind its allies, calling bats and throwing fire.
+
+[monster.shaman]
+hitbox = "circle"
+radius = 0.45
+hp = 60
+hits = 1
+locomotion = "walk"
+move_speed = 3.2
+brain = "support"
+preferred_range = 7
+flee_health = 0.4
+turn_time = 10
+abilities = ["call_bats", "firebolt"]
+
+# The finale: a crowned ogre chieftain in iron. Six hits to bring down, too big
+# to stomp, and every move a long wind-up: a sweep, a slam, a charge, and a roar
+# that calls in grunts.
+[monster.warlord]
+hitbox = "box"
+radius = 0.15
+half_width = 0.8
+half_height = 0.9
+hp = 300
+hits = 6
+locomotion = "walk"
+move_speed = 2.8
+move_accel = 12
+brain = "brute"
+turn_time = 28
+abilities = ["cleave", "ground_slam", "charge", "war_cry"]
+stomp = "bounce"
+# It barely gives ground and nothing stops it, except a wall it charges into.
+knockback = 3
+
+# Trials: a straw target on a stake that hangs where it is put, does nothing,
+# and breaks to anything.
+[monster.target]
+hitbox = "circle"
+radius = 0.4
+hp = 1
+hits = 1
+locomotion = "still"
+brain = "turret"
+abilities = []

@@ -1,0 +1,54 @@
+# Fixture for tests/cpp/test_ladder.cpp, written by keyumi.training.build_ladder.write_ladder
+# (tests/python/test_tools.py checks the writer still writes exactly this).
+
+ruleset_hash = 0x0123456789abcdef
+observation_size = 493
+
+[tier]
+name = Novice
+elo = 1123
+kind = scripted
+skill = 0
+ruleset_hash = 0x0123456789abcdef
+
+[tier]
+name = Adept
+elo = 1500
+kind = scripted
+skill = 0.6
+ruleset_hash = 0x0123456789abcdef
+
+[tier]
+name = Mythic
+elo = 1991
+kind = mlp
+path = mythic.kmlp
+source = runs/duel/policy-40000000.kmlp
+temperature = 0.5
+lobby_path = mythic-lobby.kmlp
+lobby_source = runs/lobby/policy-5000000.kmlp
+lobby_wins = 0.250
+monsters_path = mythic-partner.kmlp
+partner_source = runs/partner/policy-40000000.kmlp
+partner_wins = 0.400
+solo_path = mythic-solo.kmlp
+solo_source = runs/solo/policy-25000000.kmlp
+solo_score = 41.5
+ruleset_hash = 0x0123456789abcdef
+
+[tier]
+name = Champion
+elo = 1810
+kind = mlp
+path = champion.kmlp
+source = runs/duel/policy-20000000.kmlp
+lobby_path = champion-lobby.kmlp
+lobby_source = runs/lobby/policy-40000000.kmlp
+lobby_wins = 0.500
+monsters_path = champion-partner.kmlp
+partner_source = runs/partner/policy-40000000.kmlp
+partner_wins = 0.400
+solo_path = champion-solo.kmlp
+solo_source = runs/solo/policy-25000000.kmlp
+solo_score = 41.5
+ruleset_hash = 0x0123456789abcdef

@@ -1,0 +1,31 @@
+[map]
+name = "The Throne"
+description = "The warlord's hall: a dais high in the middle, shelves up both walls, doors on every side for his guard, and gaps in the floor."
+tags = ["platforming", "pvm", "campaign", "wrapping"]
+players = [1, 2]
+symmetry = ["mirror_x"]
+theme = "lava"
+
+[arena]
+wrap = { x = true, y = true }
+
+[tiles]
+monsters = { d = "dais", o = "door", f = "flank", r = "rear" }
+rows = """
+#####....#######....#####
+.........................
+............d............
+.r.......#######.......r.
+.---.................---.
+.........................
+.......----...----.......
+.........................
+.o.....................o.
+###...................###
+.........................
+.........................
+...----...........----...
+.........................
+.f........1...2........f.
+#####....#######....#####
+"""

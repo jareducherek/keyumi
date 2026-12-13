@@ -1,0 +1,7 @@
+include = ["../ruleset.toml"]
+map = "drawbridge"
+
+[ruleset]
+name = "Drawbridge"
+description = "A duel across a bottomless chasm, where the bridges slide every six seconds."
+listed = false

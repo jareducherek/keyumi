@@ -1,0 +1,29 @@
+[map]
+name = "Pillar Court"
+description = "The pillars arena for co-op: the players start together on the middle ledge and monsters come in through both sides, the roof, and the gaps in the floor."
+tags = ["platforming", "wrapping", "pvm"]
+players = [1, 2]
+symmetry = ["mirror_x"]
+
+[arena]
+wrap = { x = true, y = true }
+
+[tiles]
+monsters = { w = "west", e = "east", n = "north", s = "south" }
+rows = """
+###....######....###
+#........nn........#
+#..................#
+#...---......---...#
+.w................e.
+........####........
+###..............###
+#.......1..2.......#
+#......------......#
+#..................#
+.w................e.
+###..............###
+###..............###
+#####..######..#####
+###.s..######..s.###
+"""

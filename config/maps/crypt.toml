@@ -1,0 +1,31 @@
+[map]
+name = "Crypt"
+description = "A vault of tombs, shelves at either end, imps drifting over the dead, and gaps in the floor into the dark."
+tags = ["platforming", "pvm", "campaign", "wrapping"]
+players = [1, 2]
+symmetry = ["mirror_x"]
+theme = "dungeon"
+
+[arena]
+wrap = { x = true, y = true }
+
+[tiles]
+monsters = { w = "west", e = "east" }
+rows = """
+####....########....####
+........................
+.w....................e.
+####................####
+........................
+.........######.........
+........................
+........................
+.w..---..........---..e.
+###..................###
+........................
+...---............---...
+........................
+...1...##......##...2...
+.w.....##......##.....e.
+####....########....####
+"""

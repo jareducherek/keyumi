@@ -1,0 +1,66 @@
+include = ["../ruleset.toml", "../monsters.toml"]
+map = "glacier_loop"
+
+[ruleset]
+name = "Glacier Loop"
+description = "Campaign 10: every edge wraps. Wolves come around from behind; so can your arrows."
+
+[match]
+mode = "pvm"
+round_time = 0
+pickup_interval = 540
+stage_intermission = 200
+stage_heal = 25
+stage_revive = true
+# One hit ends you. A fallen partner is back when the stage is cleared,
+# and everyone down starts the mission again, at once.
+stage_retry = "mission"
+# The last stage ends with a rival: a frost archer, who plays the whole kit as you
+# do and comes in two seconds into it. The stage is not cleared while it
+# stands. Its seat is the last; alone, it is the second. Its arrows come off the walls.
+player_count = 3
+rival_count = 1
+rival_skill = 0.6
+rival_shields = 0
+rival_arrows = "ricochet"
+
+# No swords and no quiver refill: spent arrows lie where they land to be
+# picked back up, at most three on the ground, and a dash catches one flying.
+[players]
+bow_regen = 0
+
+# Stage 1: a wolf pack from the seams.
+[[stages]]
+max_alive = 8
+
+[[stages.waves]]
+spawns = [
+  { monster = "wolf", count = 4, delay = 60, interval = 40, per_player = 1, at = "seam" },
+]
+
+# Stage 2: imps that drift across the edges.
+[[stages]]
+max_alive = 10
+
+[[stages.waves]]
+spawns = [
+  { monster = "imp", count = 2, delay = 30, interval = 60, per_player = 1, at = "seam" },
+  { monster = "wolf", count = 3, delay = 150, interval = 40, per_player = 1, at = "seam" },
+]
+
+# Stage 3: everything loops.
+[[stages]]
+max_alive = 12
+
+[[stages.waves]]
+spawns = [
+  { monster = "wolf", count = 4, delay = 0, interval = 30, per_player = 1, at = "seam" },
+  { monster = "archer", count = 1, delay = 120, interval = 60, at = "seam" },
+]
+
+[[stages.waves]]
+trigger = "remaining"
+alive = 3
+spawns = [
+  { monster = "imp", count = 2, delay = 0, interval = 45, per_player = 1, at = "seam" },
+]

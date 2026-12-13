@@ -1,0 +1,52 @@
+include = ["../ruleset.toml", "../monsters.toml"]
+map = "frost_ledges"
+
+[ruleset]
+name = "Frost Ledges"
+description = "Campaign 9: the first climb. Gravity pulls down here; the ledges are one jump apart."
+
+[match]
+mode = "pvm"
+player_count = 2
+round_time = 0
+pickup_interval = 540
+stage_intermission = 200
+stage_heal = 30
+stage_revive = true
+# One hit ends you. A fallen partner is back when the stage is cleared,
+# and everyone down starts the mission again, at once.
+stage_retry = "mission"
+
+# No swords and no quiver refill: spent arrows lie where they land to be
+# picked back up, at most three on the ground, and a dash catches one flying.
+[players]
+bow_regen = 0
+
+# Stage 1: grunts drop in from the high shelf.
+[[stages]]
+
+[[stages.waves]]
+spawns = [
+  { monster = "grunt", count = 3, delay = 60, interval = 60, per_player = 1, at = "high" },
+]
+
+# Stage 2: bats in the air, wolves on the floor.
+[[stages]]
+max_alive = 9
+
+[[stages.waves]]
+spawns = [
+  { monster = "bat", count = 4, delay = 30, interval = 30, per_player = 1, at = "high" },
+  { monster = "wolf", count = 2, delay = 120, interval = 60, per_player = 1, at = "low" },
+]
+
+# Stage 3: archers on the shelf; climb to them.
+[[stages]]
+max_alive = 10
+
+[[stages.waves]]
+spawns = [
+  { monster = "archer", count = 2, delay = 30, interval = 60, at = "high" },
+  { monster = "grunt", count = 3, delay = 90, interval = 45, per_player = 1, at = "low" },
+  { monster = "bat", count = 3, delay = 200, interval = 30, per_player = 1, at = "high" },
+]

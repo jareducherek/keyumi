@@ -1,0 +1,30 @@
+[map]
+name = "Thornwood"
+description = "A great tree in a clearing that wraps every way: branches climb its trunk to a crown, hedges either side, and gaps under it that drop you in through the canopy."
+tags = ["platforming", "wrapping", "duel"]
+players = [2, 4]
+symmetry = ["mirror_x"]
+theme = "forest"
+
+[arena]
+wrap = { x = true, y = true }
+
+[tiles]
+rows = """
+####....########....####
+#......3........4......#
+#.....----....----.....#
+#......................#
+...........##...........
+..----.....##.....----..
+#..........##..........#
+#......---.##.---......#
+#..........##..........#
+###........##........###
+...........##...........
+#...----...##...----...#
+#......................#
+#..1................2..#
+######..########..######
+####....########....####
+"""

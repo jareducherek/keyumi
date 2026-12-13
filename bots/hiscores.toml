@@ -1,0 +1,381 @@
+# The bots' runs on the trial boards, beside the player's in the game.
+# Written by python -m keyumi.training.trials --hiscores; each is its
+# best of the runs it was given, on these rules (a rules change starts
+# a fresh board, so write this again after one).
+
+[[runs]]
+board = "trials/trial_crossroads"
+title = "Crossroads trial"
+rules = "0x1b910750bdc37090"
+longer = false
+when = "2026-11-20 08:50:27"
+name = "Scripted bot"
+seats = ["scripted:1.0"]
+humans = 0
+outcome = "cleared"
+ticks = 297
+replay = "best-runs/crossroads/scripted-bot.kreplay"
+
+[[runs]]
+board = "trials/trial_crossroads"
+title = "Crossroads trial"
+rules = "0x1b910750bdc37090"
+longer = false
+when = "2026-11-20 08:50:27"
+name = "Speedrunner"
+seats = ["bots/speedrunner.kmlp@t1.0"]
+humans = 0
+outcome = "cleared"
+ticks = 166
+replay = "best-runs/crossroads/speedrunner.kreplay"
+
+[[runs]]
+board = "trials/trial_crossroads"
+title = "Crossroads trial"
+rules = "0x1b910750bdc37090"
+longer = false
+when = "2026-11-20 08:50:27"
+name = "Steady bot"
+seats = ["scripted:0.6"]
+humans = 0
+outcome = "cleared"
+ticks = 299
+replay = "best-runs/crossroads/steady-bot.kreplay"
+
+[[runs]]
+board = "trials/trial_drawbridge"
+title = "Drawbridge trial"
+rules = "0x34b9ce0df0aa2b15"
+longer = false
+when = "2026-11-20 08:50:27"
+name = "Scripted bot"
+seats = ["scripted:1.0"]
+humans = 0
+outcome = "cleared"
+ticks = 369
+replay = "best-runs/drawbridge/scripted-bot.kreplay"
+
+[[runs]]
+board = "trials/trial_drawbridge"
+title = "Drawbridge trial"
+rules = "0x34b9ce0df0aa2b15"
+longer = false
+when = "2026-11-20 08:50:27"
+name = "Speedrunner"
+seats = ["bots/speedrunner.kmlp@t1.0"]
+humans = 0
+outcome = "cleared"
+ticks = 183
+replay = "best-runs/drawbridge/speedrunner.kreplay"
+
+[[runs]]
+board = "trials/trial_drawbridge"
+title = "Drawbridge trial"
+rules = "0x34b9ce0df0aa2b15"
+longer = false
+when = "2026-11-20 08:50:27"
+name = "Steady bot"
+seats = ["scripted:0.6"]
+humans = 0
+outcome = "cleared"
+ticks = 363
+replay = "best-runs/drawbridge/steady-bot.kreplay"
+
+[[runs]]
+board = "trials/trial_ledges"
+title = "Ledges trial"
+rules = "0xf3455720e68df2d5"
+longer = false
+when = "2026-11-20 08:50:27"
+name = "Scripted bot"
+seats = ["scripted:1.0"]
+humans = 0
+outcome = "cleared"
+ticks = 255
+replay = "best-runs/ledges/scripted-bot.kreplay"
+
+[[runs]]
+board = "trials/trial_ledges"
+title = "Ledges trial"
+rules = "0xf3455720e68df2d5"
+longer = false
+when = "2026-11-20 08:50:27"
+name = "Speedrunner"
+seats = ["bots/speedrunner.kmlp@t1.0"]
+humans = 0
+outcome = "cleared"
+ticks = 167
+replay = "best-runs/ledges/speedrunner.kreplay"
+
+[[runs]]
+board = "trials/trial_ledges"
+title = "Ledges trial"
+rules = "0xf3455720e68df2d5"
+longer = false
+when = "2026-11-20 08:50:27"
+name = "Steady bot"
+seats = ["scripted:0.6"]
+humans = 0
+outcome = "cleared"
+ticks = 234
+replay = "best-runs/ledges/steady-bot.kreplay"
+
+[[runs]]
+board = "trials/trial_loop"
+title = "Loop trial"
+rules = "0x2a298eea13eec247"
+longer = false
+when = "2026-11-20 08:50:27"
+name = "Scripted bot"
+seats = ["scripted:1.0"]
+humans = 0
+outcome = "cleared"
+ticks = 244
+replay = "best-runs/loop/scripted-bot.kreplay"
+
+[[runs]]
+board = "trials/trial_loop"
+title = "Loop trial"
+rules = "0x2a298eea13eec247"
+longer = false
+when = "2026-11-20 08:50:27"
+name = "Speedrunner"
+seats = ["bots/speedrunner.kmlp@t1.0"]
+humans = 0
+outcome = "cleared"
+ticks = 133
+replay = "best-runs/loop/speedrunner.kreplay"
+
+[[runs]]
+board = "trials/trial_loop"
+title = "Loop trial"
+rules = "0x2a298eea13eec247"
+longer = false
+when = "2026-11-20 08:50:27"
+name = "Steady bot"
+seats = ["scripted:0.6"]
+humans = 0
+outcome = "cleared"
+ticks = 279
+replay = "best-runs/loop/steady-bot.kreplay"
+
+[[runs]]
+board = "trials/trial_pillars"
+title = "Pillars trial"
+rules = "0xb33ca120077fff2e"
+longer = false
+when = "2026-11-20 08:50:27"
+name = "Scripted bot"
+seats = ["scripted:1.0"]
+humans = 0
+outcome = "cleared"
+ticks = 270
+replay = "best-runs/pillars/scripted-bot.kreplay"
+
+[[runs]]
+board = "trials/trial_pillars"
+title = "Pillars trial"
+rules = "0xb33ca120077fff2e"
+longer = false
+when = "2026-11-20 08:50:27"
+name = "Speedrunner"
+seats = ["bots/speedrunner.kmlp@t1.0"]
+humans = 0
+outcome = "cleared"
+ticks = 180
+replay = "best-runs/pillars/speedrunner.kreplay"
+
+[[runs]]
+board = "trials/trial_pillars"
+title = "Pillars trial"
+rules = "0xb33ca120077fff2e"
+longer = false
+when = "2026-11-20 08:50:27"
+name = "Steady bot"
+seats = ["scripted:0.6"]
+humans = 0
+outcome = "cleared"
+ticks = 297
+replay = "best-runs/pillars/steady-bot.kreplay"
+
+[[runs]]
+board = "trials/trial_pinwheel"
+title = "Pinwheel trial"
+rules = "0x00a37e86f8391373"
+longer = false
+when = "2026-11-20 08:50:27"
+name = "Scripted bot"
+seats = ["scripted:1.0"]
+humans = 0
+outcome = "cleared"
+ticks = 417
+replay = "best-runs/pinwheel/scripted-bot.kreplay"
+
+[[runs]]
+board = "trials/trial_pinwheel"
+title = "Pinwheel trial"
+rules = "0x00a37e86f8391373"
+longer = false
+when = "2026-11-20 08:50:27"
+name = "Speedrunner"
+seats = ["bots/speedrunner.kmlp@t1.0"]
+humans = 0
+outcome = "cleared"
+ticks = 208
+replay = "best-runs/pinwheel/speedrunner.kreplay"
+
+[[runs]]
+board = "trials/trial_pinwheel"
+title = "Pinwheel trial"
+rules = "0x00a37e86f8391373"
+longer = false
+when = "2026-11-20 08:50:27"
+name = "Steady bot"
+seats = ["scripted:0.6"]
+humans = 0
+outcome = "cleared"
+ticks = 473
+replay = "best-runs/pinwheel/steady-bot.kreplay"
+
+[[runs]]
+board = "trials/trial_spire"
+title = "Spire trial"
+rules = "0x5031c06bfbb00b3d"
+longer = false
+when = "2026-11-20 08:50:27"
+name = "Scripted bot"
+seats = ["scripted:1.0"]
+humans = 0
+outcome = "cleared"
+ticks = 340
+replay = "best-runs/spire/scripted-bot.kreplay"
+
+[[runs]]
+board = "trials/trial_spire"
+title = "Spire trial"
+rules = "0x5031c06bfbb00b3d"
+longer = false
+when = "2026-11-20 08:50:27"
+name = "Speedrunner"
+seats = ["bots/speedrunner.kmlp@t1.0"]
+humans = 0
+outcome = "cleared"
+ticks = 156
+replay = "best-runs/spire/speedrunner.kreplay"
+
+[[runs]]
+board = "trials/trial_spire"
+title = "Spire trial"
+rules = "0x5031c06bfbb00b3d"
+longer = false
+when = "2026-11-20 08:50:27"
+name = "Steady bot"
+seats = ["scripted:0.6"]
+humans = 0
+outcome = "cleared"
+ticks = 309
+replay = "best-runs/spire/steady-bot.kreplay"
+
+[[runs]]
+board = "trials/trial_sunken_keep"
+title = "Sunken Keep trial"
+rules = "0x40bc2f2e6a99bb00"
+longer = false
+when = "2026-11-20 08:50:27"
+name = "Scripted bot"
+seats = ["scripted:1.0"]
+humans = 0
+outcome = "cleared"
+ticks = 299
+replay = "best-runs/sunken_keep/scripted-bot.kreplay"
+
+[[runs]]
+board = "trials/trial_sunken_keep"
+title = "Sunken Keep trial"
+rules = "0x40bc2f2e6a99bb00"
+longer = false
+when = "2026-11-20 08:50:27"
+name = "Speedrunner"
+seats = ["bots/speedrunner.kmlp@t1.0"]
+humans = 0
+outcome = "cleared"
+ticks = 179
+replay = "best-runs/sunken_keep/speedrunner.kreplay"
+
+[[runs]]
+board = "trials/trial_sunken_keep"
+title = "Sunken Keep trial"
+rules = "0x40bc2f2e6a99bb00"
+longer = false
+when = "2026-11-20 08:50:27"
+name = "Steady bot"
+seats = ["scripted:0.6"]
+humans = 0
+outcome = "cleared"
+ticks = 241
+replay = "best-runs/sunken_keep/steady-bot.kreplay"
+
+[[runs]]
+board = "trials/trial_thornwood"
+title = "Thornwood trial"
+rules = "0xd6e958d49538b58c"
+longer = false
+when = "2026-11-20 08:50:27"
+name = "Scripted bot"
+seats = ["scripted:1.0"]
+humans = 0
+outcome = "cleared"
+ticks = 392
+replay = "best-runs/thornwood/scripted-bot.kreplay"
+
+[[runs]]
+board = "trials/trial_thornwood"
+title = "Thornwood trial"
+rules = "0xd6e958d49538b58c"
+longer = false
+when = "2026-11-20 08:50:27"
+name = "Speedrunner"
+seats = ["bots/speedrunner.kmlp@t1.0"]
+humans = 0
+outcome = "cleared"
+ticks = 154
+replay = "best-runs/thornwood/speedrunner.kreplay"
+
+[[runs]]
+board = "trials/trial_thornwood"
+title = "Thornwood trial"
+rules = "0xd6e958d49538b58c"
+longer = false
+when = "2026-11-20 08:50:27"
+name = "Steady bot"
+seats = ["scripted:0.6"]
+humans = 0
+outcome = "cleared"
+ticks = 417
+replay = "best-runs/thornwood/steady-bot.kreplay"
+
+[[runs]]
+board = "trials/trial_yard"
+title = "Yard trial"
+rules = "0xb79474cc5884425e"
+longer = false
+when = "2026-11-20 08:50:27"
+name = "Speedrunner"
+seats = ["bots/speedrunner.kmlp@t1.0"]
+humans = 0
+outcome = "cleared"
+ticks = 258
+replay = "best-runs/yard/speedrunner.kreplay"
+
+[[runs]]
+board = "trials/trial_yard"
+title = "Yard trial"
+rules = "0xb79474cc5884425e"
+longer = false
+when = "2026-11-20 08:50:27"
+name = "Steady bot"
+seats = ["scripted:0.6"]
+humans = 0
+outcome = "cleared"
+ticks = 543
+replay = "best-runs/yard/steady-bot.kreplay"

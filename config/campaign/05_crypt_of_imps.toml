@@ -1,0 +1,65 @@
+include = ["../ruleset.toml", "../monsters.toml"]
+map = "crypt"
+
+[ruleset]
+name = "Crypt of Imps"
+description = "Campaign 5: imps hover over the tombs and throw fire."
+
+[match]
+mode = "pvm"
+round_time = 0
+pickup_interval = 600
+stage_intermission = 200
+stage_heal = 25
+stage_revive = true
+# One hit ends you. A fallen partner is back when the stage is cleared,
+# and everyone down starts the mission again, at once.
+stage_retry = "mission"
+# The last stage ends with a rival: a crypt-keeper's archer, who plays the whole kit as you
+# do and comes in two seconds into it. The stage is not cleared while it
+# stands. Its seat is the last; alone, it is the second. It throws bomb arrows.
+player_count = 3
+rival_count = 1
+rival_skill = 0.45
+rival_shields = 0
+rival_arrows = "explosive"
+
+# No swords and no quiver refill: spent arrows lie where they land to be
+# picked back up, at most three on the ground, and a dash catches one flying.
+[players]
+bow_regen = 0
+
+# Stage 1: grunts down the vault, then the first imps.
+[[stages]]
+
+[[stages.waves]]
+spawns = [
+  { monster = "grunt", count = 3, delay = 60, interval = 45, per_player = 1, at = "west" },
+]
+
+[[stages.waves]]
+trigger = "remaining"
+alive = 1
+spawns = [
+  { monster = "imp", count = 2, delay = 0, interval = 60, per_player = 1, at = "east" },
+]
+
+# Stage 2: imps from both doors, archers holding the ends.
+[[stages]]
+max_alive = 8
+
+[[stages.waves]]
+spawns = [
+  { monster = "imp", count = 3, delay = 30, interval = 45, per_player = 1 },
+  { monster = "archer", count = 2, delay = 120, interval = 60, at = "east" },
+]
+
+# Stage 3: a swarm of fire.
+[[stages]]
+max_alive = 10
+
+[[stages.waves]]
+spawns = [
+  { monster = "imp", count = 4, delay = 30, interval = 30, per_player = 1 },
+  { monster = "grunt", count = 4, delay = 60, interval = 30, per_player = 1 },
+]

@@ -1,0 +1,23 @@
+# The style the code is written in, for editors and new code. The code base
+# was formatted by hand, so running clang-format over a whole file changes a
+# little (mostly lines past 120 columns, and arguments packed differently);
+# format the lines you touch rather than whole files. Not enforced in CI.
+BasedOnStyle: Google
+IndentWidth: 4
+ColumnLimit: 120
+AccessModifierOffset: -4
+AllowShortCaseLabelsOnASingleLine: true
+AllowShortEnumsOnASingleLine: true
+AllowShortFunctionsOnASingleLine: All
+AllowShortIfStatementsOnASingleLine: AllIfsAndElse
+AllowShortLoopsOnASingleLine: true
+DerivePointerAlignment: false
+PointerAlignment: Left
+# Includes are grouped by hand: the file's own header, then the standard
+# library, then the project's.
+IncludeBlocks: Preserve
+SortIncludes: Never
+AlignTrailingComments:
+  Kind: Leave
+AlignEscapedNewlines: DontAlign
+ReflowComments: false

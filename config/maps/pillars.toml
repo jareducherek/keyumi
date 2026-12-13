@@ -1,0 +1,34 @@
+[map]
+name = "Pillars"
+description = "The standard arena: a small room that wraps every way, with a block in the middle, ledges either side, and gaps in the floor that drop you in through the roof."
+tags = ["platforming", "wrapping", "duel", "lobby"]
+players = [1, 4]
+symmetry = ["mirror_x"]
+
+[arena]
+wrap = { x = true, y = true }
+
+[gravity]
+player = 32
+arrow = 8
+
+# One character a unit: # a block, - a ledge along the cell's top, 1 to 4
+# the seats' spawns. The gaps in the floor line up with the gaps in the roof.
+[tiles]
+rows = """
+###....######....###
+#..................#
+#..................#
+#...---......---...#
+....................
+........####........
+###..............###
+#.......3..4.......#
+#......------......#
+#..................#
+....................
+###..............###
+###1............2###
+#####..######..#####
+###....######....###
+"""

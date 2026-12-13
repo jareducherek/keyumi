@@ -1,0 +1,7 @@
+include = ["../ruleset.toml"]
+map = "sunken_keep"
+
+[ruleset]
+name = "Sunken Keep"
+description = "A duel between two towers over a sunken court, with windows that wrap around to the other side."
+listed = false

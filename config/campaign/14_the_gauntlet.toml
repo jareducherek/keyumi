@@ -1,0 +1,80 @@
+include = ["../ruleset.toml", "../monsters.toml"]
+map = "gauntlet"
+
+[ruleset]
+name = "The Gauntlet"
+description = "Campaign 14: four stages, every monster you have met, from every side."
+
+[match]
+mode = "pvm"
+round_time = 0
+pickup_interval = 360
+stage_intermission = 200
+stage_heal = 25
+stage_revive = true
+# One hit ends you. A fallen partner is back when the stage is cleared,
+# and everyone down starts the mission again, at once.
+stage_retry = "mission"
+# The last stage ends with a rival: the warlord's champion, who plays the whole kit as you
+# do and comes in two seconds into it. The stage is not cleared while it
+# stands. Its seat is the last; alone, it is the second. It flies.
+player_count = 3
+rival_count = 1
+rival_skill = 0.75
+rival_shields = 0
+rival_wings = true
+
+# No swords and no quiver refill: spent arrows lie where they land to be
+# picked back up, at most three on the ground, and a dash catches one flying.
+[players]
+bow_regen = 0
+
+# Stage 1: the fast ones.
+[[stages]]
+max_alive = 12
+
+[[stages.waves]]
+spawns = [
+  { monster = "wolf", count = 4, delay = 60, interval = 30, per_player = 1, at = "edge" },
+  { monster = "bat", count = 4, delay = 120, interval = 20, per_player = 1, at = "corner" },
+]
+
+# Stage 2: the ones that shoot.
+[[stages]]
+max_alive = 12
+
+[[stages.waves]]
+spawns = [
+  { monster = "archer", count = 3, delay = 30, interval = 45, per_player = 1, at = "corner" },
+  { monster = "imp", count = 3, delay = 90, interval = 45, per_player = 1, at = "edge" },
+  { monster = "totem", count = 1, delay = 0, at = "edge" },
+]
+
+# Stage 3: the heavy ones.
+[[stages]]
+max_alive = 14
+
+[[stages.waves]]
+spawns = [
+  { monster = "slime", count = 4, delay = 30, interval = 30, per_player = 1, at = "edge" },
+  { monster = "grunt", count = 6, delay = 60, interval = 20, per_player = 2 },
+]
+
+[[stages.waves]]
+trigger = "remaining"
+alive = 4
+spawns = [
+  { monster = "brute", count = 1, delay = 0, at = "edge" },
+]
+
+# Stage 4: all of it.
+[[stages]]
+max_alive = 16
+
+[[stages.waves]]
+spawns = [
+  { monster = "shaman", count = 1, delay = 30, at = "corner" },
+  { monster = "wolf", count = 3, delay = 60, interval = 30, per_player = 1, at = "edge" },
+  { monster = "imp", count = 2, delay = 150, interval = 45, per_player = 1, at = "corner" },
+  { monster = "grunt", count = 3, delay = 240, interval = 30, per_player = 1 },
+]

@@ -1,0 +1,69 @@
+[map]
+name = "Drawbridge trial"
+description = "The keeps and the chasm with eight targets: high in each keep, over the chasm, out at the walls, and down in the drop, with the bridges sliding as they do."
+tags = ["platforming", "moving", "wrapping", "pvm", "trials"]
+players = [1, 1]
+symmetry = []
+theme = "dungeon"
+
+[arena]
+wrap = { x = true, y = true }
+
+[[platforms]]
+id = "bridge_low"
+center = [-2, -4]
+half_length = 3
+
+[[platforms]]
+id = "bridge_high"
+center = [2, 1]
+half_length = 3
+
+[[events]]
+at = 360
+every = 720
+warn = 60
+platform = "bridge_low"
+to = [2, -4]
+
+[[events]]
+at = 360
+every = 720
+warn = 60
+platform = "bridge_high"
+to = [-2, 1]
+
+[[events]]
+at = 720
+every = 720
+warn = 60
+platform = "bridge_low"
+to = [-2, -4]
+
+[[events]]
+at = 720
+every = 720
+warn = 60
+platform = "bridge_high"
+to = [2, 1]
+
+[tiles]
+monsters = { a = "t1", b = "t2", c = "t3", d = "t4", e = "t5", f = "t6", g = "t7", h = "t8" }
+rows = """
+#######..........#######
+#..a................b..#
+#......................#
+#..----..........----..#
+#......................#
+..........c..d..........
+####................####
+#.e..................f.#
+#......................#
+#..--..............--..#
+........................
+#..1.##..........##.2..#
+#######....g.....#######
+#######..........#######
+#######.....h....#######
+#######..........#######
+"""

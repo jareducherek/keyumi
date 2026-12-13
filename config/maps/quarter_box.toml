@@ -1,0 +1,107 @@
+[map]
+name = "Quarter Box"
+description = "A square box that looks the same from all four sides. Every horizontal ledge has a vertical twin, so whichever wall gravity makes the floor, there are ledges to climb."
+tags = ["platforming", "gravity", "duel"]
+players = [2, 2]
+symmetry = ["mirror_x", "mirror_y", "rotate_180", "rotate_90"]
+theme = "lava"
+
+[arena]
+half_width = 12
+half_height = 12
+wrap = { x = false, y = false }
+
+[gravity]
+player = 32
+arrow = 8
+
+[[walls]]
+id = "middle"
+center = [0, 0]
+half = [1.25, 1.25]
+
+[[walls]]
+id = "corner_sw"
+center = [-8.5, -8.5]
+half = [1, 1]
+
+[[walls]]
+id = "corner_se"
+center = [8.5, -8.5]
+half = [1, 1]
+
+[[walls]]
+id = "corner_nw"
+center = [-8.5, 8.5]
+half = [1, 1]
+
+[[walls]]
+id = "corner_ne"
+center = [8.5, 8.5]
+half = [1, 1]
+
+[[platforms]]
+center = [0, -8.5]
+half_length = 2.5
+
+[[platforms]]
+center = [0, 8.5]
+half_length = 2.5
+
+[[platforms]]
+center = [-8.5, 0]
+half_length = 2.5
+vertical = true
+
+[[platforms]]
+center = [8.5, 0]
+half_length = 2.5
+vertical = true
+
+[[platforms]]
+center = [-4, -6]
+half_length = 1.75
+
+[[platforms]]
+center = [4, -6]
+half_length = 1.75
+
+[[platforms]]
+center = [-4, 6]
+half_length = 1.75
+
+[[platforms]]
+center = [4, 6]
+half_length = 1.75
+
+[[platforms]]
+center = [-6, -4]
+half_length = 1.75
+vertical = true
+
+[[platforms]]
+center = [-6, 4]
+half_length = 1.75
+vertical = true
+
+[[platforms]]
+center = [6, -4]
+half_length = 1.75
+vertical = true
+
+[[platforms]]
+center = [6, 4]
+half_length = 1.75
+vertical = true
+
+[[spawns]]
+at = [-10, -11.5]
+
+[[spawns]]
+at = [10, -11.5]
+
+[[events]]
+at = 900
+every = 900
+warn = 120
+turn_gravity = 90

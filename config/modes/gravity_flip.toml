@@ -1,0 +1,16 @@
+include = ["../ruleset.toml"]
+map = "flip_arena"
+
+[ruleset]
+name = "Gravity flip"
+description = "A platform duel where gravity flips every twelve seconds."
+listed = false
+
+# Each flip comes with a second and a half of warning. The level is symmetric
+# top to bottom as well as left to right, so the ceiling plays the way the
+# floor did.
+
+[players]
+jump_speed = 16
+air_dashes = 1
+dash_speed = 20

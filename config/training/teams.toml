@@ -1,0 +1,10 @@
+# Two on two, a match a single round, for training team policies. The teams
+# suite lays it over each four-seat map.
+include = ["../modes/teams_2v2.toml"]
+
+[ruleset]
+name = "Two on two (training)"
+listed = false
+
+[match]
+rounds_to_win = 0

@@ -1,0 +1,7 @@
+include = ["../ruleset.toml"]
+map = "loop"
+
+[ruleset]
+name = "Loop arena"
+description = "A duel on a torus with no floor: fall out of the bottom and come in at the top."
+listed = false

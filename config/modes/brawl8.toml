@@ -1,0 +1,12 @@
+include = ["../ruleset.toml"]
+map = "yard"
+
+[ruleset]
+name = "Brawl"
+description = "Eight players on a big map, everyone for themselves."
+listed = false
+
+[match]
+player_count = 8
+round_time = 7200
+pickup_interval = 300

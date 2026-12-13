@@ -1,0 +1,7 @@
+[map]
+name = "Pillars, Teams"
+base = "pillars"
+description = "The pillars arena for two on two: seats 1 and 3 start on the left, on the floor and the middle ledge, and seats 2 and 4 on the right."
+tags = ["platforming", "wrapping", "teams"]
+players = [4, 4]
+symmetry = ["mirror_x"]

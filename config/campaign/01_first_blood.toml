@@ -1,0 +1,46 @@
+include = ["../ruleset.toml", "../monsters.toml"]
+map = "glade"
+
+[ruleset]
+name = "First Blood"
+description = "Campaign 1: a handful of grunts, two stages."
+
+[match]
+mode = "pvm"
+player_count = 2
+round_time = 0
+pickup_interval = 900
+stage_intermission = 180
+stage_heal = 30
+stage_revive = true
+# One hit ends you. A fallen partner is back when the stage is cleared,
+# and everyone down starts the mission again, at once.
+stage_retry = "mission"
+
+# No swords and no quiver refill: spent arrows lie where they land to be
+# picked back up, at most three on the ground, and a dash catches one flying.
+[players]
+bow_regen = 0
+
+# Stage 1: three grunts, one at a time, so the sword and the bow can be tried.
+[[stages]]
+
+[[stages.waves]]
+spawns = [
+  { monster = "grunt", count = 3, delay = 90, interval = 120, per_player = 1, at = "east" },
+]
+
+# Stage 2: a few more, closer together.
+[[stages]]
+
+[[stages.waves]]
+spawns = [
+  { monster = "grunt", count = 3, delay = 60, interval = 60, per_player = 1, at = "east" },
+]
+
+[[stages.waves]]
+trigger = "remaining"
+alive = 1
+spawns = [
+  { monster = "grunt", count = 3, delay = 30, interval = 30, per_player = 1, at = "east" },
+]

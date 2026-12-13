@@ -1,0 +1,30 @@
+[map]
+name = "Sunken Keep"
+description = "Two towers with windows either side of a sunken court, a long ledge between them, and gaps in the court's floor that drop you in from above."
+tags = ["platforming", "wrapping", "duel"]
+players = [2, 4]
+symmetry = ["mirror_x"]
+theme = "dungeon"
+
+[arena]
+wrap = { x = true, y = true }
+
+[tiles]
+rows = """
+######....####....######
+#......................#
+#...------....------...#
+#......................#
+####................####
+####................####
+.........3....4.........
+####....--------....####
+####................####
+####................####
+####..----....----..####
+####......####......####
+####..1...####...2..####
+########........########
+#######..........#######
+######....####....######
+"""

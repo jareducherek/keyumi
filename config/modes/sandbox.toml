@@ -1,0 +1,16 @@
+include = ["../ruleset.toml"]
+map = "pillars"
+
+[ruleset]
+name = "Sandbox"
+description = "Endless practice for tuning how the game feels: Tab opens sliders for running, jumps, dashes, the sword, and the bow, live while you play."
+
+# Nobody stays down and nothing ends: back in a moment, no clock, and a kill
+# count nobody reaches. config/tuning.toml, which the tuning panel saves,
+# is laid over these rules whenever the sandbox loads.
+
+[match]
+kills_to_win = 999
+respawn_time = 45
+round_time = 0
+rounds_to_win = 1

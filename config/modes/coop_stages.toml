@@ -1,0 +1,86 @@
+include = ["../ruleset.toml", "../monsters.toml"]
+map = "pillar_court"
+
+[ruleset]
+name = "Co-op stages"
+description = "Players against three stages of monsters from the bestiary."
+listed = false
+
+# Each stage comes in waves; fallen players come back between stages. Clear
+# all three to win. Every wave grows with the number of players.
+
+[match]
+mode = "pvm"
+player_count = 2
+round_time = 0
+pickup_interval = 600
+stage_intermission = 240
+stage_heal = 15
+stage_revive = true
+
+# One hit each, as in the campaign, with no quiver refill: spent arrows lie.
+[players]
+bow_regen = 0
+
+# Stage 1: grunts walk in from both sides; wolves follow once they are down.
+[[stages]]
+
+[[stages.waves]]
+spawns = [
+  { monster = "grunt", count = 3, delay = 60, interval = 25, per_player = 1 },
+]
+
+[[stages.waves]]
+trigger = "cleared"
+spawns = [
+  { monster = "wolf", count = 3, delay = 30, interval = 15, per_player = 1, at = "east" },
+  { monster = "wolf", count = 2, delay = 30, interval = 15, at = "west" },
+]
+
+# Stage 2: slimes push while archers hold the flanks; imps arrive as the
+# line thins.
+[[stages]]
+max_alive = 12
+
+[[stages.waves]]
+spawns = [
+  { monster = "slime", count = 4, delay = 30, interval = 20, per_player = 1 },
+  { monster = "archer", count = 2, delay = 60, interval = 60, at = "west" },
+  { monster = "archer", count = 1, delay = 90, interval = 0, at = "east" },
+]
+
+[[stages.waves]]
+trigger = "remaining"
+alive = 3
+spawns = [
+  { monster = "imp", count = 3, delay = 0, interval = 30, per_player = 1, at = "north" },
+  { monster = "grunt", count = 3, delay = 20, interval = 20, at = "south" },
+]
+
+# Stage 3: totems dig in, a brute and a shaman come for you, and a wolf pack
+# closes it out.
+[[stages]]
+max_alive = 14
+
+[[stages.waves]]
+spawns = [
+  { monster = "totem", count = 1, delay = 0, at = "north" },
+  { monster = "totem", count = 1, delay = 0, at = "south" },
+  { monster = "grunt", count = 4, delay = 60, interval = 30, per_player = 2 },
+]
+
+[[stages.waves]]
+trigger = "after"
+ticks = 600
+spawns = [
+  { monster = "brute", count = 1, delay = 0, at = "west" },
+  { monster = "shaman", count = 1, delay = 60, at = "east" },
+]
+
+[[stages.waves]]
+trigger = "remaining"
+alive = 3
+spawns = [
+  { monster = "wolf", count = 4, delay = 0, interval = 15, per_player = 2 },
+  { monster = "imp", count = 2, delay = 60, interval = 30, at = "north" },
+]

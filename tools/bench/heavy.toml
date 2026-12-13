@@ -1,0 +1,47 @@
+# The heaviest scene the game should hold at 120 frames a second: eight
+# players against a field of monsters at the cap, on a themed map, with
+# every effect. Not a mode on the menu; run it with
+#
+#   build/keyumi_client --mode tools/bench/heavy.toml --p1 bot --p2 bot --perf 20000
+
+include = ["../../config/ruleset.toml", "../../config/monsters.toml"]
+map = "../../config/maps/gauntlet.toml"
+
+[ruleset]
+name = "Heavy scene"
+description = "Eight bots against a full horde, for measuring frame time."
+
+[match]
+mode = "pvm"
+player_count = 8
+round_time = 0
+pickup_interval = 120
+
+[[stages]]
+max_alive = 32
+
+[[stages.waves]]
+spawns = [
+  { monster = "grunt", count = 10, delay = 0, interval = 4 },
+  { monster = "bat", count = 10, delay = 10, interval = 4 },
+  { monster = "archer", count = 6, delay = 20, interval = 6 },
+  { monster = "imp", count = 6, delay = 30, interval = 6 },
+]
+
+[[stages.waves]]
+trigger = "remaining"
+alive = 24
+spawns = [
+  { monster = "slime", count = 12, delay = 0, interval = 4 },
+  { monster = "wolf", count = 12, delay = 0, interval = 4 },
+  { monster = "shaman", count = 4, delay = 0, interval = 10 },
+  { monster = "brute", count = 4, delay = 0, interval = 10 },
+]
+
+[[stages.waves]]
+trigger = "remaining"
+alive = 24
+spawns = [
+  { monster = "grunt", count = 16, delay = 0, interval = 4 },
+  { monster = "bat", count = 16, delay = 0, interval = 4 },
+]

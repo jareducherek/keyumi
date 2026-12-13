@@ -1,0 +1,29 @@
+# Editor settings matching the code as it is written: see .clang-format for
+# C++ and pyproject.toml's [tool.ruff] for Python.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{cpp,hpp,h,py,mojo}]
+max_line_length = 120
+
+[{CMakeLists.txt,*.cmake,*.{yml,yaml,toml}}]
+indent_size = 2
+
+# A trailing double space is a line break in Markdown.
+[*.md]
+trim_trailing_whitespace = false
+
+[*.{kmlp,kreplay,png,wav,ogg}]
+charset = unset
+end_of_line = unset
+insert_final_newline = unset
+trim_trailing_whitespace = unset
+indent_style = unset
+indent_size = unset

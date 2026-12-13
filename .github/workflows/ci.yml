@@ -1,0 +1,191 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Reading the code is all CI does.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version
+        id: version
+        shell: bash
+        run: |
+          echo "version=$(head -n1 VERSION)" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse --short=7 HEAD)" >> "$GITHUB_OUTPUT"
+
+      # raylib builds from source when it is not installed; on Linux it needs
+      # the X11 and OpenGL headers.
+      - name: Linux packages
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libgl1-mesa-dev
+      - name: macOS packages
+        if: runner.os == 'macOS'
+        run: brew install ninja
+
+      # Compiles from the last run are reused where the sources match: the
+      # game's and raylib's alike.
+      - name: Compiler cache
+        if: runner.os != 'Windows'
+        uses: hendrikmuhs/ccache-action@v1.2
+        with:
+          key: build-${{ matrix.os }}
+      # FetchContent's downloads (raylib and toml++), kept between runs.
+      - name: Download cache
+        uses: actions/cache@v4
+        with:
+          path: .fetchcontent
+          key: fetchcontent-${{ runner.os }}-${{ hashFiles('CMakeLists.txt') }}
+          restore-keys: fetchcontent-${{ runner.os }}-
+
+      - name: Configure
+        shell: bash
+        run: |
+          common=(-DFETCHCONTENT_BASE_DIR="${{ github.workspace }}/.fetchcontent")
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            # Warnings are not errors here until the Windows build has been
+            # brought up (docs/reference.md: Windows is a TODO).
+            cmake -S . -B build "${common[@]}"
+          else
+            common+=(-G Ninja -DCMAKE_BUILD_TYPE=Release -DKEYUMI_WERROR=ON
+                     -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache)
+            if [ "$RUNNER_OS" = "macOS" ]; then
+              # The package should open on any Mac from macOS 11 on, so raylib
+              # is built here for that rather than taken from the runner.
+              common+=(-DKEYUMI_SYSTEM_RAYLIB=OFF -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0)
+            fi
+            cmake -S . -B build "${common[@]}"
+          fi
+      - name: Build
+        run: cmake --build build --config Release --parallel
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure --parallel 4
+
+      # A copy of the game to hand to someone: Keyumi.app on macOS, a folder
+      # on Windows, each zipped with its assets and config inside, named with
+      # the version and commit.
+      - name: Package
+        if: runner.os != 'Linux'
+        run: cmake --build build --config Release --target package_game
+      - name: Upload the package
+        if: runner.os != 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: keyumi-${{ steps.version.outputs.version }}-${{ steps.version.outputs.sha }}-${{ runner.os }}
+          path: build/dist/*.zip
+          if-no-files-found: error
+
+  sanitizers:
+    name: address and undefined behaviour sanitizers
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build
+      - uses: hendrikmuhs/ccache-action@v1.2
+        with:
+          key: asan
+      - name: Download cache
+        uses: actions/cache@v4
+        with:
+          path: .fetchcontent
+          key: fetchcontent-asan-${{ hashFiles('CMakeLists.txt') }}
+          restore-keys: fetchcontent-asan-
+      - name: Configure
+        run: >
+          cmake -S . -B build-asan -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo
+          -DKEYUMI_SANITIZE=ON -DKEYUMI_BUILD_CLIENT=OFF -DKEYUMI_WERROR=ON
+          -DFETCHCONTENT_BASE_DIR="${{ github.workspace }}/.fetchcontent"
+          -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+      - run: cmake --build build-asan --parallel
+      - run: ctest --test-dir build-asan --output-on-failure --parallel 4
+        env:
+          # Leaks are checked too; tests/sanitizers/lsan.supp holds any a
+          # library leaves that Keyumi cannot fix (none so far).
+          ASAN_OPTIONS: detect_leaks=1
+          LSAN_OPTIONS: suppressions=${{ github.workspace }}/tests/sanitizers/lsan.supp:print_suppressions=0
+          UBSAN_OPTIONS: print_stacktrace=1
+
+  tsan:
+    name: thread sanitizer
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build
+      # The runner's kernel randomizes more address bits than the thread
+      # sanitizer's memory layout allows for.
+      - run: sudo sysctl vm.mmap_rnd_bits=28
+      - uses: hendrikmuhs/ccache-action@v1.2
+        with:
+          key: tsan
+      - name: Download cache
+        uses: actions/cache@v4
+        with:
+          path: .fetchcontent
+          key: fetchcontent-tsan-${{ hashFiles('CMakeLists.txt') }}
+          restore-keys: fetchcontent-tsan-
+      - name: Configure
+        run: >
+          cmake -S . -B build-tsan -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo
+          -DKEYUMI_SANITIZE_THREAD=ON -DKEYUMI_BUILD_CLIENT=OFF -DKEYUMI_WERROR=ON
+          -DFETCHCONTENT_BASE_DIR="${{ github.workspace }}/.fetchcontent"
+          -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+      # The tests that run the worker pool and the batched simulation on threads.
+      - run: cmake --build build-tsan --parallel --target test_determinism test_policy test_mlp
+      - run: ctest --test-dir build-tsan --output-on-failure -R "^test_(determinism|policy|mlp)"
+        env:
+          TSAN_OPTIONS: halt_on_error=1:second_deadlock_stack=1
+          # The speed floor means nothing in a build several times slower by design.
+          KEYUMI_NO_PERF_FLOOR: "1"
+
+  python:
+    name: python (${{ matrix.os }}, ${{ matrix.python }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.11"
+          - os: macos-latest
+            python: "3.12"
+    runs-on: ${{ matrix.os }}
+    env:
+      UV_PYTHON: ${{ matrix.python }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      # Exactly what uv.lock pins (torch's CPU build on Linux); the extension
+      # is compiled here.
+      - run: uv sync --locked --extra dev --extra train --extra art
+      # -rs names any skip; only the mps device test should, where there is no Apple GPU.
+      - run: uv run --no-sync pytest -q -rs
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      # Pinned, since each ruff release can check for more by default.
+      - run: uvx ruff@0.17.6 check --output-format=github

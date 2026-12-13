@@ -1,0 +1,39 @@
+[map]
+name = "Pinwheel"
+description = "A square room alike from every side, wrapping every way, while gravity turns a quarter every ten seconds: bars and blocks that are floors, walls, and roofs in turn."
+tags = ["platforming", "gravity", "wrapping", "duel"]
+players = [2, 2]
+symmetry = ["mirror_x", "mirror_y", "rotate_180", "rotate_90"]
+theme = "ice"
+
+[arena]
+wrap = { x = true, y = true }
+
+# A quarter turn counterclockwise every ten seconds, with two seconds' warning.
+[[events]]
+at = 600
+every = 600
+warn = 120
+turn_gravity = 90
+
+[tiles]
+rows = """
+.######....######.
+#................#
+#................#
+#....###..###....#
+#....###..###....#
+#..##........##..#
+#..##........##..#
+...##........##...
+........##........
+........##........
+...##........##...
+#..##........##..#
+#..##........##..#
+#....###..###....#
+#....###..###....#
+#................#
+#..1..........2..#
+.######....######.
+"""

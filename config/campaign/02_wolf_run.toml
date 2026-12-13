@@ -1,0 +1,56 @@
+include = ["../ruleset.toml", "../monsters.toml"]
+map = "thicket"
+
+[ruleset]
+name = "Wolf Run"
+description = "Campaign 2: grunts, then a wolf pack from both ends of the wood."
+
+[match]
+mode = "pvm"
+player_count = 2
+round_time = 0
+pickup_interval = 720
+stage_intermission = 180
+stage_heal = 25
+stage_revive = true
+# One hit ends you. A fallen partner is back when the stage is cleared,
+# and everyone down starts the mission again, at once.
+stage_retry = "mission"
+
+# No swords and no quiver refill: spent arrows lie where they land to be
+# picked back up, at most three on the ground, and a dash catches one flying.
+[players]
+bow_regen = 0
+
+# Stage 1: grunts from the west.
+[[stages]]
+
+[[stages.waves]]
+spawns = [
+  { monster = "grunt", count = 4, delay = 60, interval = 60, per_player = 1, at = "west" },
+]
+
+# Stage 2: wolves, fast and in pairs, from the east.
+[[stages]]
+
+[[stages.waves]]
+spawns = [
+  { monster = "wolf", count = 3, delay = 60, interval = 40, per_player = 1, at = "east" },
+]
+
+[[stages.waves]]
+trigger = "cleared"
+spawns = [
+  { monster = "wolf", count = 2, delay = 30, interval = 20, at = "west" },
+  { monster = "wolf", count = 2, delay = 30, interval = 20, per_player = 1, at = "east" },
+]
+
+# Stage 3: both at once.
+[[stages]]
+max_alive = 8
+
+[[stages.waves]]
+spawns = [
+  { monster = "grunt", count = 4, delay = 30, interval = 45, per_player = 1, at = "west" },
+  { monster = "wolf", count = 3, delay = 120, interval = 30, per_player = 1, at = "east" },
+]

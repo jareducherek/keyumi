@@ -1,0 +1,31 @@
+[map]
+name = "Ridge"
+description = "A hillside climbing to the east, a stone wall to shelter behind, archers on the heights, and gaps that drop you in from the sky."
+tags = ["platforming", "pvm", "campaign", "wrapping"]
+players = [1, 2]
+symmetry = []
+theme = "forest"
+
+[arena]
+wrap = { x = true, y = true }
+
+[tiles]
+monsters = { f = "far", l = "flank" }
+rows = """
+####....########....####
+..l.....................
+........................
+..................f..f..
+.................------.
+........................
+....------......f...f...
+..............##########
+........................
+.......------...........
+........................
+........................
+...----...##......----..
+..........##............
+.12.......##.........l..
+####....########....####
+"""

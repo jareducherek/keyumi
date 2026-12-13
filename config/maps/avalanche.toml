@@ -1,0 +1,39 @@
+[map]
+name = "Avalanche"
+description = "A shaft as alike top and bottom as a mirror, because every fifteen seconds the mountain turns gravity upside down; the gaps in the floor are gaps in the roof."
+tags = ["platforming", "pvm", "campaign", "wrapping"]
+players = [1, 2]
+symmetry = ["mirror_x", "mirror_y", "rotate_180"]
+theme = "ice"
+
+[arena]
+wrap = { x = true, y = true }
+
+# A block in row r mirrors to row 15 - r, a ledge in row r to row 16 - r,
+# since a ledge lies along the top of its cell.
+[[events]]
+at = 900
+every = 900
+warn = 120
+turn_gravity = 180
+
+[tiles]
+monsters = { f = "flank" }
+rows = """
+####....########....####
+...........##...........
+.f....................f.
+###..................###
+........................
+....----........----....
+........................
+........................
+.........------.........
+........................
+........................
+....----........----....
+###..................###
+.f.......1....2.......f.
+...........##...........
+####....########....####
+"""

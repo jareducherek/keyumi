@@ -1,0 +1,56 @@
+# What a pro, mid, and beginner run of each trial is, in seconds to clear.
+# par is the median of the best bot named, when it was written; a run within
+# pro (1.5 times par) is a pro run, within mid (3 times) a mid one, any
+# slower clear a beginner's, and the clock running out a miss. Written by
+# python -m keyumi.training.report trials --calibrate; edit the limits by hand
+# as people's runs show where they belong.
+
+[crossroads]
+par = 3.83  # Speedrunner
+pro = 5.74
+mid = 11.48
+
+[drawbridge]
+par = 4.62  # Speedrunner
+pro = 6.93
+mid = 13.85
+
+[ledges]
+par = 4.24  # Speedrunner
+pro = 6.36
+mid = 12.73
+
+[loop]
+par = 2.47  # Speedrunner
+pro = 3.70
+mid = 7.40
+
+[pillars]
+par = 3.87  # Speedrunner
+pro = 5.80
+mid = 11.60
+
+[pinwheel]
+par = 4.87  # Speedrunner
+pro = 7.30
+mid = 14.60
+
+[spire]
+par = 2.95  # Speedrunner
+pro = 4.43
+mid = 8.85
+
+[sunken_keep]
+par = 3.87  # Speedrunner
+pro = 5.80
+mid = 11.60
+
+[thornwood]
+par = 4.25  # Speedrunner
+pro = 6.38
+mid = 12.75
+
+[yard]
+par = 6.71  # Speedrunner
+pro = 10.06
+mid = 20.12

@@ -1,0 +1,36 @@
+[map]
+name = "Thornwood trial"
+description = "The great tree with eight targets: over the crown, out on the lower boughs, by the trunk, and in the side seams."
+tags = ["platforming", "wrapping", "pvm", "trials"]
+players = [1, 1]
+symmetry = ["mirror_x"]
+theme = "forest"
+
+[arena]
+wrap = { x = true, y = true }
+
+[gravity]
+player = 32
+arrow = 8
+
+# A target at each letter, one to a group, as on every trial map.
+[tiles]
+monsters = { a = "t1", b = "t2", c = "t3", d = "t4", e = "t5", f = "t6", g = "t7", h = "t8" }
+rows = """
+####....########....####
+#......a........b......#
+#.....----....----.....#
+#......................#
+...c.......##.......d...
+..----.....##.....----..
+#.......e..##..f.......#
+#......---.##.---......#
+#..........##..........#
+###........##........###
+g..........##..........h
+#...----...##...----...#
+#......................#
+#..1................2..#
+######..########..######
+####....########....####
+"""

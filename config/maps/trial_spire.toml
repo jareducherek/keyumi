@@ -1,0 +1,30 @@
+[map]
+name = "Spire trial"
+description = "The tower with eight targets: on the ledges beside it, over its top, out on the lower ledges, and in the side seams."
+tags = ["platforming", "wrapping", "pvm", "trials"]
+players = [1, 1]
+symmetry = ["mirror_x"]
+theme = "lava"
+
+[arena]
+wrap = { x = true, y = true }
+
+[tiles]
+monsters = { a = "t1", b = "t2", c = "t3", d = "t4", e = "t5", f = "t6", g = "t7", h = "t8" }
+rows = """
+######........######
+#..................#
+#........cd........#
+#.....a..##..b.....#
+....----.##.----....
+.........##.........
+#..e.....##.....f..#
+#..----..##..----..#
+#........##........#
+g........##........h
+#....----##----....#
+#..................#
+###..............###
+###1............2###
+######..####..######
+"""

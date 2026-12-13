@@ -1,0 +1,86 @@
+# The campaign: missions against monsters, played in order, each one
+# unlocking the next. A mission is a mode file in campaign/, named by
+# `mode`; `title` and `brief` are what the campaign screen shows.
+# Progress is kept beside the player's settings file, in campaign.toml.
+
+[campaign]
+name = "The Long Road"
+description = "From the glade at the edge of the wood to the warlord's throne."
+
+[[missions]]
+mode = "01_first_blood"
+title = "First Blood"
+brief = "Grunts are coming through portals in the wood. One hit ends you, and them: hold to draw and let go to shoot, swing when they get close, or come down on their heads."
+
+[[missions]]
+mode = "02_wolf_run"
+title = "Wolf Run"
+brief = "A pack hunts the thicket. Wolves crouch before they pounce: jump it, or dash through it while the dash cannot be touched."
+
+[[missions]]
+mode = "03_the_ridge"
+title = "The Ridge"
+brief = "Archers hold the heights. Their arrows can be swung out of the air into your quiver, or caught by dashing into them; spent arrows stick where they land, so go and get them."
+
+[[missions]]
+mode = "04_the_bog"
+title = "The Bog"
+brief = "Slimes come up out of the bottomless pools and down out of the sky. Fall through a pool and you drop in from above too."
+
+[[missions]]
+mode = "05_crypt_of_imps"
+title = "Crypt of Imps"
+brief = "Imps drift over the tombs, and fire grows in their hands before they throw it. Swing it back, or be somewhere else."
+
+[[missions]]
+mode = "06_the_belfry"
+title = "The Belfry"
+brief = "Bats roost under the roof, and a shaman keeps calling more. Cut through the flock and reach the shaman."
+
+[[missions]]
+mode = "07_totem_hall"
+title = "Totem Hall"
+brief = "Totems take root at the ends of the hall and fan volleys down it. Carved stone takes two hits and cannot be stomped: break them from cover."
+
+[[missions]]
+mode = "08_the_brute"
+title = "The Brute"
+brief = "Something big is chained behind the gate. Clear the pit first. The brute takes three hits, throws off anyone who lands on him, and shows every blow before it falls."
+
+[[missions]]
+mode = "09_frost_ledges"
+title = "Frost Ledges"
+brief = "An ice cave of ledges. Down while falling drops you fast; push into a wall to slide down it, and jump off it to climb."
+
+[[missions]]
+mode = "10_glacier_loop"
+title = "Glacier Loop"
+brief = "Every edge of the glacier is open. Wolves come round from behind you, and your arrows come round too."
+
+[[missions]]
+mode = "11_avalanche"
+title = "Avalanche"
+brief = "Every fifteen seconds the mountain turns gravity upside down. When the warning shows, get ready to fall up."
+
+[[missions]]
+mode = "12_ember_steps"
+title = "Ember Steps"
+brief = "Climb the chimney: a jump, then the dash straight up for the second. Imps and archers hold the top, and something heavy is coming up from the bottom."
+
+[[missions]]
+mode = "13_the_forge"
+title = "The Forge"
+brief = "Two great hammers slide across the forge every eight seconds. Watch the warning, and do not be where one lands."
+
+[[missions]]
+mode = "14_the_gauntlet"
+title = "The Gauntlet"
+brief = "Four stages in a hall over the lava, with every monster you have met coming from every side, and at the end the warlord's champion, an archer trained to win."
+# The champion is a policy trained by self-play as a rival, beside monsters
+# against a party, on every campaign map (runs/r4-rival-maps).
+rival = "mlp:bots/rivals/champion.kmlp"
+
+[[missions]]
+mode = "15_the_warlord"
+title = "The Warlord"
+brief = "The throne room. His guard first, then his shamans, then the warlord himself: six hits, a charge you can see coming, and a roar that brings his grunts."

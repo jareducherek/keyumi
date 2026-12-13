@@ -1,0 +1,39 @@
+[map]
+name = "Pinwheel trial"
+description = "The turning room with eight targets: in its corners, either side of the middle, and in the side seams, while gravity turns a quarter every ten seconds."
+tags = ["platforming", "gravity", "wrapping", "pvm", "trials"]
+players = [1, 1]
+symmetry = ["mirror_x"]
+theme = "ice"
+
+[arena]
+wrap = { x = true, y = true }
+
+[[events]]
+at = 600
+every = 600
+warn = 120
+turn_gravity = 90
+
+[tiles]
+monsters = { a = "t1", b = "t2", c = "t3", d = "t4", e = "t5", f = "t6", g = "t7", h = "t8" }
+rows = """
+.######....######.
+#................#
+#..a..........b..#
+#....###..###....#
+#....###..###....#
+#..##........##..#
+#..##...cd...##..#
+...##........##...
+g.......##.......h
+........##........
+...##........##...
+#..##...ef...##..#
+#..##........##..#
+#....###..###....#
+#....###..###....#
+#................#
+#..1..........2..#
+.######....######.
+"""

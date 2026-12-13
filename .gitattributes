@@ -1,0 +1,21 @@
+# Text files are stored with LF line endings and checked out with them on
+# every platform, so a checkout on Windows reads byte for byte as one on a Mac
+# (the tests compare generated files with the committed ones). No LFS: that
+# is undecided.
+* text=auto eol=lf
+
+# Binary: never converted, never diffed as text, never merged line by line.
+*.kmlp binary
+*.kreplay binary
+*.png binary
+*.wav binary
+*.ogg binary
+*.mp3 binary
+*.flac binary
+*.ttf binary
+*.otf binary
+*.aseprite binary
+*.ase binary
+*.ico binary
+*.icns binary
+*.zip binary

@@ -1,0 +1,30 @@
+[map]
+name = "Crossroads"
+description = "A room for four that wraps every way: a block in the middle, a long ledge under it, high ledges in the corners, and two gaps in the floor. Two start on the floor and two on the long ledge, apart even through the seams."
+tags = ["platforming", "wrapping", "lobby"]
+players = [2, 4]
+symmetry = ["mirror_x"]
+theme = "ice"
+
+[arena]
+wrap = { x = true, y = true }
+
+[tiles]
+rows = """
+#####....######....#####
+#......................#
+#......................#
+#..------......------..#
+#......................#
+........................
+..........####..........
+###..................###
+#.....3..........4.....#
+#.....------------.....#
+#......................#
+........................
+###..................###
+###.1..............2.###
+######..########..######
+#####....######....#####
+"""

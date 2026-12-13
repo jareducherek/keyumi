@@ -1,0 +1,31 @@
+[map]
+name = "Glacier Loop"
+description = "A field of ice where every edge is open: walk off one side and come back on the other, fall through the floor and drop in through the roof, and so does everything chasing you."
+tags = ["platforming", "pvm", "campaign", "wrapping"]
+players = [1, 2]
+symmetry = ["mirror_x"]
+theme = "ice"
+
+[arena]
+wrap = { x = true, y = true }
+
+[tiles]
+monsters = { s = "seam" }
+rows = """
+####....########....####
+..s..................s..
+.----..............----.
+........................
+........................
+s.....----....----.....s
+........................
+........................
+###.......####.......###
+........................
+........................
+....------....------....
+........................
+.........1....2.........
+####....########....####
+####....########....####
+"""

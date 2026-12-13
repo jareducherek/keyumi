@@ -1,0 +1,7 @@
+include = ["../ruleset.toml"]
+map = "spire"
+
+[ruleset]
+name = "Spire"
+description = "A duel around a tower, for the high ground at its top."
+listed = false

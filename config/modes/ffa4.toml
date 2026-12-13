@@ -1,0 +1,11 @@
+include = ["../ruleset.toml"]
+map = "crossroads"
+
+[ruleset]
+name = "Free-for-all"
+description = "Four-way free-for-all in a larger arena. Last one standing wins."
+listed = false
+
+[match]
+player_count = 4
+round_time = 5400

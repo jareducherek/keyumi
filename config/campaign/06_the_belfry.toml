@@ -1,0 +1,61 @@
+include = ["../ruleset.toml", "../monsters.toml"]
+map = "belfry"
+
+[ruleset]
+name = "The Belfry"
+description = "Campaign 6: bats in every corner, and the shaman who calls them."
+
+[match]
+mode = "pvm"
+player_count = 2
+round_time = 0
+pickup_interval = 540
+stage_intermission = 200
+stage_heal = 25
+stage_revive = true
+# One hit ends you. A fallen partner is back when the stage is cleared,
+# and everyone down starts the mission again, at once.
+stage_retry = "mission"
+
+# No swords and no quiver refill: spent arrows lie where they land to be
+# picked back up, at most three on the ground, and a dash catches one flying.
+[players]
+bow_regen = 0
+
+# Stage 1: the roost wakes.
+[[stages]]
+max_alive = 10
+
+[[stages.waves]]
+spawns = [
+  { monster = "bat", count = 6, delay = 60, interval = 20, per_player = 2, at = "roost" },
+]
+
+[[stages.waves]]
+trigger = "remaining"
+alive = 2
+spawns = [
+  { monster = "grunt", count = 3, delay = 0, interval = 40, per_player = 1, at = "stair" },
+]
+
+# Stage 2: the shaman climbs the stair and calls more; reach the shaman.
+[[stages]]
+max_alive = 12
+
+[[stages.waves]]
+spawns = [
+  { monster = "shaman", count = 1, delay = 60, at = "stair" },
+  { monster = "bat", count = 4, delay = 30, interval = 30, per_player = 1, at = "roost" },
+  { monster = "grunt", count = 2, delay = 120, interval = 60, per_player = 1, at = "stair" },
+]
+
+# Stage 3: two shamans and their flock.
+[[stages]]
+max_alive = 14
+
+[[stages.waves]]
+spawns = [
+  { monster = "shaman", count = 2, delay = 30, interval = 120, at = "stair" },
+  { monster = "bat", count = 6, delay = 0, interval = 15, per_player = 2, at = "roost" },
+  { monster = "imp", count = 2, delay = 180, interval = 60, at = "roost" },
+]

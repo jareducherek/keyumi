@@ -1,0 +1,58 @@
+# Each course's par: the fastest median first-try clear, in seconds, that any bot
+# alone has posted (python -m keyumi.training.report missions --party 1 BOTS
+# --calibrate-pars), from at least 8 clears. A course's speed is
+# min(1, par / median clear), and the solo score weighs it a fifth. This is part of
+# the measuring stick: the lab never writes it, and a bot that beats a par does not
+# move it until someone calibrates again.
+
+[01_first_blood]
+par = 15.43
+source = "solo, 95% cleared"
+
+[02_wolf_run]
+par = 24.42
+source = "solo, 80% cleared"
+
+[03_the_ridge]
+par = 21.40
+source = "solo, 64% cleared"
+
+[04_the_bog]
+par = 28.27
+source = "solo, 17% cleared"
+
+[05_crypt_of_imps]
+par = 32.04
+source = "solo, 16% cleared"
+
+[06_the_belfry]
+par = 26.88
+source = "solo, 58% cleared"
+
+[07_totem_hall]
+par = 29.00
+source = "solo, 45% cleared"
+
+[08_the_brute]
+par = 31.44
+source = "solo, 72% cleared"
+
+[09_frost_ledges]
+par = 24.95
+source = "solo, 77% cleared"
+
+[10_glacier_loop]
+par = 34.02
+source = "scripted:1, 14% cleared"
+
+[11_avalanche]
+par = 34.92
+source = "solo, 28% cleared"
+
+[12_ember_steps]
+par = 28.52
+source = "solo, 39% cleared"
+
+[13_the_forge]
+par = 33.12
+source = "solo, 25% cleared"

@@ -1,0 +1,22 @@
+include = ["../ruleset.toml"]
+map = "pillars"
+
+[ruleset]
+name = "Bow against sword"
+description = "An asymmetric duel."
+listed = false
+
+# Player 1 is a quicker swordsman who has to close the gap; player 2 is an
+# archer with a deeper quiver and quicker shots who has to keep it.
+
+[player.1]
+has_bow = false
+has_sword = true
+move_speed = 9.0
+dash_cooldown = 45
+
+[player.2]
+has_sword = false
+bow_max_ammo = 4
+bow_regen = 70
+bow_cooldown = 8

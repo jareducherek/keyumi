@@ -1,0 +1,39 @@
+[map]
+name = "Flip Arena"
+description = "Symmetric top to bottom as well as left to right, so when gravity turns upside down the roof plays the way the floor did; every edge wraps, and the gaps in the floor are gaps in the roof."
+tags = ["platforming", "gravity", "wrapping", "duel"]
+players = [2, 2]
+symmetry = ["mirror_x", "mirror_y", "rotate_180"]
+theme = "dungeon"
+
+[arena]
+wrap = { x = true, y = true }
+
+# A block in row r mirrors to row 15 - r, a ledge in row r to row 16 - r,
+# since a ledge lies along the top of its cell.
+[tiles]
+rows = """
+#####....######....#####
+...........##...........
+........................
+........................
+.....----......----.....
+........................
+----................----
+........................
+.........------.........
+........................
+----................----
+........................
+.....----......----.....
+........................
+..1........##........2..
+#####....######....#####
+"""
+
+# Gravity flips every twelve seconds, with a second and a half of warning.
+[[events]]
+at = 720
+every = 720
+warn = 90
+turn_gravity = 180

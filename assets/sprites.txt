@@ -1,0 +1,584 @@
+# Sprite sheets for the client, written by tools/gen_sprites.py; rerun it
+# rather than editing a sheet by hand, so the art keeps one style. The client
+# watches this file and every sheet it names, so a change shows up in a
+# running game or in the sprite viewer (keyumi_client --viewer) when saved.
+#
+# Art direction (side-on):
+#   * One palette, Endesga 32, for every figure; tiles mix darker steps of it.
+#   * 14 art pixels to a world unit for figures, tiles, arrows, and effects,
+#     TowerFall's scale: a player about 14 pixels tall. The client draws at
+#     whole multiples of it, letterboxed, without smoothing.
+#   * Side-on views: a figure faces right on its sheet and is mirrored to
+#     face left. Sheets store five aims (E NE N S SE) and only the arms and
+#     what they hold turn with the aim; the body stays side-on. An animation
+#     in which nothing aims stores one row (facings=2).
+#   * Lit from the top left: every shape lit on that side and shaded on the
+#     other, in three steps of its colour ramp.
+#   * A one-pixel outline in the darkest colour around every figure, drawn
+#     after it is posed, so a figure turned or squashed keeps its edge.
+#   * The anchor is the body's center, and feet rest on the hitbox's bottom.
+#   * The player has five outfits, each its own silhouette (a pointed hood,
+#     a wide brim, a horned helm, a long scarf, a feathered cap). The cloth
+#     is light greys, tinted with the seat's colour; skin, wood, steel, and
+#     outlines are on a detail sheet drawn over it untinted; and the arrow on
+#     the string is on a third, drawn only while the quiver holds one. A
+#     rival wears the same outfit, masked.
+#   * Monsters keep their own colours, earthy or dark where the seats are
+#     bright, with silhouettes that differ at a glance, and every ability
+#     builds its wind-up over frames 0 to 2, lands the blow on frame 3, and
+#     settles over 4 to 6 (phases=3,1,3); every hit kills, so a wind-up has
+#     to read. Each also has hurt (rocked back, white with the hit) and dead
+#     (six frames of going down its own way), and walkers a pose for the air.
+#   * Blocks are solid with a lit top edge where open to the sky, sides, an
+#     underside, and corners where they meet the air, and inside a few
+#     variants picked by position; ledges are thin; and each theme has a back
+#     layer wider than any arena.
+#
+# Each section is one sheet:
+#   [player]            the first outfit, for every seat that wears it
+#   [player kit=N]      outfit N (1 to 4); a seat wears the outfit its look
+#                       picks (client/src/looks.hpp)
+#   [rival], [rival kit=N]
+#                       a rival in that outfit
+#   [player_blade], [player_blade kit=N]
+#                       that outfit with no bow, for rules without one
+#   [player N]          seat N's own sheet, whatever its outfit
+#   [NAME]              the monster kind NAME from config/monsters.toml
+#
+#   sheet = sprites/NAME.png     where it is, under assets/
+#   detail = sprites/NAME_detail.png
+#                                the same layout, drawn over the sheet and
+#                                never tinted
+#   nocked = sprites/NAME_nocked.png
+#                                the same again: the arrow on the string,
+#                                drawn over the rest while the archer has an
+#                                arrow to shoot
+#   frame = W H                  pixels per frame
+#   size = S                     world units one frame's width covers
+#   anchor = X Y                 where the body's center sits in a frame,
+#                                as fractions from the top left
+#   facings = 8                  1, 2, 4, or 8 directions, from east turning
+#                                counter-clockwise: E NE N NW W SW S SE
+#   mirror = 1                   leave out the directions that face left; they
+#                                are the right-facing rows flipped. 8 facings
+#                                then store E NE N S SE, 4 store E N S, 2 store E
+#   tint = 1                     multiply by the seat's or kind's color, for art
+#                                drawn in light neutral tones
+#   anim = NAME row=R frames=N [fps=F] [loop=0] [phases=S,A,R] [facings=F]
+#          [stride=D]
+#       An animation starts at row R and has one row per stored facing, in
+#       the order above, with its frames running left to right. facings=F
+#       gives it fewer directions than the sheet, for one in which nothing
+#       aims: facings=2 is one row, mirrored to face left. stride=D steps a
+#       frame for every D world units the body covers instead of by the
+#       clock, so feet keep pace with the ground.
+#
+# The game asks for animations by name, and falls back when one is missing:
+#   players   idle, run, jump, fall, slide (down a wall), swing, dash, shoot
+#             and shoot_air (the bow's release, recoil, and the next arrow
+#             nocked, over its cooldown), dead; slide falls back to fall,
+#             shoot_air to shoot, and shoot to what the body is doing
+#   monsters  idle, move, jump and fall (walkers and hoppers under gravity),
+#             land (a hopper's first moments down), hurt (staggered or
+#             dazed), dead (its body after it falls, which the client draws
+#             from the death effect), and one per ability, named after it:
+#             claw, firebolt, ... An ability without its own falls back to
+#             its type (melee, projectile, lunge, slam, summon), then to
+#             `attack`; hurt and land fall back to idle, dead to hurt.
+#
+# idle, run, move, land, and hurt loop at their fps, each figure a little
+# out of step with the next. jump and fall follow the body: jump's frames go
+# from the take-off to the top as it slows, fall's first frame is the top
+# and the rest flutter on the clock. A swing or an ability with
+# phases=S,A,R puts S frames over its startup, A over the ticks it can hit,
+# and R over its recovery, however long the ruleset makes each, so the frame
+# that shows the blow is always the frame it can land; without phases the
+# frames spread evenly over the whole thing. dash follows the dash's
+# progress, shoot the bow's cooldown, and dead plays over half a second from
+# the fall and rests on its last frame.
+#
+# Everything else is one image each:
+#   sprites/arrow_normal.png, arrow_ricochet.png, arrow_explosive.png:
+#     pointing right, head at the right edge, at 14 pixels a unit like the
+#     rest; the shaft and fletching are tinted with the shooter's colour,
+#     and the head, on arrow_KIND_detail.png, is not, so its kind always reads
+#   sprites/pickup_normal.png, pickup_ricochet.png, pickup_explosive.png,
+#     pickup_shield.png, pickup_quiver.png, pickup_wings.png: square icons for
+#     what a chest held
+#   sprites/chest.png: a treasure chest, drawn pickup_size units wide and
+#     standing on the bottom of its body
+#   sprites/floor.png, sprites/wall.png: the standard look's back layer and
+#     block, repeated every floor_tile and wall_tile world units
+#   sprites/themes/NAME/: back.png, the theme's back layer behind the arena;
+#     wall.png, the inside of a block, a row of variants; top.png, a block's
+#     lit top edge; side.png, bottom.png, and corner.png, its faces where it
+#     meets the air; and ledge.png, a one-way ledge (see themes.toml and
+#     tools/gen_sprites.py)
+#   sprites/shield.png: the bubble around a shielded player
+#   sprites/fx/hit.png, puff.png, spawn.png, sparkle.png, dust.png, chest.png:
+#     effects, strips of square frames played once where something happens
+#   sprites/logo.png: the title on the main menu
+#   sprites/font.png: the pixel font, characters 32 to 126, for
+#     LoadFontFromImage(image, MAGENTA, 32)
+
+pickup_size = 1.0
+floor_tile = 32.0
+wall_tile = 1.0
+filter = nearest
+
+[player]
+sheet = sprites/player.png
+detail = sprites/player_detail.png
+nocked = sprites/player_nocked.png
+frame = 32 32
+size = 2.286
+facings = 8
+mirror = 1
+tint = 1
+anim = idle row=0 frames=4 fps=5
+anim = run row=5 frames=6 fps=14 stride=0.55
+anim = jump row=10 frames=2 fps=8
+anim = fall row=15 frames=3 fps=10
+anim = slide row=20 frames=2 fps=6 facings=2
+anim = swing row=21 frames=5 phases=2,1,2
+anim = dash row=26 frames=3
+anim = shoot row=31 frames=4
+anim = shoot_air row=36 frames=4
+anim = dead row=41 frames=6 loop=0 facings=2
+
+[rival]
+sheet = sprites/player.png
+detail = sprites/rival_detail.png
+nocked = sprites/player_nocked.png
+frame = 32 32
+size = 2.286
+facings = 8
+mirror = 1
+tint = 1
+anim = idle row=0 frames=4 fps=5
+anim = run row=5 frames=6 fps=14 stride=0.55
+anim = jump row=10 frames=2 fps=8
+anim = fall row=15 frames=3 fps=10
+anim = slide row=20 frames=2 fps=6 facings=2
+anim = swing row=21 frames=5 phases=2,1,2
+anim = dash row=26 frames=3
+anim = shoot row=31 frames=4
+anim = shoot_air row=36 frames=4
+anim = dead row=41 frames=6 loop=0 facings=2
+
+[player_blade]
+sheet = sprites/player.png
+detail = sprites/player_blade_detail.png
+frame = 32 32
+size = 2.286
+facings = 8
+mirror = 1
+tint = 1
+anim = idle row=0 frames=4 fps=5
+anim = run row=5 frames=6 fps=14 stride=0.55
+anim = jump row=10 frames=2 fps=8
+anim = fall row=15 frames=3 fps=10
+anim = slide row=20 frames=2 fps=6 facings=2
+anim = swing row=21 frames=5 phases=2,1,2
+anim = dash row=26 frames=3
+anim = shoot row=31 frames=4
+anim = shoot_air row=36 frames=4
+anim = dead row=41 frames=6 loop=0 facings=2
+
+[player kit=1]
+sheet = sprites/player_kit1.png
+detail = sprites/player_kit1_detail.png
+nocked = sprites/player_kit1_nocked.png
+frame = 32 32
+size = 2.286
+facings = 8
+mirror = 1
+tint = 1
+anim = idle row=0 frames=4 fps=5
+anim = run row=5 frames=6 fps=14 stride=0.55
+anim = jump row=10 frames=2 fps=8
+anim = fall row=15 frames=3 fps=10
+anim = slide row=20 frames=2 fps=6 facings=2
+anim = swing row=21 frames=5 phases=2,1,2
+anim = dash row=26 frames=3
+anim = shoot row=31 frames=4
+anim = shoot_air row=36 frames=4
+anim = dead row=41 frames=6 loop=0 facings=2
+
+[rival kit=1]
+sheet = sprites/player_kit1.png
+detail = sprites/rival_kit1_detail.png
+nocked = sprites/player_kit1_nocked.png
+frame = 32 32
+size = 2.286
+facings = 8
+mirror = 1
+tint = 1
+anim = idle row=0 frames=4 fps=5
+anim = run row=5 frames=6 fps=14 stride=0.55
+anim = jump row=10 frames=2 fps=8
+anim = fall row=15 frames=3 fps=10
+anim = slide row=20 frames=2 fps=6 facings=2
+anim = swing row=21 frames=5 phases=2,1,2
+anim = dash row=26 frames=3
+anim = shoot row=31 frames=4
+anim = shoot_air row=36 frames=4
+anim = dead row=41 frames=6 loop=0 facings=2
+
+[player_blade kit=1]
+sheet = sprites/player_kit1.png
+detail = sprites/player_kit1_blade_detail.png
+frame = 32 32
+size = 2.286
+facings = 8
+mirror = 1
+tint = 1
+anim = idle row=0 frames=4 fps=5
+anim = run row=5 frames=6 fps=14 stride=0.55
+anim = jump row=10 frames=2 fps=8
+anim = fall row=15 frames=3 fps=10
+anim = slide row=20 frames=2 fps=6 facings=2
+anim = swing row=21 frames=5 phases=2,1,2
+anim = dash row=26 frames=3
+anim = shoot row=31 frames=4
+anim = shoot_air row=36 frames=4
+anim = dead row=41 frames=6 loop=0 facings=2
+
+[player kit=2]
+sheet = sprites/player_kit2.png
+detail = sprites/player_kit2_detail.png
+nocked = sprites/player_kit2_nocked.png
+frame = 32 32
+size = 2.286
+facings = 8
+mirror = 1
+tint = 1
+anim = idle row=0 frames=4 fps=5
+anim = run row=5 frames=6 fps=14 stride=0.55
+anim = jump row=10 frames=2 fps=8
+anim = fall row=15 frames=3 fps=10
+anim = slide row=20 frames=2 fps=6 facings=2
+anim = swing row=21 frames=5 phases=2,1,2
+anim = dash row=26 frames=3
+anim = shoot row=31 frames=4
+anim = shoot_air row=36 frames=4
+anim = dead row=41 frames=6 loop=0 facings=2
+
+[rival kit=2]
+sheet = sprites/player_kit2.png
+detail = sprites/rival_kit2_detail.png
+nocked = sprites/player_kit2_nocked.png
+frame = 32 32
+size = 2.286
+facings = 8
+mirror = 1
+tint = 1
+anim = idle row=0 frames=4 fps=5
+anim = run row=5 frames=6 fps=14 stride=0.55
+anim = jump row=10 frames=2 fps=8
+anim = fall row=15 frames=3 fps=10
+anim = slide row=20 frames=2 fps=6 facings=2
+anim = swing row=21 frames=5 phases=2,1,2
+anim = dash row=26 frames=3
+anim = shoot row=31 frames=4
+anim = shoot_air row=36 frames=4
+anim = dead row=41 frames=6 loop=0 facings=2
+
+[player_blade kit=2]
+sheet = sprites/player_kit2.png
+detail = sprites/player_kit2_blade_detail.png
+frame = 32 32
+size = 2.286
+facings = 8
+mirror = 1
+tint = 1
+anim = idle row=0 frames=4 fps=5
+anim = run row=5 frames=6 fps=14 stride=0.55
+anim = jump row=10 frames=2 fps=8
+anim = fall row=15 frames=3 fps=10
+anim = slide row=20 frames=2 fps=6 facings=2
+anim = swing row=21 frames=5 phases=2,1,2
+anim = dash row=26 frames=3
+anim = shoot row=31 frames=4
+anim = shoot_air row=36 frames=4
+anim = dead row=41 frames=6 loop=0 facings=2
+
+[player kit=3]
+sheet = sprites/player_kit3.png
+detail = sprites/player_kit3_detail.png
+nocked = sprites/player_kit3_nocked.png
+frame = 32 32
+size = 2.286
+facings = 8
+mirror = 1
+tint = 1
+anim = idle row=0 frames=4 fps=5
+anim = run row=5 frames=6 fps=14 stride=0.55
+anim = jump row=10 frames=2 fps=8
+anim = fall row=15 frames=3 fps=10
+anim = slide row=20 frames=2 fps=6 facings=2
+anim = swing row=21 frames=5 phases=2,1,2
+anim = dash row=26 frames=3
+anim = shoot row=31 frames=4
+anim = shoot_air row=36 frames=4
+anim = dead row=41 frames=6 loop=0 facings=2
+
+[rival kit=3]
+sheet = sprites/player_kit3.png
+detail = sprites/rival_kit3_detail.png
+nocked = sprites/player_kit3_nocked.png
+frame = 32 32
+size = 2.286
+facings = 8
+mirror = 1
+tint = 1
+anim = idle row=0 frames=4 fps=5
+anim = run row=5 frames=6 fps=14 stride=0.55
+anim = jump row=10 frames=2 fps=8
+anim = fall row=15 frames=3 fps=10
+anim = slide row=20 frames=2 fps=6 facings=2
+anim = swing row=21 frames=5 phases=2,1,2
+anim = dash row=26 frames=3
+anim = shoot row=31 frames=4
+anim = shoot_air row=36 frames=4
+anim = dead row=41 frames=6 loop=0 facings=2
+
+[player_blade kit=3]
+sheet = sprites/player_kit3.png
+detail = sprites/player_kit3_blade_detail.png
+frame = 32 32
+size = 2.286
+facings = 8
+mirror = 1
+tint = 1
+anim = idle row=0 frames=4 fps=5
+anim = run row=5 frames=6 fps=14 stride=0.55
+anim = jump row=10 frames=2 fps=8
+anim = fall row=15 frames=3 fps=10
+anim = slide row=20 frames=2 fps=6 facings=2
+anim = swing row=21 frames=5 phases=2,1,2
+anim = dash row=26 frames=3
+anim = shoot row=31 frames=4
+anim = shoot_air row=36 frames=4
+anim = dead row=41 frames=6 loop=0 facings=2
+
+[player kit=4]
+sheet = sprites/player_kit4.png
+detail = sprites/player_kit4_detail.png
+nocked = sprites/player_kit4_nocked.png
+frame = 32 32
+size = 2.286
+facings = 8
+mirror = 1
+tint = 1
+anim = idle row=0 frames=4 fps=5
+anim = run row=5 frames=6 fps=14 stride=0.55
+anim = jump row=10 frames=2 fps=8
+anim = fall row=15 frames=3 fps=10
+anim = slide row=20 frames=2 fps=6 facings=2
+anim = swing row=21 frames=5 phases=2,1,2
+anim = dash row=26 frames=3
+anim = shoot row=31 frames=4
+anim = shoot_air row=36 frames=4
+anim = dead row=41 frames=6 loop=0 facings=2
+
+[rival kit=4]
+sheet = sprites/player_kit4.png
+detail = sprites/rival_kit4_detail.png
+nocked = sprites/player_kit4_nocked.png
+frame = 32 32
+size = 2.286
+facings = 8
+mirror = 1
+tint = 1
+anim = idle row=0 frames=4 fps=5
+anim = run row=5 frames=6 fps=14 stride=0.55
+anim = jump row=10 frames=2 fps=8
+anim = fall row=15 frames=3 fps=10
+anim = slide row=20 frames=2 fps=6 facings=2
+anim = swing row=21 frames=5 phases=2,1,2
+anim = dash row=26 frames=3
+anim = shoot row=31 frames=4
+anim = shoot_air row=36 frames=4
+anim = dead row=41 frames=6 loop=0 facings=2
+
+[player_blade kit=4]
+sheet = sprites/player_kit4.png
+detail = sprites/player_kit4_blade_detail.png
+frame = 32 32
+size = 2.286
+facings = 8
+mirror = 1
+tint = 1
+anim = idle row=0 frames=4 fps=5
+anim = run row=5 frames=6 fps=14 stride=0.55
+anim = jump row=10 frames=2 fps=8
+anim = fall row=15 frames=3 fps=10
+anim = slide row=20 frames=2 fps=6 facings=2
+anim = swing row=21 frames=5 phases=2,1,2
+anim = dash row=26 frames=3
+anim = shoot row=31 frames=4
+anim = shoot_air row=36 frames=4
+anim = dead row=41 frames=6 loop=0 facings=2
+
+[grunt]
+sheet = sprites/grunt.png
+frame = 32 32
+size = 2.286
+facings = 8
+mirror = 1
+tint = 0
+anim = idle row=0 frames=4 fps=6 facings=2
+anim = move row=1 frames=6 fps=10 facings=2 stride=0.45
+anim = jump row=2 frames=2 fps=8 facings=2
+anim = fall row=3 frames=2 fps=8 facings=2
+anim = claw row=4 frames=7 phases=3,1,3
+anim = hurt row=9 frames=2 fps=12 facings=2
+anim = dead row=10 frames=6 loop=0 facings=2
+
+[archer]
+sheet = sprites/archer.png
+frame = 32 32
+size = 2.286
+facings = 8
+mirror = 1
+tint = 0
+anim = idle row=0 frames=4 fps=6 facings=2
+anim = move row=1 frames=6 fps=10 facings=2 stride=0.35
+anim = jump row=2 frames=2 fps=8 facings=2
+anim = fall row=3 frames=2 fps=8 facings=2
+anim = arrow row=4 frames=7 phases=3,1,3
+anim = bite row=9 frames=7 phases=3,1,3
+anim = hurt row=14 frames=2 fps=12 facings=2
+anim = dead row=15 frames=6 loop=0 facings=2
+
+[bat]
+sheet = sprites/bat.png
+frame = 24 24
+size = 1.714
+facings = 8
+mirror = 1
+tint = 0
+anim = idle row=0 frames=4 fps=6 facings=2
+anim = move row=1 frames=6 fps=10 facings=2
+anim = bite row=2 frames=7 phases=3,1,3
+anim = hurt row=7 frames=2 fps=12 facings=2
+anim = dead row=8 frames=6 loop=0 facings=2
+
+[brute]
+sheet = sprites/brute.png
+frame = 48 48
+size = 3.429
+facings = 8
+mirror = 1
+tint = 0
+anim = idle row=0 frames=4 fps=6 facings=2
+anim = move row=1 frames=6 fps=10 facings=2 stride=0.26
+anim = jump row=2 frames=2 fps=8 facings=2
+anim = fall row=3 frames=2 fps=8 facings=2
+anim = cleave row=4 frames=7 phases=3,1,3
+anim = ground_slam row=9 frames=7 phases=3,1,3
+anim = hurt row=14 frames=2 fps=12 facings=2
+anim = dead row=15 frames=6 loop=0 facings=2
+
+[imp]
+sheet = sprites/imp.png
+frame = 32 32
+size = 2.286
+facings = 8
+mirror = 1
+tint = 0
+anim = idle row=0 frames=4 fps=6 facings=2
+anim = move row=1 frames=6 fps=10 facings=2
+anim = firebolt row=2 frames=7 phases=3,1,3
+anim = claw row=7 frames=7 phases=3,1,3
+anim = hurt row=12 frames=2 fps=12 facings=2
+anim = dead row=13 frames=6 loop=0 facings=2
+
+[slime]
+sheet = sprites/slime.png
+frame = 32 32
+size = 2.286
+facings = 8
+mirror = 1
+tint = 0
+anim = idle row=0 frames=4 fps=6 facings=2
+anim = move row=1 frames=6 fps=10 facings=2
+anim = jump row=2 frames=2 fps=8 facings=2
+anim = fall row=3 frames=2 fps=8 facings=2
+anim = land row=4 frames=2 fps=10 facings=2
+anim = splat row=5 frames=7 phases=3,1,3
+anim = hurt row=10 frames=2 fps=12 facings=2
+anim = dead row=11 frames=6 loop=0 facings=2
+
+[wolf]
+sheet = sprites/wolf.png
+frame = 32 32
+size = 2.286
+facings = 8
+mirror = 1
+tint = 0
+anim = idle row=0 frames=4 fps=6 facings=2
+anim = move row=1 frames=6 fps=10 facings=2 stride=0.6
+anim = jump row=2 frames=2 fps=8 facings=2
+anim = fall row=3 frames=2 fps=8 facings=2
+anim = pounce row=4 frames=7 phases=3,1,3
+anim = bite row=9 frames=7 phases=3,1,3
+anim = hurt row=14 frames=2 fps=12 facings=2
+anim = dead row=15 frames=6 loop=0 facings=2
+
+[totem]
+sheet = sprites/totem.png
+frame = 40 40
+size = 2.857
+facings = 8
+mirror = 1
+tint = 0
+anim = idle row=0 frames=4 fps=6 facings=2
+anim = volley row=1 frames=7 phases=3,1,3
+anim = hurt row=6 frames=2 fps=12 facings=2
+anim = dead row=7 frames=6 loop=0 facings=2
+
+[shaman]
+sheet = sprites/shaman.png
+frame = 32 32
+size = 2.286
+facings = 8
+mirror = 1
+tint = 0
+anim = idle row=0 frames=4 fps=6 facings=2
+anim = move row=1 frames=6 fps=10 facings=2 stride=0.32
+anim = jump row=2 frames=2 fps=8 facings=2
+anim = fall row=3 frames=2 fps=8 facings=2
+anim = call_bats row=4 frames=7 phases=3,1,3
+anim = firebolt row=9 frames=7 phases=3,1,3
+anim = hurt row=14 frames=2 fps=12 facings=2
+anim = dead row=15 frames=6 loop=0 facings=2
+
+[warlord]
+sheet = sprites/warlord.png
+frame = 56 56
+size = 4
+facings = 8
+mirror = 1
+tint = 0
+anim = idle row=0 frames=4 fps=6 facings=2
+anim = move row=1 frames=6 fps=10 facings=2 stride=0.28
+anim = jump row=2 frames=2 fps=8 facings=2
+anim = fall row=3 frames=2 fps=8 facings=2
+anim = cleave row=4 frames=7 phases=3,1,3
+anim = ground_slam row=9 frames=7 phases=3,1,3
+anim = charge row=14 frames=7 phases=3,1,3
+anim = war_cry row=19 frames=7 phases=3,1,3
+anim = hurt row=24 frames=2 fps=12 facings=2
+anim = dead row=25 frames=6 loop=0 facings=2
+
+[target]
+sheet = sprites/target.png
+frame = 24 24
+size = 1.714
+facings = 8
+mirror = 1
+tint = 0
+anim = idle row=0 frames=4 fps=6 facings=2
+anim = dead row=1 frames=6 loop=0 facings=2

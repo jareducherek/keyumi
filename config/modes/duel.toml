@@ -1,0 +1,14 @@
+include = ["../ruleset.toml"]
+map = "pillars"
+
+[ruleset]
+name = "Last one standing"
+description = "Two to four players, one hit each: the last one up takes the round, and three rounds take the match."
+
+# A mode is an overlay on the base ruleset: it includes ruleset.toml, names
+# the map it is played on, and then changes whatever makes it a different
+# game. The menu can play it on any versus arena, with up to as many players
+# as the arena has spawns.
+
+[match]
+rounds_to_win = 3

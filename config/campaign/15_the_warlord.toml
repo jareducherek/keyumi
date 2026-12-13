@@ -1,0 +1,72 @@
+include = ["../ruleset.toml", "../monsters.toml"]
+map = "throne"
+
+[ruleset]
+name = "The Warlord"
+description = "Campaign 15: the throne room. His guard, his shamans, and then the warlord and his twin."
+
+[match]
+mode = "pvm"
+player_count = 2
+round_time = 0
+pickup_interval = 360
+stage_intermission = 200
+stage_heal = 30
+stage_revive = true
+# One hit ends you. A fallen partner is back when the stage is cleared,
+# and everyone down starts the mission again, at once.
+stage_retry = "mission"
+
+# No swords and no quiver refill: spent arrows lie where they land to be
+# picked back up, at most three on the ground, and a dash catches one flying.
+[players]
+bow_regen = 0
+
+# Stage 1: the guard at the doors.
+[[stages]]
+max_alive = 10
+
+[[stages.waves]]
+spawns = [
+  { monster = "grunt", count = 4, delay = 60, interval = 30, per_player = 1, at = "door" },
+  { monster = "archer", count = 2, delay = 90, interval = 60, per_player = 1, at = "flank" },
+]
+
+[[stages.waves]]
+trigger = "remaining"
+alive = 2
+spawns = [
+  { monster = "wolf", count = 4, delay = 0, interval = 20, per_player = 1, at = "rear" },
+]
+
+# Stage 2: the shamans on the dais, with totems either side.
+[[stages]]
+max_alive = 14
+
+[[stages.waves]]
+spawns = [
+  { monster = "shaman", count = 2, delay = 30, interval = 90, at = "dais" },
+  { monster = "totem", count = 1, delay = 0, at = "flank" },
+  { monster = "imp", count = 3, delay = 120, interval = 40, per_player = 1, at = "door" },
+]
+
+# Stage 3: the warlord.
+[[stages]]
+max_alive = 12
+
+[[stages.waves]]
+spawns = [
+  { monster = "warlord", count = 1, delay = 60, at = "dais" },
+  { monster = "grunt", count = 3, delay = 120, interval = 45, per_player = 1, at = "door" },
+  { monster = "archer", count = 2, delay = 240, interval = 60, per_player = 1, at = "flank" },
+  { monster = "wolf", count = 3, delay = 360, interval = 30, per_player = 1, at = "rear" },
+]
+
+[[stages.waves]]
+trigger = "remaining"
+alive = 2
+spawns = [
+  { monster = "brute", count = 1, delay = 0, at = "dais" },
+  { monster = "shaman", count = 1, delay = 60, at = "door" },
+  { monster = "bat", count = 4, delay = 90, interval = 15, per_player = 2, at = "flank" },
+]

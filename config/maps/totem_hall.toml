@@ -1,0 +1,31 @@
+[map]
+name = "Totem Hall"
+description = "A hall with a plinth at each end where totems take root, doors high in the walls for their guard, and gaps in the floor."
+tags = ["platforming", "pvm", "campaign", "wrapping"]
+players = [1, 2]
+symmetry = ["mirror_x"]
+theme = "dungeon"
+
+[arena]
+wrap = { x = true, y = true }
+
+[tiles]
+monsters = { d = "door", p = "plinth_w", q = "plinth_e", s = "side" }
+rows = """
+####....########....####
+........s......s........
+.d....................d.
+###..................###
+........................
+........................
+......-----..-----......
+........................
+.d....................d.
+###.....--------.....###
+........................
+...p................q...
+#####..............#####
+#####....1....2....#####
+#####..............#####
+####....########....####
+"""

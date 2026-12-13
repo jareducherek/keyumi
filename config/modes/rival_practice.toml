@@ -1,0 +1,43 @@
+include = ["../ruleset.toml", "../monsters.toml"]
+map = "pillar_court"
+
+[ruleset]
+name = "Rival practice"
+description = "A party of two against a rival archer and the monsters around it, for training a rival by self-play."
+listed = false
+
+# The rival is the last seat and comes in at once, through the entrances,
+# with grunts, bats, and archers coming in all along. The party wins by
+# clearing the stage, the rival's side by downing both, or by lasting the
+# minute. Train it with --learner-seat 2.
+
+[match]
+mode = "pvm"
+player_count = 3
+round_time = 3600
+pickup_interval = 600
+stage_revive = false
+rival_count = 1
+rival_stage = 1
+rival_delay = 30
+
+[players]
+bow_regen = 0
+
+[[stages]]
+max_alive = 8
+
+[[stages.waves]]
+spawns = [
+  { monster = "grunt", count = 4, delay = 60, interval = 90, at = "west" },
+  { monster = "grunt", count = 4, delay = 105, interval = 90, at = "east" },
+  { monster = "bat", count = 3, delay = 240, interval = 150, at = "north" },
+]
+
+[[stages.waves]]
+trigger = "after"
+ticks = 600
+spawns = [
+  { monster = "wolf", count = 2, delay = 0, interval = 120, at = "south" },
+  { monster = "archer", count = 2, delay = 120, interval = 240, at = "north" },
+]

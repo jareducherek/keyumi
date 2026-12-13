@@ -1,0 +1,31 @@
+[map]
+name = "The Gauntlet"
+description = "A wide hall of basalt over the lava, with ways in at every corner and along the edges, gaps in the floor, and nowhere that stays safe for long."
+tags = ["platforming", "pvm", "campaign", "wrapping"]
+players = [1, 2]
+symmetry = ["mirror_x"]
+theme = "lava"
+
+[arena]
+wrap = { x = true, y = true }
+
+[tiles]
+monsters = { c = "corner", e = "edge" }
+rows = """
+#####....########....#####
+..........................
+.c.........e..e.........c.
+.---.......----.......---.
+..........................
+..........................
+....-----........-----....
+..........................
+.e......................e.
+###.......######.......###
+..........................
+..........................
+...-----..........-----...
+............##............
+.c........1.##.2........c.
+#####....########....#####
+"""

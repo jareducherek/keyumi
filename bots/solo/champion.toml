@@ -1,0 +1,698 @@
+# The solo champion: the best bot alone so far, as python -m keyumi.training.lab judged it.
+# results hold what it scored on each seed set (eval, A, B, and the holdout C), so a
+# candidate is compared with it on the same games. Written by lab baseline and lab promote.
+label = "exp-41"
+kind = "mlp"
+spec = "runs/lab/exp-41/policy-10027008.kmlp"
+source = "runs/lab/exp-41/policy-10027008.kmlp"
+checkpoint = "runs/lab/exp-41/checkpoint-10027008.pt"
+run = "runs/lab/exp-41"
+promoted = "2026-12-12T22:22:02"
+commit = "080c44c-dirty"
+observation_size = 493
+
+[scores]
+A = 46.7487213002793
+B = 46.06604393202328
+C = 45.296786952081035
+eval = 47.75907018359334
+
+[results.A.01_first_blood]
+games = 64
+cleared = 64
+clear_rate = 1.0
+low = 0.9433739770288436
+high = 1.0
+median_clear_s = 16.008333333333333
+p90_clear_s = 16.983333333333334
+median_s = 16.008333333333333
+
+[results.A.02_wolf_run]
+games = 64
+cleared = 53
+clear_rate = 0.828125
+low = 0.7178655850983409
+high = 0.9012235873268377
+median_clear_s = 22.716666666666665
+p90_clear_s = 29.630000000000003
+median_s = 22.583333333333332
+
+[results.A.03_the_ridge]
+games = 64
+cleared = 46
+clear_rate = 0.71875
+low = 0.598658376004965
+high = 0.8140677389451542
+median_clear_s = 22.858333333333334
+p90_clear_s = 30.641666666666666
+median_s = 21.591666666666665
+
+[results.A.04_the_bog]
+games = 64
+cleared = 35
+clear_rate = 0.546875
+low = 0.42573382520679776
+high = 0.6627074851396563
+median_clear_s = 27.733333333333334
+p90_clear_s = 32.18666666666667
+median_s = 24.833333333333332
+
+[results.A.05_crypt_of_imps]
+games = 64
+cleared = 17
+clear_rate = 0.265625
+low = 0.17296238569537764
+high = 0.38483106257235195
+median_clear_s = 35.016666666666666
+p90_clear_s = 61.77666666666668
+median_s = 26.483333333333334
+
+[results.A.06_the_belfry]
+games = 64
+cleared = 35
+clear_rate = 0.546875
+low = 0.42573382520679776
+high = 0.6627074851396563
+median_clear_s = 31.4
+p90_clear_s = 41.300000000000004
+median_s = 29.041666666666668
+
+[results.A.07_totem_hall]
+games = 64
+cleared = 14
+clear_rate = 0.21875
+low = 0.13502197461349755
+high = 0.3343301633077779
+median_clear_s = 33.65
+p90_clear_s = 40.84
+median_s = 16.208333333333332
+
+[results.A.08_the_brute]
+games = 64
+cleared = 50
+clear_rate = 0.78125
+low = 0.665669836692222
+high = 0.8649780253865025
+median_clear_s = 32.766666666666666
+p90_clear_s = 38.90166666666667
+median_s = 32.21666666666667
+
+[results.A.09_frost_ledges]
+games = 64
+cleared = 50
+clear_rate = 0.78125
+low = 0.665669836692222
+high = 0.8649780253865025
+median_clear_s = 25.725
+p90_clear_s = 32.20166666666666
+median_s = 25.308333333333334
+
+[results.A.10_glacier_loop]
+games = 64
+cleared = 17
+clear_rate = 0.265625
+low = 0.17296238569537764
+high = 0.38483106257235195
+median_clear_s = 33.45
+p90_clear_s = 47.35000000000001
+median_s = 23.908333333333335
+
+[results.A.11_avalanche]
+games = 64
+cleared = 22
+clear_rate = 0.34375
+low = 0.2392297503546903
+high = 0.46596588182379606
+median_clear_s = 41.6
+p90_clear_s = 51.50666666666667
+median_s = 36.608333333333334
+
+[results.A.12_ember_steps]
+games = 64
+cleared = 46
+clear_rate = 0.71875
+low = 0.598658376004965
+high = 0.8140677389451542
+median_clear_s = 28.266666666666666
+p90_clear_s = 35.21666666666667
+median_s = 27.675
+
+[results.A.13_the_forge]
+games = 64
+cleared = 14
+clear_rate = 0.21875
+low = 0.13502197461349755
+high = 0.3343301633077779
+median_clear_s = 56.11666666666667
+p90_clear_s = 169.98166666666674
+median_s = 24.633333333333333
+
+[results.A.14_the_gauntlet]
+games = 64
+cleared = 7
+clear_rate = 0.109375
+low = 0.054000447526830544
+high = 0.20898863291938535
+median_clear_s = 78.55
+p90_clear_s = 111.90666666666667
+median_s = 29.516666666666666
+
+[results.A.15_the_warlord]
+games = 64
+cleared = 6
+clear_rate = 0.09375
+low = 0.04367765783128784
+high = 0.1898309858327767
+median_clear_s = 59.075
+p90_clear_s = 76.24166666666667
+median_s = 28.683333333333334
+
+[results.A.survival]
+games = 64
+cleared = 1
+clear_rate = 0.015625
+low = 0.0027634707504014047
+high = 0.08334298900290629
+median_clear_s = 296.6333333333333
+p90_clear_s = 296.6333333333333
+median_s = 26.566666666666666
+
+[results.A.coop_stages]
+games = 64
+cleared = 8
+clear_rate = 0.125
+low = 0.064721653926208
+high = 0.22774786330215924
+median_clear_s = 61.125
+p90_clear_s = 73.68666666666667
+median_s = 26.941666666666666
+
+[results.B.01_first_blood]
+games = 64
+cleared = 63
+clear_rate = 0.984375
+low = 0.9166570109970937
+high = 0.9972365292495986
+median_clear_s = 16.166666666666668
+p90_clear_s = 17.53333333333333
+median_s = 16.166666666666668
+
+[results.B.02_wolf_run]
+games = 64
+cleared = 53
+clear_rate = 0.828125
+low = 0.7178655850983409
+high = 0.9012235873268377
+median_clear_s = 22.883333333333333
+p90_clear_s = 27.990000000000002
+median_s = 22.516666666666666
+
+[results.B.03_the_ridge]
+games = 64
+cleared = 39
+clear_rate = 0.609375
+low = 0.486916942944024
+high = 0.7194461145310355
+median_clear_s = 22.45
+p90_clear_s = 30.59666666666667
+median_s = 20.258333333333333
+
+[results.B.04_the_bog]
+games = 64
+cleared = 34
+clear_rate = 0.53125
+low = 0.41071875000475133
+high = 0.6482421235595515
+median_clear_s = 27.258333333333333
+p90_clear_s = 30.861666666666668
+median_s = 25.008333333333333
+
+[results.B.05_crypt_of_imps]
+games = 64
+cleared = 23
+clear_rate = 0.359375
+low = 0.2528823053221461
+high = 0.48179376363849163
+median_clear_s = 39.18333333333333
+p90_clear_s = 65.65666666666667
+median_s = 32.333333333333336
+
+[results.B.06_the_belfry]
+games = 64
+cleared = 44
+clear_rate = 0.6875
+low = 0.5660743364084737
+high = 0.7876909049773426
+median_clear_s = 31.141666666666666
+p90_clear_s = 36.99166666666667
+median_s = 29.216666666666665
+
+[results.B.07_totem_hall]
+games = 64
+cleared = 13
+clear_rate = 0.203125
+low = 0.12273302562695812
+high = 0.3171386755121659
+median_clear_s = 38.86666666666667
+p90_clear_s = 54.976666666666674
+median_s = 19.775
+
+[results.B.08_the_brute]
+games = 64
+cleared = 46
+clear_rate = 0.71875
+low = 0.598658376004965
+high = 0.8140677389451542
+median_clear_s = 33.025
+p90_clear_s = 40.075
+median_s = 32.125
+
+[results.B.09_frost_ledges]
+games = 64
+cleared = 49
+clear_rate = 0.765625
+low = 0.6486650974929234
+high = 0.8525023278036498
+median_clear_s = 26.633333333333333
+p90_clear_s = 31.866666666666667
+median_s = 25.608333333333334
+
+[results.B.10_glacier_loop]
+games = 64
+cleared = 17
+clear_rate = 0.265625
+low = 0.17296238569537764
+high = 0.38483106257235195
+median_clear_s = 32.483333333333334
+p90_clear_s = 74.44666666666669
+median_s = 25.625
+
+[results.B.11_avalanche]
+games = 64
+cleared = 27
+clear_rate = 0.421875
+low = 0.3086959366145158
+high = 0.5439018794747275
+median_clear_s = 41.3
+p90_clear_s = 52.59666666666668
+median_s = 34.358333333333334
+
+[results.B.12_ember_steps]
+games = 64
+cleared = 44
+clear_rate = 0.6875
+low = 0.5660743364084737
+high = 0.7876909049773426
+median_clear_s = 29.041666666666664
+p90_clear_s = 32.653333333333336
+median_s = 27.991666666666667
+
+[results.B.13_the_forge]
+games = 64
+cleared = 12
+clear_rate = 0.1875
+low = 0.11064534880922097
+high = 0.29974591554775176
+median_clear_s = 43.88333333333333
+p90_clear_s = 441.175
+median_s = 29.058333333333334
+
+[results.B.14_the_gauntlet]
+games = 64
+cleared = 3
+clear_rate = 0.046875
+low = 0.016068725432185196
+high = 0.12899860788542522
+median_clear_s = 67.9
+p90_clear_s = 87.19333333333333
+median_s = 23.6
+
+[results.B.15_the_warlord]
+games = 64
+cleared = 6
+clear_rate = 0.09375
+low = 0.04367765783128784
+high = 0.1898309858327767
+median_clear_s = 62.325
+p90_clear_s = 69.18333333333334
+median_s = 23.208333333333332
+
+[results.B.survival]
+games = 64
+cleared = 2
+clear_rate = 0.03125
+low = 0.00861195771251659
+high = 0.10697493882294247
+median_clear_s = 48.20833333333333
+p90_clear_s = 49.86833333333333
+median_s = 23.625
+
+[results.B.coop_stages]
+games = 64
+cleared = 5
+clear_rate = 0.078125
+low = 0.03383067809543547
+high = 0.1701975287864777
+median_clear_s = 57.416666666666664
+p90_clear_s = 62.58
+median_s = 27.158333333333335
+
+[results.C.01_first_blood]
+games = 64
+cleared = 64
+clear_rate = 1.0
+low = 0.9433739770288436
+high = 1.0
+median_clear_s = 15.991666666666667
+p90_clear_s = 17.598333333333333
+median_s = 15.991666666666667
+
+[results.C.02_wolf_run]
+games = 64
+cleared = 50
+clear_rate = 0.78125
+low = 0.665669836692222
+high = 0.8649780253865025
+median_clear_s = 22.45
+p90_clear_s = 26.455
+median_s = 22.191666666666666
+
+[results.C.03_the_ridge]
+games = 64
+cleared = 43
+clear_rate = 0.671875
+low = 0.5499887622745426
+high = 0.7742960423291224
+median_clear_s = 23.583333333333332
+p90_clear_s = 29.49
+median_s = 21.541666666666668
+
+[results.C.04_the_bog]
+games = 64
+cleared = 32
+clear_rate = 0.5
+low = 0.38101888493214947
+high = 0.6189811150678505
+median_clear_s = 26.791666666666668
+p90_clear_s = 30.195
+median_s = 25.4
+
+[results.C.05_crypt_of_imps]
+games = 64
+cleared = 18
+clear_rate = 0.28125
+low = 0.18593226105484584
+high = 0.40134162399503504
+median_clear_s = 41.93333333333334
+p90_clear_s = 66.98833333333333
+median_s = 27.716666666666665
+
+[results.C.06_the_belfry]
+games = 64
+cleared = 46
+clear_rate = 0.71875
+low = 0.598658376004965
+high = 0.8140677389451542
+median_clear_s = 29.666666666666664
+p90_clear_s = 34.19166666666666
+median_s = 28.941666666666666
+
+[results.C.07_totem_hall]
+games = 64
+cleared = 15
+clear_rate = 0.234375
+low = 0.1474976721963502
+high = 0.35133490250707655
+median_clear_s = 44.95
+p90_clear_s = 89.84666666666665
+median_s = 19.675
+
+[results.C.08_the_brute]
+games = 64
+cleared = 42
+clear_rate = 0.65625
+low = 0.5340341181762038
+high = 0.7607702496453097
+median_clear_s = 32.75833333333333
+p90_clear_s = 37.501666666666665
+median_s = 31.633333333333333
+
+[results.C.09_frost_ledges]
+games = 64
+cleared = 50
+clear_rate = 0.78125
+low = 0.665669836692222
+high = 0.8649780253865025
+median_clear_s = 26.183333333333334
+p90_clear_s = 31.27
+median_s = 25.558333333333334
+
+[results.C.10_glacier_loop]
+games = 64
+cleared = 11
+clear_rate = 0.171875
+low = 0.0987764126731623
+high = 0.2821344149016591
+median_clear_s = 29.333333333333332
+p90_clear_s = 42.63333333333333
+median_s = 23.475
+
+[results.C.11_avalanche]
+games = 64
+cleared = 23
+clear_rate = 0.359375
+low = 0.2528823053221461
+high = 0.48179376363849163
+median_clear_s = 44.68333333333333
+p90_clear_s = 60.99333333333333
+median_s = 35.38333333333333
+
+[results.C.12_ember_steps]
+games = 64
+cleared = 40
+clear_rate = 0.625
+low = 0.5025015331382642
+high = 0.7333419611189468
+median_clear_s = 28.84166666666667
+p90_clear_s = 33.791666666666664
+median_s = 27.883333333333333
+
+[results.C.13_the_forge]
+games = 64
+cleared = 16
+clear_rate = 0.25
+low = 0.16014791974174092
+high = 0.36816509174383727
+median_clear_s = 53.9
+p90_clear_s = 132.03333333333333
+median_s = 35.075
+
+[results.C.14_the_gauntlet]
+games = 64
+cleared = 8
+clear_rate = 0.125
+low = 0.064721653926208
+high = 0.22774786330215924
+median_clear_s = 66.1
+p90_clear_s = 75.72166666666666
+median_s = 28.0
+
+[results.C.15_the_warlord]
+games = 64
+cleared = 5
+clear_rate = 0.078125
+low = 0.03383067809543547
+high = 0.1701975287864777
+median_clear_s = 65.51666666666667
+p90_clear_s = 91.27666666666667
+median_s = 26.216666666666665
+
+[results.C.survival]
+games = 64
+cleared = 4
+clear_rate = 0.0625
+low = 0.024570803674792932
+high = 0.14997696642496888
+median_clear_s = 267.9083333333333
+p90_clear_s = 510.04
+median_s = 28.65
+
+[results.C.coop_stages]
+games = 64
+cleared = 8
+clear_rate = 0.125
+low = 0.064721653926208
+high = 0.22774786330215924
+median_clear_s = 57.016666666666666
+p90_clear_s = 68.59833333333334
+median_s = 23.625
+
+[results.eval.01_first_blood]
+games = 32
+cleared = 30
+clear_rate = 0.9375
+low = 0.7985253275199642
+high = 0.9826897968048427
+median_clear_s = 15.9
+p90_clear_s = 17.17833333333333
+median_s = 15.9
+
+[results.eval.02_wolf_run]
+games = 32
+cleared = 29
+clear_rate = 0.90625
+low = 0.7578150066422116
+high = 0.9675990373736805
+median_clear_s = 22.95
+p90_clear_s = 27.0
+median_s = 22.725
+
+[results.eval.03_the_ridge]
+games = 32
+cleared = 23
+clear_rate = 0.71875
+low = 0.546251630618882
+high = 0.8443559315435214
+median_clear_s = 25.316666666666666
+p90_clear_s = 29.566666666666666
+median_s = 23.175
+
+[results.eval.04_the_bog]
+games = 32
+cleared = 16
+clear_rate = 0.5
+low = 0.33630614316859386
+high = 0.6636938568314061
+median_clear_s = 27.241666666666667
+p90_clear_s = 31.53333333333333
+median_s = 25.366666666666667
+
+[results.eval.05_crypt_of_imps]
+games = 32
+cleared = 11
+clear_rate = 0.34375
+low = 0.20410233354328552
+high = 0.5168922649121406
+median_clear_s = 39.516666666666666
+p90_clear_s = 51.25
+median_s = 29.6
+
+[results.eval.06_the_belfry]
+games = 32
+cleared = 21
+clear_rate = 0.65625
+low = 0.4831077350878594
+high = 0.7958976664567146
+median_clear_s = 30.25
+p90_clear_s = 38.81666666666667
+median_s = 28.475
+
+[results.eval.07_totem_hall]
+games = 32
+cleared = 9
+clear_rate = 0.28125
+low = 0.15564406845647866
+high = 0.4537483693811179
+median_clear_s = 37.13333333333333
+p90_clear_s = 43.190000000000005
+median_s = 16.616666666666667
+
+[results.eval.08_the_brute]
+games = 32
+cleared = 23
+clear_rate = 0.71875
+low = 0.546251630618882
+high = 0.8443559315435214
+median_clear_s = 31.4
+p90_clear_s = 57.67666666666667
+median_s = 30.625
+
+[results.eval.09_frost_ledges]
+games = 32
+cleared = 27
+clear_rate = 0.84375
+low = 0.6824550744643347
+high = 0.9313568089337279
+median_clear_s = 26.55
+p90_clear_s = 32.093333333333334
+median_s = 25.991666666666667
+
+[results.eval.10_glacier_loop]
+games = 32
+cleared = 6
+clear_rate = 0.1875
+low = 0.08889423936162782
+high = 0.3530949575492244
+median_clear_s = 32.86666666666666
+p90_clear_s = 42.608333333333334
+median_s = 22.933333333333334
+
+[results.eval.11_avalanche]
+games = 32
+cleared = 12
+clear_rate = 0.375
+low = 0.2293366846595921
+high = 0.5474589941047487
+median_clear_s = 42.90833333333333
+p90_clear_s = 56.66833333333333
+median_s = 37.416666666666664
+
+[results.eval.12_ember_steps]
+games = 32
+cleared = 22
+clear_rate = 0.6875
+low = 0.514330003019676
+high = 0.8204764788338126
+median_clear_s = 29.666666666666664
+p90_clear_s = 37.12333333333334
+median_s = 28.208333333333332
+
+[results.eval.13_the_forge]
+games = 32
+cleared = 7
+clear_rate = 0.21875
+low = 0.11023696931531854
+high = 0.3875533079044484
+median_clear_s = 44.75
+p90_clear_s = 281.03000000000003
+median_s = 38.983333333333334
+
+[results.eval.14_the_gauntlet]
+games = 32
+cleared = 5
+clear_rate = 0.15625
+low = 0.06864319106627216
+high = 0.31754492553566527
+median_clear_s = 100.36666666666666
+p90_clear_s = 219.8
+median_s = 23.175
+
+[results.eval.15_the_warlord]
+games = 32
+cleared = 3
+clear_rate = 0.09375
+low = 0.032400962626319516
+high = 0.24218499335778831
+median_clear_s = 61.55
+p90_clear_s = 71.13666666666667
+median_s = 24.525
+
+[results.eval.survival]
+games = 32
+cleared = 2
+clear_rate = 0.0625
+low = 0.017310203195157234
+high = 0.2014746724800358
+median_clear_s = 241.43333333333334
+p90_clear_s = 392.3666666666667
+median_s = 30.466666666666665
+
+[results.eval.coop_stages]
+games = 32
+cleared = 4
+clear_rate = 0.125
+low = 0.04970053844474301
+high = 0.2806864978482796
+median_clear_s = 57.86666666666667
+p90_clear_s = 62.43
+median_s = 24.358333333333334

@@ -1,0 +1,19 @@
+include = ["../ruleset.toml"]
+map = "pillars"
+
+[ruleset]
+name = "Sword duel"
+description = "Blades only."
+listed = false
+
+# No bows, so no arrows to parry and no pickups.
+
+[match]
+pickup_interval = 0
+
+[players]
+# Applies to every seat. An explicit exception to the swordless ruleset:
+# this unlisted mode is blades only.
+has_bow = false
+has_sword = true
+sword_cooldown = 14

@@ -1,0 +1,29 @@
+[map]
+name = "Spire"
+description = "A tower up the middle of a small room that wraps every way, ledges climbing either side, and its top the high ground whoever holds it shoots down from."
+tags = ["platforming", "climb", "wrapping", "duel"]
+players = [2, 4]
+symmetry = ["mirror_x"]
+theme = "lava"
+
+[arena]
+wrap = { x = true, y = true }
+
+[tiles]
+rows = """
+######........######
+#..................#
+#..................#
+#....3...##...4....#
+....----.##.----....
+.........##.........
+#........##........#
+#..----..##..----..#
+#........##........#
+.........##.........
+#....----##----....#
+#..................#
+###..............###
+###1............2###
+######..####..######
+"""

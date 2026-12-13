@@ -1,0 +1,7 @@
+include = ["../ruleset.toml"]
+map = "thornwood"
+
+[ruleset]
+name = "Thornwood"
+description = "A duel around a great tree: climb its branches to the crown, or drop through the roots and come down on top."
+listed = false

@@ -1,0 +1,14 @@
+include = ["../ruleset.toml"]
+map = "ledges"
+
+[ruleset]
+name = "Platform duel"
+description = "Gravity, one-way ledges, and an air dash for a second jump."
+listed = false
+
+# Down plus jump drops through a ledge.
+
+[players]
+jump_speed = 16
+air_dashes = 1
+dash_speed = 20

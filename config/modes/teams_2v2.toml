@@ -1,0 +1,25 @@
+include = ["../ruleset.toml"]
+map = "pillars_teams"
+
+[ruleset]
+name = "Team deathmatch"
+description = "Two on two: the last team standing takes the round. Teammates' arrows fly past each other and blades never cut a friend."
+
+# Three rounds take the match.
+
+[match]
+rounds_to_win = 3
+player_count = 4
+round_time = 5400
+
+[player.1]
+team = 0
+
+[player.2]
+team = 1
+
+[player.3]
+team = 0
+
+[player.4]
+team = 1

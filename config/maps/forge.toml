@@ -1,0 +1,70 @@
+[map]
+name = "The Forge"
+description = "Two great hammers slide across the forge and back every eight seconds, one along the floor and one through the middle, closing one way and opening another; the floor has gaps."
+tags = ["platforming", "pvm", "campaign", "wrapping"]
+players = [1, 2]
+symmetry = []
+theme = "lava"
+
+[arena]
+wrap = { x = true, y = true }
+
+# The hammers are listed by hand, first, so the events can name them.
+[[walls]]
+id = "hammer_n"
+center = [-4, 1]
+half = [1, 0.5]
+
+[[walls]]
+id = "hammer_s"
+center = [4, -6]
+half = [1, 1]
+
+[[events]]
+at = 480
+every = 960
+warn = 90
+wall = "hammer_n"
+to = [4, 1]
+
+[[events]]
+at = 480
+every = 960
+warn = 90
+wall = "hammer_s"
+to = [-4, -6]
+
+[[events]]
+at = 960
+every = 960
+warn = 90
+wall = "hammer_n"
+to = [-4, 1]
+
+[[events]]
+at = 960
+every = 960
+warn = 90
+wall = "hammer_s"
+to = [4, -6]
+
+[tiles]
+monsters = { v = "vent" }
+rows = """
+####....########....####
+........................
+.v....................v.
+####................####
+........................
+........................
+....-----......-----....
+........................
+.v....................v.
+####................####
+........................
+........................
+...----..........----...
+........................
+..1..................2..
+####....########....####
+"""

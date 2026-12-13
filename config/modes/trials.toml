@@ -1,0 +1,39 @@
+include = ["../ruleset.toml", "../monsters.toml"]
+map = "trial_pillars"
+
+[ruleset]
+name = "Trials"
+description = "Alone against the clock: break all eight targets as fast as you can, with your arrows and your feet."
+
+# One stage of eight targets, there from the start. Nothing fights back, and
+# no chests come. There are no swords, as everywhere: the quiver refills an
+# arrow a second and spent arrows break where they land, so most targets
+# fall to a stomp while the bow is for the ones a jump cannot reach. The
+# clock gives a minute.
+
+[match]
+mode = "pvm"
+player_count = 1
+round_time = 3600
+pickup_interval = 0
+portal_time = 0
+stage_revive = false
+
+[players]
+# One arrow back a second (60 ticks), and spent arrows are never picked up.
+bow_regen = 60
+arrow_pickup = false
+
+[[stages]]
+
+[[stages.waves]]
+spawns = [
+  { monster = "target", count = 1, delay = 0, interval = 0, at = "t1" },
+  { monster = "target", count = 1, delay = 0, interval = 0, at = "t2" },
+  { monster = "target", count = 1, delay = 0, interval = 0, at = "t3" },
+  { monster = "target", count = 1, delay = 0, interval = 0, at = "t4" },
+  { monster = "target", count = 1, delay = 0, interval = 0, at = "t5" },
+  { monster = "target", count = 1, delay = 0, interval = 0, at = "t6" },
+  { monster = "target", count = 1, delay = 0, interval = 0, at = "t7" },
+  { monster = "target", count = 1, delay = 0, interval = 0, at = "t8" },
+]

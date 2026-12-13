@@ -1,0 +1,81 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=2.12"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "keyumi"
+# The version is the VERSION file's, which CMake reads too.
+dynamic = ["version"]
+description = "Deterministic action game simulation for up to eight players, with a self-play RL environment"
+# tomllib arrived in 3.11.
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+train = [
+    "torch>=2.2",
+    "tensorboard>=2.16",
+]
+dev = [
+    "pytest>=8",
+]
+# tools/gen_sprites.py and the art tests.
+art = [
+    "pillow>=10",
+]
+
+[tool.scikit-build]
+wheel.packages = ["python/keyumi"]
+cmake.version = ">=3.20"
+cmake.build-type = "Release"
+build-dir = "build/skbuild"
+
+[tool.scikit-build.metadata.version]
+provider = "scikit_build_core.metadata.regex"
+input = "VERSION"
+regex = '(?P<value>\d+\.\d+\.\d+)'
+
+[tool.scikit-build.cmake.define]
+KEYUMI_BUILD_PYTHON = "ON"
+KEYUMI_BUILD_CLIENT = "OFF"
+KEYUMI_BUILD_TESTS = "OFF"
+
+[tool.uv]
+# The extension is compiled when the project is installed, so an edit to the
+# C++ it is built from has uv build it again on the next uv sync or uv run.
+cache-keys = [
+    { file = "pyproject.toml" },
+    { file = "VERSION" },
+    { file = "CMakeLists.txt" },
+    { file = "cmake/**" },
+    { file = "core/**" },
+    { file = "bindings/**" },
+]
+
+# Torch's CPU build on Linux, so the training extra does not pull the CUDA one.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests/python"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+# Ruff's defaults, and the line length too.
+extend-select = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# The generators' --check work is under way elsewhere; these go with it.
+"tools/gen_sprites.py" = ["E501", "I001", "RUF046"]
+"tools/gen_placeholder_*.py" = ["E501", "RUF046"]
+"tools/gen_trig_table.py" = ["EXE001", "ISC004"]

@@ -1,0 +1,16 @@
+include = ["../ruleset.toml"]
+map = "pillars"
+
+[ruleset]
+name = "Headhunters"
+description = "Two to four players, and nobody stays down: the first to five kills wins. Killing yourself costs one."
+
+# The fallen come back after a second and a half at the spawn farthest from
+# every foe, untouchable for a moment. Three minutes on the clock, and the
+# most kills takes it if nobody gets there.
+
+[match]
+kills_to_win = 5
+respawn_time = 90
+round_time = 10800
+rounds_to_win = 1

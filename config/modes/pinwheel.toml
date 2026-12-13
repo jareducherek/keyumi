@@ -1,0 +1,7 @@
+include = ["../ruleset.toml"]
+map = "pinwheel"
+
+[ruleset]
+name = "Pinwheel"
+description = "A duel in a square room alike from every side, where gravity turns a quarter every ten seconds."
+listed = false

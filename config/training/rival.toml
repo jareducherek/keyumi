@@ -1,0 +1,39 @@
+# A rival against a scripted party, with monsters coming in from every
+# entrance. The rival suite lays it over each campaign map (--learner-seat 2).
+include = ["../ruleset.toml", "../monsters.toml"]
+map = "bog"
+
+[ruleset]
+name = "Rival (training)"
+listed = false
+
+[match]
+mode = "pvm"
+player_count = 3
+round_time = 3600
+pickup_interval = 600
+stage_revive = false
+rival_count = 1
+rival_stage = 1
+rival_delay = 30
+
+[players]
+bow_regen = 0
+
+[[stages]]
+max_alive = 7
+
+[[stages.waves]]
+spawns = [
+  { monster = "grunt", count = 6, delay = 60, interval = 75 },
+  { monster = "bat", count = 3, delay = 240, interval = 150 },
+]
+
+[[stages.waves]]
+trigger = "after"
+ticks = 600
+spawns = [
+  { monster = "wolf", count = 2, delay = 0, interval = 120 },
+  { monster = "archer", count = 2, delay = 120, interval = 240 },
+  { monster = "imp", count = 1, delay = 300, interval = 0 },
+]

@@ -1,0 +1,31 @@
+[map]
+name = "Belfry"
+description = "A bell tower: a great column up the middle, beams either side, bats roosting under the roof, and the stairs at the bottom."
+tags = ["platforming", "pvm", "campaign", "wrapping"]
+players = [1, 2]
+symmetry = ["mirror_x"]
+theme = "dungeon"
+
+[arena]
+wrap = { x = true, y = true }
+
+[tiles]
+monsters = { r = "roost", s = "stair" }
+rows = """
+####....######....####
+......................
+.r..................r.
+.----.....##.....----.
+..........##..........
+..........##..........
+.....-----##-----.....
+..........##..........
+.r........##........r.
+...---....##....---...
+..........##..........
+..........##..........
+.......---##---.......
+.1s................s2.
+###................###
+####....######....####
+"""

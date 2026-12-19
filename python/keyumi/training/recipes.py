@@ -121,6 +121,21 @@ RECIPES: dict[str, list[Step]] = {
                                                "--snapshot-every", "5000000"], resume="speedrunner-bc",
              install="bots/speedrunner.kmlp"),
     ],
+    # The speedrunner with no pre-training: no imitation step, no resumed weights, and no scripted
+    # opponent in the pool (trials seats only the learner anyway). Same network and rewards as the
+    # pre-trained run; the rates are PPO's from-scratch defaults rather than GENTLE, which only
+    # fine-tunes a copy that already plays, annealed to nothing so the policy settles by the end.
+    # 60M steps is the pre-trained run's whole budget (30M imitation + 30M PPO): at 30M the
+    # from-scratch run in runs/trials-compare cleared 93.3% in 209.1 s on the trials scorecard,
+    # and at 60M 97.3% in 98.2 s, against the re-trained pre-trained run's 99.7% in 62.4 s.
+    "speedrunner-scratch": [
+        Step("speedrunner-scratch", "train_selfplay", ["--config", "trials", "--reward", "kill=0.1",
+                                                       "--reward", "time_penalty=-0.003",
+                                                       "--scripted-weight", "0", "--hidden", "512", "512",
+                                                       "--learning-rate", "3e-4", "--clip-range", "0.2",
+                                                       "--ent-coef", "0.005", "--anneal",
+                                                       "--steps", "60000000", "--snapshot-every", "5000000"]),
+    ],
     "ladder": [
         Step("ladder", "build_ladder", ["{runs}/duel", "--full", "--lobby", "{runs}/lobby", "--teams", "{runs}/teams",
                                         "--partner", "{runs}/partner"], always=True),
@@ -142,9 +157,29 @@ RECIPES: dict[str, list[Step]] = {
                                              "--focus", "{champion}/champion.kmlp", "--resume",
                                              "{champion}/champion.pt", *SOLO_PPO, "--steps", "20000000"]),
     ],
+    # The solo bot with no pre-training: no imitation step and no resumed weights, and no --focus
+    # (that spreads matches by a resumed policy's failures, which a new run has not got). Same
+    # rulesets, stage starts, rewards, and 1024x1024 network as solo; the SOLO_PPO rates that
+    # follow are overridden with PPO's from-scratch defaults, as in speedrunner-scratch. 70M steps
+    # is the pre-trained run's whole budget (30M imitation + 40M PPO). Its evals are sparser than
+    # solo's and its only probe the last step: a policy that clears nothing plays every eval game
+    # out to the timeout, so solo's probe milestones cost more time than the training between them.
+    # Tried in runs/mission-compare (December 2026): two from-scratch attempts, these rates and
+    # SOLO_PPO's own, both scored under 1 on the eval seeds at 10M steps and were stopped, where
+    # the re-trained solo scored 36.8; judged on seeds A and B the best from-scratch policy
+    # scored 0.2 and 0.2 against solo's 37.1 and 34.7. Unlike the trials, missions do not
+    # yield to PPO from a random start in this budget: one hit kills, and a random archer
+    # meets a monster before it learns anything.
+    "solo-scratch": [
+        Step("solo-scratch", "train_selfplay", [*SOLO_CONFIG, "--learner-seat", "1", "--stage-starts",
+                                                "--hidden", "1024", "1024", *SOLO_PPO,
+                                                "--learning-rate", "3e-4", "--clip-range", "0.2",
+                                                "--ent-coef", "0.005", "--eval-every", "10000000",
+                                                "--probe-at", "70000000", "--steps", "70000000"]),
+    ],
 }
 # The lab's recipes, which `all` (the shipped bots) leaves out.
-SOLO = ("solo-bc", "solo", "solo-tune")
+SOLO = ("solo-bc", "solo", "solo-tune", "solo-scratch")
 
 
 def last_checkpoint(run: pathlib.Path) -> pathlib.Path | None:

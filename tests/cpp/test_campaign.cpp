@@ -215,7 +215,8 @@ KEYUMI_TEST(missing_progress_is_a_fresh_start_and_broken_progress_is_kept) {
 }
 
 KEYUMI_TEST(progress_lives_beside_the_settings) {
-    CHECK_EQ(progress_path_beside("/x/Keyumi/settings.toml"), std::string("/x/Keyumi/campaign.toml"));
+    CHECK_EQ(progress_path_beside("/x/Keyumi/settings.toml"),
+             (std::filesystem::path("/x/Keyumi") / "campaign.toml").string());
     CHECK_EQ(progress_path_beside("settings.toml"), std::string("campaign.toml"));
 }
 

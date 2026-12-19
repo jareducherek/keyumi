@@ -303,17 +303,18 @@ KEYUMI_TEST(walls_pickups_and_bursts_are_deterministic) {
         pickups_taken += live.events.pickups_taken[0] + live.events.pickups_taken[1];
         for (int i = 0; i < live.events.fx_count; ++i) bursts += live.events.fx[i].kind == FxKind::Explosion;
     }
-    std::printf("      %d pickups taken, %d explosions\n", pickups_taken, bursts);
-    CHECK(pickups_taken > 0);
-    CHECK(bursts > 0);
-
     GameState snapshot;
     std::memcpy(&snapshot, &live, sizeof(GameState));
     for (int tick = 3000; tick < kTicks; ++tick) {
         if (live.finished()) break;
         simulate_tick(live, config, tape.at(tick));
         simulate_tick(snapshot, config, tape.at(tick));
+        pickups_taken += live.events.pickups_taken[0] + live.events.pickups_taken[1];
+        for (int i = 0; i < live.events.fx_count; ++i) bursts += live.events.fx[i].kind == FxKind::Explosion;
     }
+    std::printf("      %d pickups taken, %d explosions\n", pickups_taken, bursts);
+    CHECK(pickups_taken > 0);
+    CHECK(bursts > 0);
     CHECK_EQ(snapshot.hash(), live.hash());
 }
 

@@ -4,6 +4,10 @@
 #include <cstdint>
 #include <cstdlib>
 
+#if defined(_MSC_VER)
+#include <intrin.h>
+#endif
+
 namespace keyumi {
 namespace {
 
@@ -64,18 +68,23 @@ private:
     [[nodiscard]] bool negative() const { return (hi_ >> 63) != 0; }
 
     static wide multiply(std::uint64_t a, std::uint64_t b) {
+        wide product;
+#if defined(_MSC_VER)
+        product.lo_ = _umul128(a, b, &product.hi_);
+#else
         const std::uint64_t a_lo = a & 0xFFFFFFFFu, a_hi = a >> 32;
         const std::uint64_t b_lo = b & 0xFFFFFFFFu, b_hi = b >> 32;
         const std::uint64_t low = a_lo * b_lo;
         const std::uint64_t cross1 = a_hi * b_lo + (low >> 32);
         const std::uint64_t cross2 = a_lo * b_hi + (cross1 & 0xFFFFFFFFu);
-        wide product;
         product.lo_ = (cross2 << 32) | (low & 0xFFFFFFFFu);
         product.hi_ = a_hi * b_hi + (cross1 >> 32) + (cross2 >> 32);
+#endif
         return product;
     }
-    // Both non-negative: shift and subtract, one bit at a time.
-    static wide divide(wide numerator, wide denominator) {
+    // Both non-negative: shift and subtract, one bit at a time. Kept for a
+    // zero divisor, which the hardware divide rejects.
+    static wide divide_bits(wide numerator, wide denominator) {
         wide quotient;
         wide remainder;
         for (int bit = 127; bit >= 0; --bit) {
@@ -92,6 +101,68 @@ private:
             }
         }
         return quotient;
+    }
+    // Both non-negative. Closest-point tests divide 128-bit products, and a
+    // bit loop over all 128 bits is what made the MSVC tick miss the training
+    // throughput floor.
+    static wide divide(wide numerator, wide denominator) {
+        wide quotient;
+#if defined(_MSC_VER)
+        if (denominator.hi_ == 0 && denominator.lo_ == 0) return divide_bits(numerator, denominator);
+        if (denominator.hi_ == 0) {
+            const std::uint64_t divisor = denominator.lo_;
+            if (numerator.hi_ < divisor) {
+                std::uint64_t remainder = 0;
+                quotient.lo_ = _udiv128(numerator.hi_, numerator.lo_, divisor, &remainder);
+            } else {
+                quotient.hi_ = numerator.hi_ / divisor;
+                std::uint64_t remainder = 0;
+                quotient.lo_ = _udiv128(numerator.hi_ % divisor, numerator.lo_, divisor, &remainder);
+            }
+            return quotient;
+        }
+        // Divisor >= 2^64, so the quotient fits in 64 bits. Normalize until
+        // the divisor's high bit is set, estimate with the top limb, then
+        // correct the estimate against the low limb.
+        unsigned long msb = 0;
+        _BitScanReverse64(&msb, denominator.hi_);
+        const unsigned shift = 63u - static_cast<unsigned>(msb);
+        std::uint64_t d1 = 0, d0 = 0, n2 = 0, n1 = 0, n0 = 0;
+        if (shift == 0) {
+            d1 = denominator.hi_;
+            d0 = denominator.lo_;
+            n1 = numerator.hi_;
+            n0 = numerator.lo_;
+        } else {
+            d1 = (denominator.hi_ << shift) | (denominator.lo_ >> (64 - shift));
+            d0 = denominator.lo_ << shift;
+            n2 = numerator.hi_ >> (64 - shift);
+            n1 = (numerator.hi_ << shift) | (numerator.lo_ >> (64 - shift));
+            n0 = numerator.lo_ << shift;
+        }
+        std::uint64_t remainder = 0;
+        std::uint64_t estimated = _udiv128(n2, n1, d1, &remainder);
+        for (int step = 0; step < 2; ++step) {
+            std::uint64_t product_hi = 0;
+            const std::uint64_t product_lo = _umul128(estimated, d0, &product_hi);
+            if (product_hi < remainder || (product_hi == remainder && product_lo <= n0)) break;
+            --estimated;
+            const std::uint64_t before = remainder;
+            remainder += d1;
+            if (remainder < before) break;
+        }
+        quotient.lo_ = estimated;
+        return quotient;
+#else
+        const unsigned __int128 value =
+            (static_cast<unsigned __int128>(numerator.hi_) << 64) | numerator.lo_;
+        const unsigned __int128 divisor =
+            (static_cast<unsigned __int128>(denominator.hi_) << 64) | denominator.lo_;
+        const unsigned __int128 divided = value / divisor;
+        quotient.lo_ = static_cast<std::uint64_t>(divided);
+        quotient.hi_ = static_cast<std::uint64_t>(divided >> 64);
+        return quotient;
+#endif
     }
 
     std::uint64_t lo_ = 0;

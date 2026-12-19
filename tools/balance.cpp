@@ -51,7 +51,10 @@ constexpr int kTickCap = 20 * 60 * kTickRate;
 std::string resolve_mode(const std::string& name) {
     const std::string source = KEYUMI_SOURCE_DIR;
     if (name == "ruleset") return source + "/config/ruleset.toml";
-    if (name.find('/') != std::string::npos || name.find(".toml") != std::string::npos) return name;
+    if (name.find('/') != std::string::npos || name.find('\\') != std::string::npos ||
+        name.find(".toml") != std::string::npos) {
+        return name;
+    }
     return source + "/config/modes/" + name + ".toml";
 }
 

@@ -88,7 +88,7 @@ bool Playback::load(const std::string& path, std::string& error) {
         return false;
     }
     path_ = path;
-    const auto slash = path.find_last_of('/');
+    const auto slash = path.find_last_of("/\\");
     name_ = slash == std::string::npos ? path : path.substr(slash + 1);
     verdicts_.assign(replay_.rounds.size(), 0);
     scanned_round_ = -1;

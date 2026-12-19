@@ -20,7 +20,7 @@ void print_errors(const ConfigParseResult& result) {
 std::string scratch_dir() {
     const auto path = std::filesystem::temp_directory_path() / "keyumi_config_test";
     std::filesystem::create_directories(path / "modes");
-    return path.string();
+    return path.generic_string();
 }
 
 void write_text(const std::string& path, const std::string& text) { std::ofstream(path) << text; }

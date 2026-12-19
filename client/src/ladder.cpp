@@ -19,8 +19,15 @@ std::string lower(std::string text) {
     return text;
 }
 
+bool path_is_absolute(const std::string& path) {
+    if (path.empty()) return false;
+    if (path.front() == '/' || path.front() == '\\') return true;
+    return path.size() >= 3 && ((path[0] >= 'A' && path[0] <= 'Z') || (path[0] >= 'a' && path[0] <= 'z')) &&
+           path[1] == ':' && (path[2] == '/' || path[2] == '\\');
+}
+
 std::string directory_of(const std::string& path) {
-    const auto slash = path.find_last_of('/');
+    const auto slash = path.find_last_of("/\\");
     return slash == std::string::npos ? std::string(".") : path.substr(0, slash);
 }
 
@@ -54,15 +61,15 @@ bool load_ladder(const std::string& path, Ladder& ladder, std::string& error) {
         tier.ruleset_hash = std::strtoull(section.get("ruleset_hash", "0").c_str(), nullptr, 0);
         if (!tier.scripted) {
             const std::string file = section.get("path");
-            tier.path = !file.empty() && file.front() == '/' ? file : root + "/" + file;
+            tier.path = path_is_absolute(file) ? file : root + "/" + file;
             const std::string lobby = section.get("lobby_path");
-            if (!lobby.empty()) tier.lobby_path = lobby.front() == '/' ? lobby : root + "/" + lobby;
+            if (!lobby.empty()) tier.lobby_path = path_is_absolute(lobby) ? lobby : root + "/" + lobby;
             const std::string team = section.get("team_path");
-            if (!team.empty()) tier.team_path = team.front() == '/' ? team : root + "/" + team;
+            if (!team.empty()) tier.team_path = path_is_absolute(team) ? team : root + "/" + team;
             const std::string monsters = section.get("monsters_path");
-            if (!monsters.empty()) tier.monsters_path = monsters.front() == '/' ? monsters : root + "/" + monsters;
+            if (!monsters.empty()) tier.monsters_path = path_is_absolute(monsters) ? monsters : root + "/" + monsters;
             const std::string solo = section.get("solo_path");
-            if (!solo.empty()) tier.solo_path = solo.front() == '/' ? solo : root + "/" + solo;
+            if (!solo.empty()) tier.solo_path = path_is_absolute(solo) ? solo : root + "/" + solo;
         }
         if (tier.name.empty()) continue;
         ladder.tiers.push_back(std::move(tier));

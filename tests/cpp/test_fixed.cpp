@@ -6,6 +6,7 @@
 #include <cmath>
 #include <cstdint>
 #include <limits>
+#include <numbers>
 
 #include "keyumi/fixed.hpp"
 #include "keyumi/rng.hpp"
@@ -106,7 +107,7 @@ KEYUMI_TEST(sin_cos_match_reference) {
     std::int64_t worst = 0;
     for (std::uint32_t a = 0; a < kAngleSteps; ++a) {
         const auto angle = static_cast<angle_t>(a);
-        const double radians = (static_cast<double>(a) / kAngleSteps) * 2.0 * M_PI;
+        const double radians = (static_cast<double>(a) / kAngleSteps) * 2.0 * std::numbers::pi;
 
         const auto expected_sin = static_cast<std::int64_t>(std::llround(std::sin(radians) * kFxOne));
         const auto expected_cos = static_cast<std::int64_t>(std::llround(std::cos(radians) * kFxOne));

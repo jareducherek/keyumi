@@ -157,10 +157,15 @@ KEYUMI_TEST(a_lobby_and_a_match_run_over_real_sockets) {
                  guest_socket, guest_setup.options, guest_setup.match);
     PlayerInput walk;
     walk.move_x = 1;
-    const auto both_past = [&](std::uint32_t frame) {
-        return a.session().confirmed_frame() >= frame && b.session().confirmed_frame() >= frame;
+    // Confirmed means the inputs are in. The hash of that frame is kept only
+    // once the session has simulated it, which can lag, especially when a
+    // coarse timer lets several packets arrive between advances.
+    const std::uint32_t frame = 400;
+    const auto both_hashed = [&]() {
+        std::uint64_t ha = 0, hb = 0;
+        return a.session().confirmed_hash(frame, ha) && b.session().confirmed_hash(frame, hb);
     };
-    for (const auto until = within(20.0); before(until) && !both_past(400);) {
+    for (const auto until = within(20.0); before(until) && !both_hashed();) {
         pump(host_socket, host, &a);
         pump(guest_socket, guest, &b);
         if (a.can_advance()) {
@@ -175,8 +180,8 @@ KEYUMI_TEST(a_lobby_and_a_match_run_over_real_sockets) {
     }
     CHECK(a.problem() == NetProblem::None);
     CHECK(b.problem() == NetProblem::None);
-    const std::uint32_t frame = std::min(a.session().confirmed_frame(), b.session().confirmed_frame());
-    CHECK(frame >= 400);
+    CHECK(a.session().confirmed_frame() >= frame);
+    CHECK(b.session().confirmed_frame() >= frame);
     std::uint64_t ha = 0, hb = 0;
     CHECK(a.session().confirmed_hash(frame, ha));
     CHECK(b.session().confirmed_hash(frame, hb));

@@ -89,7 +89,7 @@ KEYUMI_TEST(a_backup_keeps_the_copy_before_the_last_change) {
 
 KEYUMI_TEST(a_link_is_written_through_and_stays_a_link) {
     const fs::path folder = fresh_folder("keyumi_file_io_link");
-    std::ofstream(folder / "kept.toml") << "old\n";
+    std::ofstream(folder / "kept.toml", std::ios::binary) << "old\n";
     std::error_code unsupported;
     fs::create_symlink(folder / "kept.toml", folder / "settings.toml", unsupported);
     if (unsupported) return;  // a file system without links

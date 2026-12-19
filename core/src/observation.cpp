@@ -27,6 +27,21 @@ float ratio(std::int32_t value, std::int32_t scale) {
 
 float flag(bool value) { return value ? 1.0f : 0.0f; }
 
+// MSVC lowers std::fmin and std::fmax to CRT calls, and wall sensing does
+// dozens of them per ray. These keep the same NaN rule those calls use: a NaN
+// operand is dropped, so a ray parallel to a slab still treats the slab edge
+// as outside, as ray_distance does.
+float quiet_min(float a, float b) {
+    if (a != a) return b;
+    if (b != b) return a;
+    return b < a ? b : a;
+}
+float quiet_max(float a, float b) {
+    if (a != a) return b;
+    if (b != b) return a;
+    return a < b ? b : a;
+}
+
 // A length in the vector's own fixed-point units. The simulation's
 // fx_sqrt_q32 is exact but works a bit at a time, and an observation takes
 // dozens of lengths that only ever become floats.
@@ -132,8 +147,8 @@ void sense_walls(const Vec2& origin, bool mirrored, const World& world, float* o
         const float center_y = fx_to_float(offset.y);
         const float half_x = fx_to_float(box.half.x);
         const float half_y = fx_to_float(box.half.y);
-        const float gap_x = std::fmax(std::fabs(center_x) - half_x, 0.0f);
-        const float gap_y = std::fmax(std::fabs(center_y) - half_y, 0.0f);
+        const float gap_x = quiet_max(std::fabs(center_x) - half_x, 0.0f);
+        const float gap_y = quiet_max(std::fabs(center_y) - half_y, 0.0f);
         if (gap_x * gap_x + gap_y * gap_y >= kRange * kRange) continue;
 
         const float low_x = center_x - half_x;
@@ -145,21 +160,21 @@ void sense_walls(const Vec2& origin, bool mirrored, const World& world, float* o
             const float b_x = high_x * fan.inverse_x[ray];
             const float a_y = low_y * fan.inverse_y[ray];
             const float b_y = high_y * fan.inverse_y[ray];
-            const float enter = std::fmax(std::fmin(a_x, b_x), std::fmin(a_y, b_y));
-            const float leave = std::fmin(std::fmax(a_x, b_x), std::fmax(a_y, b_y));
-            const float distance = std::fmax(enter, 0.0f);
+            const float enter = quiet_max(quiet_min(a_x, b_x), quiet_min(a_y, b_y));
+            const float leave = quiet_min(quiet_max(a_x, b_x), quiet_max(a_y, b_y));
+            const float distance = quiet_max(enter, 0.0f);
             best[ray] = enter <= leave && leave > 0.0f && distance < best[ray] ? distance : best[ray];
         }
     }
 
     // Solid arena edges, on axes that do not wrap.
     const auto edge = [&](fx position, fx half, const float* heading, const float* inverse) {
-        const float ahead = std::fmax(fx_to_float(half - position), 0.0f);
-        const float behind = std::fmax(fx_to_float(half + position), 0.0f);
+        const float ahead = quiet_max(fx_to_float(half - position), 0.0f);
+        const float behind = quiet_max(fx_to_float(half + position), 0.0f);
         for (int ray = 0; ray < kWallRays; ++ray) {
             const float room = heading[ray] > 0.0f ? ahead : heading[ray] < 0.0f ? -behind : kRange;
             const float distance = heading[ray] != 0.0f ? room * inverse[ray] : kRange;
-            best[ray] = std::fmin(best[ray], distance);
+            best[ray] = quiet_min(best[ray], distance);
         }
     };
     if (world.wrap_x == 0) edge(origin.x, world.half_width, fan.x, fan.inverse_x);

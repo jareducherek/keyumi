@@ -34,6 +34,11 @@ foreach(case IN LISTS cases)
   if(TIMEOUT)
     string(APPEND properties " TIMEOUT ${TIMEOUT}")
   endif()
+  # The training floor is a single-thread timing. Sharing the machine with
+  # the rest of ctest makes a fast enough tick look slow.
+  if(case STREQUAL "throughput_is_fast_enough_to_train_on")
+    string(APPEND properties " RUN_SERIAL TRUE")
+  endif()
   string(APPEND entries "set_tests_properties([=[${test}]=] PROPERTIES ${properties})\n")
   math(EXPR count "${count} + 1")
 endforeach()

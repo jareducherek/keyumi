@@ -23,7 +23,10 @@ bool read_playlist(const std::string& path, std::vector<Clip>& clips, std::strin
             Clip clip;
             clip.replay = entry->get("replay") ? entry->get("replay")->value_or(std::string()) : std::string();
             if (clip.replay.empty()) continue;
-            if (std::filesystem::path(clip.replay).is_relative()) clip.replay = (folder / clip.replay).string();
+            const std::filesystem::path replay(clip.replay);
+            // A path that starts at a root, such as /abs/b.kreplay, is absolute
+            // here even on Windows, where that form has no drive letter.
+            if (replay.is_relative() && !replay.has_root_directory()) clip.replay = (folder / clip.replay).string();
             const auto number = [&](const char* key, std::int64_t fallback) {
                 return entry->get(key) ? entry->get(key)->value_or(fallback) : fallback;
             };

@@ -41,6 +41,8 @@ static_assert(std::size(kWorldActionNames) == kWorldActionCount);
 // Paths as both readers resolve them, with '/' between parts. The directory
 // a file is in, "." for a bare name; `path` from `directory`, unchanged when
 // it is absolute; the directory above; and whether a file can be opened.
+// Windows paths may use '\\' as well as '/'.
+bool path_is_absolute(const std::string& path);
 std::string directory_of(const std::string& path);
 std::string join(const std::string& directory, const std::string& path);
 std::string parent_of(const std::string& directory);

@@ -17,22 +17,32 @@ namespace keyumi {
 
 namespace detail {
 
+// '/' everywhere, and '\\' too on Windows, where a path from the filesystem
+// may use either.
+bool path_is_absolute(const std::string& path) {
+    if (path.empty()) return false;
+    if (path.front() == '/' || path.front() == '\\') return true;
+    // A drive letter, as in C:\maps or C:/maps.
+    return path.size() >= 3 && std::isalpha(static_cast<unsigned char>(path[0])) && path[1] == ':' &&
+           (path[2] == '/' || path[2] == '\\');
+}
+
 std::string directory_of(const std::string& path) {
-    const auto slash = path.find_last_of('/');
+    const auto slash = path.find_last_of("/\\");
     if (slash == std::string::npos) return ".";
-    return slash == 0 ? "/" : path.substr(0, slash);
+    return slash == 0 ? path.substr(0, 1) : path.substr(0, slash);
 }
 
 std::string join(const std::string& directory, const std::string& path) {
-    if (!path.empty() && path.front() == '/') return path;
+    if (path_is_absolute(path)) return path;
     if (directory.empty() || directory == ".") return path;
     return directory + "/" + path;
 }
 
 std::string parent_of(const std::string& directory) {
-    const auto slash = directory.find_last_of('/');
+    const auto slash = directory.find_last_of("/\\");
     if (slash == std::string::npos) return directory == "." ? ".." : ".";
-    return slash == 0 ? "/" : directory.substr(0, slash);
+    return slash == 0 ? directory.substr(0, 1) : directory.substr(0, slash);
 }
 
 bool file_exists(const std::string& path) { return std::ifstream(path).good(); }
@@ -368,7 +378,8 @@ private:
             error(node, "bases nested too deeply at '" + name + "'");
             return;
         }
-        const bool path = name.find('/') != std::string::npos ||
+        const bool path = name.find('/') != std::string::npos || name.find('\\') != std::string::npos ||
+                          detail::path_is_absolute(name) ||
                           (name.size() > 5 && name.compare(name.size() - 5, 5, ".toml") == 0);
         const std::string base_path = join(directory_of(path_), path ? name : name + ".toml");
         const std::string location = path_ + ":" + std::to_string(node.source().begin.line) + ": ";
@@ -855,7 +866,8 @@ private:
 }  // namespace
 
 std::string map_resolve(const std::string& name, const std::string& base_directory) {
-    const bool path = name.find('/') != std::string::npos ||
+    const bool path = name.find('/') != std::string::npos || name.find('\\') != std::string::npos ||
+                      detail::path_is_absolute(name) ||
                       (name.size() > 5 && name.compare(name.size() - 5, 5, ".toml") == 0);
     if (path) return join(base_directory, name);
     const std::string file = "maps/" + name + ".toml";

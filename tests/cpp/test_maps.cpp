@@ -34,7 +34,7 @@ std::vector<std::string> shipped_maps() {
 std::string write_temp(const std::string& name, const std::string& text) {
     const auto path = std::filesystem::temp_directory_path() / name;
     std::ofstream(path) << text;
-    return path.string();
+    return path.generic_string();
 }
 
 struct Transform {

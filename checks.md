@@ -159,8 +159,10 @@ happened under it, and the next run picks it up from here.
   narrow it to Trials, star one (S), open its board (Tab). Settings,
   "Replays kept", says how much the folder uses.
 - [ ] **The speedrunner.** Local play, Mode: Trials, each Arena (ten),
-  Watch the bots: a trained runner that clears in a few seconds. Does it look
-  like a run worth chasing? Then beat it.
+  Hiscores: the board for that arena opens; on its Bots tab, watch the
+  trained runner's best replay — a run that clears in a few seconds. Does it
+  look like a run worth chasing? Then beat it. No board should show the
+  same bot twice.
 - [ ] **The trained tiers.** Play, Bots: Champion, Hero, Legend, and Mythic
   are policies trained by self-play; when rated, the top ones beat every
   scripted tier in nearly every game. The ladder was rated under earlier

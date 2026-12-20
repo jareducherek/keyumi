@@ -58,6 +58,17 @@ PanelAction update_panel(const MenuInput& nav, const std::vector<PanelRow>& rows
 
     const PanelRow& row = rows[static_cast<std::size_t>(selected)];
     if (!row.value.empty() && !row.editing && !row.fixed) action.change = (nav.right ? 1 : 0) - (nav.left ? 1 : 0);
+    // A click on the chosen row's arrow is a step that way, over the keys.
+    if (input.clicked && input.pointed == selected && !row.value.empty() && !row.editing && !row.fixed) {
+        const Rectangle line = row_box(selected, count);
+        const int room = static_cast<int>(line.width) - 48 - text_width(row.label, Type::Label) -
+                         text_width("<    >", Type::Label);
+        const std::string fitted = fit_text(row.value, Type::Label, std::max(room, 0));
+        const float start = line.x + line.width - 16.0f -
+                            static_cast<float>(text_width("<  " + fitted + "  >", Type::Label));
+        const int step = arrow_pointed(start, line.y, line.height, fitted, Type::Label);
+        if (step != 0) action.change = step;
+    }
     // Start closes rather than picks, so it toggles the panel like a pause button.
     if (nav.back || nav.pad_start) {
         action.closed = true;
@@ -94,9 +105,14 @@ void draw_panel(const std::string& title, const std::vector<PanelRow>& rows, int
             const int room = static_cast<int>(line.width) - 48 - text_width(row.label, Type::Label) -
                              (arrows ? text_width("<    >", Type::Label) : 0);
             const std::string fitted = fit_text(row.value, Type::Label, std::max(room, 0));
-            const std::string value = arrows ? "<  " + fitted + "  >" : fitted;
-            draw_text(value, static_cast<int>(line.x + line.width) - 16 - text_width(value, Type::Label), text_y, Type::Label,
-                     text);
+            if (arrows) {
+                const float start = line.x + line.width - 16.0f -
+                                    static_cast<float>(text_width("<  " + fitted + "  >", Type::Label));
+                draw_arrow_text(start, text_y, line.y, line.height, fitted, Type::Label, text);
+            } else {
+                draw_text(fitted, static_cast<int>(line.x + line.width) - 16 - text_width(fitted, Type::Label), text_y,
+                         Type::Label, text);
+            }
         }
     }
     if (!footer.empty()) {

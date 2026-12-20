@@ -14,7 +14,7 @@
 //   Up/Down   sprite              Left/Right  animation
 //   Q/E       turn                R           spin through the facings
 //   Space     pause               [ ]         one tick back or forward
-//   , .       slower, faster      wheel       zoom
+//   , .       slower, faster      + - 0       zoom, and reset it
 //   H         hitbox and anchor   B           background
 //   T         tint color          Esc         leave
 //

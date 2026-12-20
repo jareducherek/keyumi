@@ -109,7 +109,7 @@ rival_skill = 0.9
 team = -1
 
 # Gives the player a sword
-has_sword = true
+has_sword = false
 
 # Gives the player a bow
 has_bow = true
@@ -295,7 +295,7 @@ parry_deflect_life = 180
 bow_max_ammo = 3
 
 # Time to regenerate one arrow; 0 never does
-bow_regen = 0
+bow_regen = 60
 
 # Spent arrows lie where they land, to be picked back up
 arrow_pickup = false
@@ -822,10 +822,10 @@ hp = 50
 hits = 1
 contact_damage = 6
 locomotion = "hop"
-move_speed = 7
+move_speed = 4.5
 move_accel = 30
-jump_speed = 10
-hop_interval = 40
+jump_speed = 8
+hop_interval = 80
 brain = "brute"
 aggro_range = 0
 preferred_range = 0
@@ -834,7 +834,7 @@ stomp = "kill"
 stagger = 0
 knockback = 0
 armor = "none"
-turn_time = 8
+turn_time = 16
 abilities = ["splat"]
 
 [monster.wolf]

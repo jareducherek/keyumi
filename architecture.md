@@ -2091,7 +2091,7 @@ likeliest action every tick, as the client plays a tier by default), the
 imitation policy missed 97% of runs, because a shot is a press held and then
 released and the likeliest action never lets go; sampled at temperature 1.0
 it cleared nearly all of them. `bots/speedrunner.kmlp` is the bracket's
-champion: Watch the bots in the Trials plays it, sampled, a run to beat. An
+champion: its best Trials runs are the bots' hiscores, sampled, a run to beat. An
 `mlp:` seat spec takes `@tT` for the temperature, as the tools do.
 
 ### The scripted bot
@@ -2576,8 +2576,12 @@ out from it as it loads: personal bests, which only people's runs set (a
 bot's run, watched, ranks with the bots and is told against your best), each
 board's table, places, tries, the best of each split, and the campaign's
 unlocks, which only a run people played earns. The bots' best runs on the
-trials ship in `bots/hiscores.toml`, the same format, written by
-`uv run python -m keyumi.training.trials --hiscores`.
+trials ship in `bots/hiscores.toml`, the same format, one entry a bot on a
+board, written by `uv run python -m keyumi.training.trials
+"Scripted bot=scripted:1.0" "Speedrunner=bots/speedrunner.kmlp@t1.0"
+"Steady bot=scripted:0.6" --hiscores bots/hiscores.toml` — run it again
+after a rules or map change, since a board's rules hash leaves runs
+written under older rules unranked.
 
 What the player sees comes from it. During a run the clock counts up in
 hundredths and each split shows its gain or loss on the best's. A run ends on
@@ -2586,8 +2590,11 @@ best before it, its place, the splits against that best's, and the board's
 top five with this run lit. Hiscores (title page) is an index, a tab each for
 Trials, Campaign, and Survival and a row a board with your best, place,
 tries, and par (the best bot's), and a board's own page has its times for
-everyone, you, or the bots, your runs on it, your best's splits, and the sum
-of best splits; Enter on a time plays its replay. In a trial, the best run
+everyone, you, or the bots (at most one entry a bot on a board, its best),
+your runs on it, your best's splits, and the sum
+of best splits; Enter on a time plays its replay. The Local page's Hiscores
+row opens the board page for the mode, arena, and party now set up (the
+index when the mode has no board). In a trial, the best run
 also plays alongside as a ghost: a second simulation stepped with its replay's
 inputs, drawn faint, and nothing else.
 

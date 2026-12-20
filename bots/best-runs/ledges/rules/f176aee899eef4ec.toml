@@ -109,7 +109,7 @@ rival_skill = 0.9
 team = -1
 
 # Gives the player a sword
-has_sword = true
+has_sword = false
 
 # Gives the player a bow
 has_bow = true
@@ -247,7 +247,10 @@ air_dashes = 1
 dash_end_scale = 0.5
 
 # Frames after a dash starts in which a ground jump is a dash-jump; 0 turns them off
-dash_jump_window = 4
+dash_jump_window = 6
+
+# Frames after a ground jump, from the jump's own, in which a dash across makes it a dash-jump
+dash_jump_grace = 3
 
 # Upward speed a dash-jump adds to the jump
 dash_jump_lift = 4
@@ -279,6 +282,9 @@ sword_damage = 50
 # Bodies one swing can hit
 sword_max_targets = 1
 
+# A parried arrow goes into the quiver when there is room, rather than being sent back
+parry_catch = true
+
 # Speed multiplier applied to a deflected arrow
 parry_deflect_scale = 1.15
 
@@ -289,7 +295,7 @@ parry_deflect_life = 180
 bow_max_ammo = 3
 
 # Time to regenerate one arrow; 0 never does
-bow_regen = 0
+bow_regen = 60
 
 # Spent arrows lie where they land, to be picked back up
 arrow_pickup = false
@@ -308,8 +314,8 @@ arrow_damage = 40
 # which replaces all of it.
 
 [level.arena]
-half_width = 9
-half_height = 9
+half_width = 12
+half_height = 8
 spawn_separation = 14
 wrap = { x = true, y = true }
 
@@ -320,85 +326,85 @@ arrow = 8
 terminal_speed = 24
 
 [[level.walls]]
-center = [-5, 8.5]
+center = [-9.5, 7.5]
+half = [2.5, 0.5]
+
+[[level.walls]]
+center = [0, 7.5]
 half = [3, 0.5]
 
 [[level.walls]]
-center = [5, 8.5]
-half = [3, 0.5]
+center = [9.5, 7.5]
+half = [2.5, 0.5]
 
 [[level.walls]]
-center = [-8.5, 5]
-half = [0.5, 3]
+center = [-11.5, -3]
+half = [0.5, 1]
 
 [[level.walls]]
-center = [8.5, 5]
-half = [0.5, 3]
-
-[[level.walls]]
-center = [-2.5, 5]
-half = [1.5, 1]
-
-[[level.walls]]
-center = [2.5, 5]
-half = [1.5, 1]
-
-[[level.walls]]
-center = [-5, 2.5]
-half = [1, 1.5]
-
-[[level.walls]]
-center = [5, 2.5]
-half = [1, 1.5]
-
-[[level.walls]]
-center = [0, 0]
+center = [0, -3]
 half = [1, 1]
 
 [[level.walls]]
-center = [-5, -2.5]
-half = [1, 1.5]
+center = [11.5, -3]
+half = [0.5, 1]
 
 [[level.walls]]
-center = [5, -2.5]
-half = [1, 1.5]
+center = [0, -6.5]
+half = [1, 0.5]
 
 [[level.walls]]
-center = [-8.5, -5]
-half = [0.5, 3]
+center = [-9.5, -7.5]
+half = [2.5, 0.5]
 
 [[level.walls]]
-center = [8.5, -5]
-half = [0.5, 3]
-
-[[level.walls]]
-center = [-2.5, -5]
-half = [1.5, 1]
-
-[[level.walls]]
-center = [2.5, -5]
-half = [1.5, 1]
-
-[[level.walls]]
-center = [-5, -8.5]
+center = [0, -7.5]
 half = [3, 0.5]
 
 [[level.walls]]
-center = [5, -8.5]
-half = [3, 0.5]
+center = [9.5, -7.5]
+half = [2.5, 0.5]
+
+[[level.platforms]]
+center = [-7, 5]
+half_length = 2
+
+[[level.platforms]]
+center = [7, 5]
+half_length = 2
+
+[[level.platforms]]
+center = [0, 2]
+half_length = 3
+
+[[level.platforms]]
+center = [-10, -1]
+half_length = 2
+
+[[level.platforms]]
+center = [10, -1]
+half_length = 2
+
+[[level.platforms]]
+center = [-5, -4]
+half_length = 2
+
+[[level.platforms]]
+center = [5, -4]
+half_length = 2
 
 [[level.spawns]]
-at = [-5.5, -7.5]
+at = [-5.5, -3.5]
 
 [[level.spawns]]
-at = [5.5, -7.5]
+at = [6.5, -3.5]
 
 [[level.monster_spawns]]
-at = [-5.5, 6.5]
+at = [-7.5, 6.5]
 group = "t1"
 
 [[level.monster_spawns]]
-at = [5.5, 6.5]
+at = [7.5, 6.5]
 group = "t2"
 
 [[level.monster_spawns]]
@@ -410,26 +416,20 @@ at = [0.5, 2.5]
 group = "t4"
 
 [[level.monster_spawns]]
-at = [-8.5, 0.5]
-group = "t7"
-
-[[level.monster_spawns]]
-at = [8.5, 0.5]
-group = "t8"
-
-[[level.monster_spawns]]
-at = [-0.5, -2.5]
+at = [-10.5, -0.5]
 group = "t5"
 
 [[level.monster_spawns]]
-at = [0.5, -2.5]
+at = [10.5, -0.5]
 group = "t6"
 
-[[level.events]]
-at = 600
-every = 600
-warn = 120
-turn_gravity = 90
+[[level.monster_spawns]]
+at = [-5.5, -5.5]
+group = "t7"
+
+[[level.monster_spawns]]
+at = [5.5, -5.5]
+group = "t8"
 
 [ability.claw]
 type = "melee"
@@ -790,10 +790,10 @@ hp = 50
 hits = 1
 contact_damage = 6
 locomotion = "hop"
-move_speed = 7
+move_speed = 4.5
 move_accel = 30
-jump_speed = 10
-hop_interval = 40
+jump_speed = 8
+hop_interval = 80
 brain = "brute"
 aggro_range = 0
 preferred_range = 0
@@ -802,7 +802,7 @@ stomp = "kill"
 stagger = 0
 knockback = 0
 armor = "none"
-turn_time = 8
+turn_time = 16
 abilities = ["splat"]
 
 [monster.wolf]

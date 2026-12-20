@@ -238,8 +238,13 @@ Tuner::Result Tuner::update(const MenuInput& nav, GameConfig& config) {
     if (nav.up) step_selection(-1);
 
     const int shown_rows = visible_rows();
-    scroll_ -= static_cast<int>(GetMouseWheelMove() * 3.0f);
-    if (nav.up || nav.down) {
+    // The wheel steps the selection, like the lists; it does not scroll alone.
+    const float wheel = GetMouseWheelMove();
+    if (wheel != 0.0f) {
+        const int notches = std::max(1, static_cast<int>(std::lround(std::abs(wheel))));
+        for (int notch = 0; notch < notches; ++notch) step_selection(wheel > 0.0f ? -1 : 1);
+    }
+    if (nav.up || nav.down || wheel != 0.0f) {
         if (selected_ < scroll_ + 1) scroll_ = selected_ - 1;
         if (selected_ >= scroll_ + shown_rows) scroll_ = selected_ - shown_rows + 1;
     }

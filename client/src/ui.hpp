@@ -8,6 +8,7 @@
 
 #pragma once
 
+#include <array>
 #include <cstdint>
 #include <functional>
 #include <string>
@@ -69,6 +70,15 @@ int text_width(const std::string& text, Type type, float grow = 1.0f);
 int text_height(Type type);
 // `text` cut short with "..." to fit `width`.
 std::string fit_text(const std::string& text, Type type, int width);
+// The boxes of the "<" and ">" around `text` drawn at x in `type`, within
+// the row at (box_y, box_height): what a click on an arrow hits, and what
+// hovering one lights. Left is first.
+std::array<Rectangle, 2> arrow_boxes(float x, float box_y, float box_height, const std::string& text, Type type);
+// -1 for the left arrow under the pointer, 1 for the right, 0 for neither.
+int arrow_pointed(float x, float box_y, float box_height, const std::string& text, Type type);
+// Draws "<  text  >" with its text at (x, text_y), an arrow lit in the
+// accent while pointed at.
+void draw_arrow_text(float x, int text_y, float box_y, float box_height, const std::string& text, Type type, Color ink);
 // Lines of `text` wrapped to `width`.
 std::vector<std::string> wrap_text(const std::string& text, Type type, int width);
 

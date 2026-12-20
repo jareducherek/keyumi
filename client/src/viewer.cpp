@@ -352,8 +352,10 @@ bool SpriteViewer::update(float seconds, const SpriteSet& sprites) {
         paused_ = true;
         clock_ = std::floor(clock_) + 1.0;
     }
-    const float wheel = GetMouseWheelMove();
-    if (wheel != 0.0f) zoom_ = std::clamp(zoom_ * std::pow(1.15f, wheel), 0.25f, 8.0f);
+    // Zoom is on the keys, not the wheel: the wheel only moves selections.
+    if (IsKeyPressed(KEY_EQUAL) || IsKeyPressed(KEY_KP_ADD)) zoom_ = std::clamp(zoom_ * 1.15f, 0.25f, 8.0f);
+    if (IsKeyPressed(KEY_MINUS) || IsKeyPressed(KEY_KP_SUBTRACT)) zoom_ = std::clamp(zoom_ / 1.15f, 0.25f, 8.0f);
+    if (IsKeyPressed(KEY_ZERO)) zoom_ = 1.0f;
 
     if (!paused_) clock_ += static_cast<double>(seconds) * kTickRate * static_cast<double>(speed_);
     if (spin_) {
@@ -604,7 +606,7 @@ void SpriteViewer::draw(const SpriteSet& sprites) const {
     }
 
     const char* hints = "Up/Down sprite   Left/Right animation   Q/E turn   R spin   Space pause   [ ] tick   , . speed"
-                        "   wheel zoom   H hitbox   B background   T tint   F5 reload   Esc back";
+                        "   + - zoom (0 resets)   H hitbox   B background   T tint   F5 reload   Esc back";
     text(hints, 16, height - 24, 12, kDim);
 }
 

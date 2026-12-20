@@ -89,7 +89,7 @@ public:
     // Adds a run and, with `path`, appends it to the log there.
     bool add(const RunRecord& run, const std::string& path, std::string& error);
 
-    // A board's ranked runs, best first.
+    // A board's ranked runs, best first; at most one run a bot, its best.
     [[nodiscard]] std::vector<const RunRecord*> table(const BoardId& board, Showing showing = Showing::Everyone,
                                                       int rows = 10) const;
     // Where `run` would stand on its board among everyone, from 1.

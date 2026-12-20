@@ -138,6 +138,10 @@ namespace {
 
 using KeyIndex = std::map<std::string, std::vector<std::size_t>, std::less<>>;
 
+// What makes two bot runs the same bot: the name they are shown under, or
+// the first seat's spec when there is no name.
+std::string bot_type(const RunRecord& run) { return !run.name.empty() ? run.name : run.seats.empty() ? "" : run.seats.front(); }
+
 // Where each board key's runs are in `runs`, in order.
 void index_by_key(const std::vector<RunRecord>& runs, KeyIndex& index) {
     index.clear();
@@ -306,6 +310,22 @@ const RunLog::Board& RunLog::board(const BoardId& id) const {
     }
     std::stable_sort(fresh.ranked.begin(), fresh.ranked.end(),
                      [&](const RunRecord* a, const RunRecord* b) { return better(id, *a, *b); });
+    // A board shows at most one run a bot: its best. Later runs of the same
+    // bot (by name, or by seat spec when unnamed) drop out of the ranking,
+    // whichever file they came from; people's runs are all kept.
+    {
+        std::vector<const RunRecord*> ranked;
+        std::vector<std::string> bots_seen;
+        for (const RunRecord* run : fresh.ranked) {
+            if (run->bot()) {
+                const std::string type = bot_type(*run);
+                if (std::find(bots_seen.begin(), bots_seen.end(), type) != bots_seen.end()) continue;
+                bots_seen.push_back(type);
+            }
+            ranked.push_back(run);
+        }
+        fresh.ranked = std::move(ranked);
+    }
     // better() ranks people and bots alike, so either alone, ranked, is the
     // whole ranking with the other left out.
     for (const RunRecord* run : fresh.ranked) (run->bot() ? fresh.bots : fresh.people).push_back(run);
@@ -325,10 +345,22 @@ std::vector<const RunRecord*> RunLog::table(const BoardId& board_id, Showing sho
 
 int RunLog::place(const RunRecord& run) const {
     if (!run.scored()) return 0;
+    const Board& kept = board(run.board);
+    // A bot run kept off the board by a better run of the same bot stands
+    // where that kept run stands.
+    const RunRecord* target = &run;
+    if (run.bot()) {
+        for (const RunRecord* other : kept.ranked) {
+            if (other->bot() && bot_type(*other) == bot_type(run)) {
+                target = other;
+                break;
+            }
+        }
+    }
     int ahead = 0;
-    for (const RunRecord* other : board(run.board).ranked) {
-        if (other == &run) break;
-        if (better(run.board, *other, run)) ++ahead;
+    for (const RunRecord* other : kept.ranked) {
+        if (other == target) break;
+        if (better(run.board, *other, *target)) ++ahead;
     }
     return ahead + 1;
 }

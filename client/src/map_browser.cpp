@@ -215,6 +215,18 @@ void MapBrowser::draw(const RenderContext& context) const {
         y += 4;
     };
     line(counter_text(index_, entries_.size()), Type::Caption, dim);
+    {
+        // The counter's arrows, lit while pointed at; a click on either
+        // half already steps that way.
+        const Rectangle counter = counter_box(index_, entries_.size());
+        const Vector2 mouse = ui_mouse();
+        if (CheckCollisionPointRec(mouse, counter)) {
+            const bool left_half = mouse.x < counter.x + counter.width / 2.0f;
+            const char* glyph = left_half ? "<" : ">";
+            const float glyph_x = left_half ? counter.x : counter.x + counter.width - static_cast<float>(text_width(glyph, Type::Caption));
+            draw_text(glyph, static_cast<int>(glyph_x), 28, Type::Caption, style::kAccent);
+        }
+    }
     line(entry.info.name.empty() ? entry.stem : entry.info.name, Type::Heading, style::kBright);
     line("config/maps/" + entry.stem + ".toml", Type::Caption, dim);
     if (!entry.info.description.empty()) line(entry.info.description, Type::Body, style::kSoft);

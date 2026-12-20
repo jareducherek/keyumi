@@ -239,8 +239,6 @@ void build_menu(Menu& menu, const std::string& ladder_error, const GameConfig& c
         entry.action = MenuAction::Back;
         menu.entries.push_back(std::move(entry));
     };
-    const std::string bot_spec = chosen_bot_spec(menu);
-
     switch (menu.page) {
         case MenuPage::Top: {
             MenuEntry local;
@@ -283,12 +281,10 @@ void build_menu(Menu& menu, const std::string& ladder_error, const GameConfig& c
                               std::to_string(menu.humans) + " of you joined";
             }
             menu.entries.push_back(std::move(play));
-            MenuEntry watch;
-            watch.title = "Watch the bots";
-            watch.action = MenuAction::StartSpecs;
-            watch.first = bot_spec;
-            watch.others = bot_spec;
-            menu.entries.push_back(std::move(watch));
+            MenuEntry hiscores;
+            hiscores.title = "Hiscores";
+            hiscores.action = MenuAction::HiscoresBoard;
+            menu.entries.push_back(std::move(hiscores));
             if (!ladder_error.empty()) {
                 MenuEntry missing;
                 missing.title = "No bot ladder";
@@ -296,10 +292,6 @@ void build_menu(Menu& menu, const std::string& ladder_error, const GameConfig& c
                 missing.enabled = false;
                 menu.entries.push_back(std::move(missing));
             }
-            MenuEntry players;
-            players.title = "Back to who's playing";
-            players.action = MenuAction::Back;
-            menu.entries.push_back(std::move(players));
             break;
         }
 
@@ -349,11 +341,11 @@ void build_menu(Menu& menu, const std::string& ladder_error, const GameConfig& c
     menu.list.select(menu.list.selected(), [&](int row) { return menu.row_enabled(row); });
 }
 
-SeatSpecs entry_specs(const MenuEntry& entry) {
-    SeatSpecs specs;
-    specs.fill(entry.others);
-    specs[0] = entry.first;
-    return specs;
+Rectangle back_to_players_box(int screen_width, int screen_height) {
+    constexpr float kWidth = 260.0f;
+    constexpr float kHeight = 36.0f;
+    return Rectangle{static_cast<float>(screen_width) - kWidth - 20.0f, static_cast<float>(screen_height) - kHeight - 16.0f,
+                     kWidth, kHeight};
 }
 
 namespace {
@@ -484,11 +476,16 @@ void draw_menu(const Menu& menu, const std::string& status, const GameState& pre
                           style::alpha(style::kAccent, 70));
         }
         const Color title_color = !entry.enabled ? style::kDisabled : entry.starts() ? style::kAccent : style::kText;
-        std::string heading = entry.title;
-        if (entry.adjustable()) heading = "<  " + heading + "  >";
         // A row without a line under its title has the title in the middle.
         const int title_y = entry.detail.empty() ? (static_cast<int>(row.height) - text_height(Type::Label)) / 2 : 5;
-        draw_text(heading, static_cast<int>(row.x) + 18, static_cast<int>(row.y) + title_y, Type::Label, title_color);
+        if (entry.adjustable()) {
+            // Its arrows are the row's own buttons: lit while pointed at,
+            // and a click on one steps that way (MenuScene reads them).
+            draw_arrow_text(row.x + 18.0f, static_cast<int>(row.y) + title_y, row.y, row.height, entry.title, Type::Label,
+                            title_color);
+        } else {
+            draw_text(entry.title, static_cast<int>(row.x) + 18, static_cast<int>(row.y) + title_y, Type::Label, title_color);
+        }
 
         if (!entry.detail.empty()) {
             const std::string detail = fit_text(entry.detail, Type::Caption, static_cast<int>(row.width) - 36);
@@ -513,8 +510,19 @@ void draw_menu(const Menu& menu, const std::string& status, const GameState& pre
                         : pinned ? "Up and down to choose   Left and right to change   Enter or A to start   Esc or B to go back"
                                  : "Up and down to choose   Enter or A to pick   Esc or B to go back";
     style::centered(hints, height - 40, Type::Body, style::kFaint);
+    if (menu.page == MenuPage::Local) {
+        // Back to who's playing: a button of its own at the bottom right,
+        // outside the list, lit while the pointer is over it.
+        const Rectangle box = back_to_players_box(width, height);
+        const bool hovered = CheckCollisionPointRec(ui_mouse(), box);
+        style::row(box, hovered);
+        const std::string label = "Back to who's playing";
+        draw_text(label, static_cast<int>(box.x + (box.width - static_cast<float>(text_width(label, Type::Label))) / 2.0f),
+                  static_cast<int>(box.y) + 8, Type::Label, style::kText);
+    }
     const std::string version = std::string("v") + kGameVersion;
-    draw_text(version, width - text_width(version, Type::Caption) - 10, height - 18, Type::Caption, style::kFaint);
+    const int version_x = menu.page == MenuPage::Local ? 10 : width - text_width(version, Type::Caption) - 10;
+    draw_text(version, version_x, height - 18, Type::Caption, style::kFaint);
     style::status(status);
     // Over the status line, where nothing else is, until it is dismissed.
     if (menu.page == MenuPage::Top && !menu.notice.empty()) {
@@ -839,9 +847,13 @@ void draw_lobby(const Online& online, const Menu& menu, const LobbyView& view, c
                             Color ink) {
         style::row(box, selected);
         if (!selected) DrawRectangle(static_cast<int>(box.x), static_cast<int>(box.y), 4, 34, mark);
-        const std::string shown = selected && adjustable ? "<  " + text + "  >" : text;
-        draw_text(fit_text(shown, Type::Label, static_cast<int>(column) - 30), static_cast<int>(box.x) + 16,
-                 static_cast<int>(box.y) + 7, Type::Label, ink);
+        if (selected && adjustable) {
+            const std::string shown = fit_text(text, Type::Label, static_cast<int>(column) - 90);
+            draw_arrow_text(box.x + 16.0f, static_cast<int>(box.y) + 7, box.y, box.height, shown, Type::Label, ink);
+        } else {
+            draw_text(fit_text(text, Type::Label, static_cast<int>(column) - 30), static_cast<int>(box.x) + 16,
+                     static_cast<int>(box.y) + 7, Type::Label, ink);
+        }
     };
 
     // ---- The match: the host sets it up, everyone else reads it ------------

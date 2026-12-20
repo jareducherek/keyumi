@@ -147,7 +147,7 @@ HiscoreScreen::Result HiscoreScreen::update(const MenuInput& nav, const RunLog& 
         const RunRecord& run = *times[static_cast<std::size_t>(picked)];
         std::error_code missing;
         if (run.replay.empty() || !std::filesystem::exists(run.replay, missing)) {
-            message_ = run.bot() && run.replay.empty() ? "a bot's best has no replay; Watch the bots plays one live"
+            message_ = run.bot() && run.replay.empty() ? "a bot's best has no replay kept"
                                                        : "that run's replay is not kept";
         } else {
             chosen_ = run.replay;

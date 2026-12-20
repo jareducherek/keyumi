@@ -126,6 +126,36 @@ std::string fit_text(const std::string& text, Type type, int width) {
     return text.substr(0, fits) + "...";
 }
 
+std::array<Rectangle, 2> arrow_boxes(float x, float y, float height, const std::string& text, Type type) {
+    const float gap = static_cast<float>(text_width("  ", type));
+    const float left_width = static_cast<float>(text_width("<", type));
+    const float right_x = x + left_width + gap + static_cast<float>(text_width(text, type)) + gap;
+    return {Rectangle{x - 6.0f, y, left_width + 12.0f, height},
+            Rectangle{right_x - 6.0f, y, static_cast<float>(text_width(">", type)) + 12.0f, height}};
+}
+
+int arrow_pointed(float x, float y, float height, const std::string& text, Type type) {
+    const std::array<Rectangle, 2> boxes = arrow_boxes(x, y, height, text, type);
+    if (CheckCollisionPointRec(ui_mouse(), boxes[0])) return -1;
+    if (CheckCollisionPointRec(ui_mouse(), boxes[1])) return 1;
+    return 0;
+}
+
+void draw_arrow_text(float x, int text_y, float box_y, float box_height, const std::string& text, Type type, Color ink) {
+    const std::array<Rectangle, 2> boxes = arrow_boxes(x, box_y, box_height, text, type);
+    const int pointed = arrow_pointed(x, box_y, box_height, text, type);
+    const float gap = static_cast<float>(text_width("  ", type));
+    if (pointed != 0) {
+        const Rectangle& lit = boxes[pointed < 0 ? 0 : 1];
+        DrawRectangleRec(lit, style::alpha(style::kAccent, 45));
+    }
+    draw_text("<", static_cast<int>(x), text_y, type, pointed < 0 ? style::kAccent : ink);
+    const float text_x = x + static_cast<float>(text_width("<", type)) + gap;
+    draw_text(text, static_cast<int>(text_x), text_y, type, ink);
+    draw_text(">", static_cast<int>(text_x + static_cast<float>(text_width(text, type)) + gap), text_y, type,
+              pointed > 0 ? style::kAccent : ink);
+}
+
 std::vector<std::string> wrap_text(const std::string& text, Type type, int width) {
     return wrap_words(text, width, [type](const std::string& line) { return text_width(line, type); });
 }

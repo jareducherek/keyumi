@@ -725,6 +725,34 @@ def test_trials_times_runs_and_plays_a_bracket(capsys, tmp_path):
     # A replay is named from beside the file, and a run without one says so.
     assert runs[0]["replay"] == f"best/{stages[0].name}/fast.kreplay" and runs[1]["replay"] == ""
 
+    # The same bot entered twice keeps one run a stage: its fastest, with
+    # that run's replay, whichever order they are entered in.
+    again = trials.Result("fast")
+    again.times = {s.name: np.full(4, 900.0) for s in stages}
+    again.replays = {stages[0].name: tmp_path / "best" / stages[0].name / "slow.kreplay"}
+    trials.write_hiscores(path, [again, fast], stages)
+    runs = tomllib.loads(path.read_text())["runs"]
+    assert len(runs) == len(stages) and {run["name"] for run in runs} == {"fast"}
+    assert runs[0]["ticks"] == 300 and runs[0]["replay"] == f"best/{stages[0].name}/fast.kreplay"
+
+    # A refresh drops the rules sidecars its replays no longer name, and
+    # only for the stages it ran.
+    replays = tmp_path / "best"
+    for stage in stages:
+        folder = replays / stage.name / "rules"
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / f"{stage.config.hash():016x}.toml").write_text("current")
+        (folder / "0123456789abcdef.toml").write_text("stale")
+    other = replays / "untouched" / "rules"
+    other.mkdir(parents=True)
+    (other / "0123456789abcdef.toml").write_text("stale but not ours")
+    assert trials.prune_rules(replays, stages) == len(stages)
+    for stage in stages:
+        kept = [sidecar.name for sidecar in (replays / stage.name / "rules").glob("*.toml")]
+        assert kept == [f"{stage.config.hash():016x}.toml"]
+    assert (other / "0123456789abcdef.toml").exists()
+    assert trials.prune_rules(replays, stages) == 0
+
 
 def test_a_scorecard_plays_a_tier_by_its_role_and_shows_the_latest(tmp_path, capsys):
     import json

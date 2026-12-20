@@ -172,14 +172,23 @@ def write_hiscores(path: pathlib.Path, results: list[Result], stages: list[Stage
     """Each competitor's best run on each stage, as runs in the game's run-log format."""
     now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     lines = ["# The bots' runs on the trial boards, beside the player's in the game.",
-             "# Written by python -m keyumi.training.trials --hiscores; each is its",
-             "# best of the runs it was given, on these rules (a rules change starts",
-             "# a fresh board, so write this again after one)."]
+             "# Written by: uv run python -m keyumi.training.trials \"Scripted bot=scripted:1.0\"",
+             "#   \"Speedrunner=bots/speedrunner.kmlp@t1.0\" \"Steady bot=scripted:0.6\" --hiscores bots/hiscores.toml",
+             "# Each is its best of the runs it was given, one a bot on a board, on these",
+             "# rules (a rules change starts a fresh board, so write this again after one)."]
     for stage in stages:
+        # At most one run a bot on a board: the fastest of any entered under
+        # its label, with that run's replay.
+        winners: dict[str, Result] = {}
         for result in results:
             best = result.best(stage.name)
             if not math.isfinite(best):
                 continue
+            held = winners.get(result.label)
+            if held is None or best < held.best(stage.name):
+                winners[result.label] = result
+        for result in winners.values():
+            best = result.best(stage.name)
             replay = result.replays.get(stage.name)
             # Beside the file, so the game finds it wherever it is installed.
             shown = pathlib.Path(os.path.relpath(replay, path.parent)).as_posix() if replay is not None else ""
@@ -189,6 +198,28 @@ def write_hiscores(path: pathlib.Path, results: list[Result], stages: list[Stage
                       f"seats = [{toml_string(result.spec)}]", "humans = 0", 'outcome = "cleared"',
                       f"ticks = {int(best)}", f"replay = {toml_string(shown)}"]
     path.write_text("\n".join(lines) + "\n")
+
+
+def prune_rules(replays: pathlib.Path, stages: list[Stage]) -> int:
+    """Drop the rules sidecars under `replays` that no stage here uses now.
+
+    A replay keeps its rules beside it as STAGE/rules/<hash>.toml, named by
+    hash, so a rules change writes a new one and leaves the old behind.
+    Without this, every refresh of the shipped best runs would add another
+    set; with it, each stage keeps exactly the sidecar its replays name.
+    Only the stages given are touched. Returns how many were dropped.
+    """
+    dropped = 0
+    for stage in stages:
+        folder = replays / stage.name / "rules"
+        if not folder.is_dir():
+            continue
+        keep = f"{stage.config.hash():016x}.toml"
+        for sidecar in folder.glob("*.toml"):
+            if sidecar.name != keep:
+                sidecar.unlink()
+                dropped += 1
+    return dropped
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -234,7 +265,10 @@ def main(argv: list[str] | None = None) -> int:
               f"  build/keyumi_client --replay {args.replays}/{stages[0].name}/{slug(results[0].label)}.kreplay")
     if args.hiscores is not None:
         write_hiscores(args.hiscores, results, stages)
+        dropped = prune_rules(args.replays, stages)
         print(f"wrote {args.hiscores}; Hiscores in the game plays each bot's run from its board")
+        if dropped:
+            print(f"dropped {dropped} rules sidecar(s) no replay here names any more")
     return 0
 
 

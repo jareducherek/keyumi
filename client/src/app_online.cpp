@@ -130,7 +130,23 @@ bool LobbyScene::lobby(double now_ms) {
     if (right_clicked) list.select(input.pointed);
     choice_ = list.selected();
     const LobbyRowRef row = rows[static_cast<std::size_t>(choice_)];
-    const int left_right = clicked ? 1 : right_clicked ? -1 : (nav.right ? 1 : 0) - (nav.left ? 1 : 0);
+    // A click on a choice row's left arrow steps it back; any other click
+    // on it steps it on, as before.
+    int arrow_step = 0;
+    if (clicked && input.pointed >= 0 && input.pointed < static_cast<int>(rows.size())) {
+        const LobbyRowRef& pointed = rows[static_cast<std::size_t>(input.pointed)];
+        const bool choice_row = pointed.kind == LobbyRow::Seat || pointed.kind == LobbyRow::Outfit ||
+                                pointed.kind == LobbyRow::Colour ||
+                                (pointed.kind == LobbyRow::Setup &&
+                                 menu.entries[static_cast<std::size_t>(pointed.index)].adjustable());
+        if (choice_row) {
+            const Rectangle& box = layout.rows[static_cast<std::size_t>(input.pointed)];
+            if (CheckCollisionPointRec(ui_mouse(), arrow_boxes(box.x + 16.0f, box.y, box.height, "", Type::Label)[0])) {
+                arrow_step = -1;
+            }
+        }
+    }
+    const int left_right = arrow_step != 0 ? arrow_step : clicked ? 1 : right_clicked ? -1 : (nav.right ? 1 : 0) - (nav.left ? 1 : 0);
     const bool counting = online.countdown(now_ms) > 0;
     change_row(row, left_right, now_ms);
     const bool on_armed = row.kind == LobbyRow::Member && row.index < static_cast<int>(members.size()) &&

@@ -1,381 +1,395 @@
 # The bots' runs on the trial boards, beside the player's in the game.
-# Written by python -m keyumi.training.trials --hiscores; each is its
-# best of the runs it was given, on these rules (a rules change starts
-# a fresh board, so write this again after one).
+# Written by: uv run python -m keyumi.training.trials "Scripted bot=scripted:1.0"
+#   "Speedrunner=bots/speedrunner.kmlp@t1.0" "Steady bot=scripted:0.6" --hiscores bots/hiscores.toml
+# Each is its best of the runs it was given, one a bot on a board, on these
+# rules (a rules change starts a fresh board, so write this again after one).
 
 [[runs]]
 board = "trials/trial_crossroads"
 title = "Crossroads trial"
-rules = "0x1b910750bdc37090"
+rules = "0x74ce03d2b751b8b9"
 longer = false
-when = "2026-11-20 08:50:27"
+when = "2026-12-20 08:43:42"
 name = "Scripted bot"
 seats = ["scripted:1.0"]
 humans = 0
 outcome = "cleared"
-ticks = 297
+ticks = 333
 replay = "best-runs/crossroads/scripted-bot.kreplay"
 
 [[runs]]
 board = "trials/trial_crossroads"
 title = "Crossroads trial"
-rules = "0x1b910750bdc37090"
+rules = "0x74ce03d2b751b8b9"
 longer = false
-when = "2026-11-20 08:50:27"
+when = "2026-12-20 08:43:42"
 name = "Speedrunner"
 seats = ["bots/speedrunner.kmlp@t1.0"]
 humans = 0
 outcome = "cleared"
-ticks = 166
+ticks = 304
 replay = "best-runs/crossroads/speedrunner.kreplay"
 
 [[runs]]
 board = "trials/trial_crossroads"
 title = "Crossroads trial"
-rules = "0x1b910750bdc37090"
+rules = "0x74ce03d2b751b8b9"
 longer = false
-when = "2026-11-20 08:50:27"
+when = "2026-12-20 08:43:42"
 name = "Steady bot"
 seats = ["scripted:0.6"]
 humans = 0
 outcome = "cleared"
-ticks = 299
+ticks = 424
 replay = "best-runs/crossroads/steady-bot.kreplay"
 
 [[runs]]
 board = "trials/trial_drawbridge"
 title = "Drawbridge trial"
-rules = "0x34b9ce0df0aa2b15"
+rules = "0xc2f1bbc97f9e3bac"
 longer = false
-when = "2026-11-20 08:50:27"
+when = "2026-12-20 08:43:42"
 name = "Scripted bot"
 seats = ["scripted:1.0"]
 humans = 0
 outcome = "cleared"
-ticks = 369
+ticks = 326
 replay = "best-runs/drawbridge/scripted-bot.kreplay"
 
 [[runs]]
 board = "trials/trial_drawbridge"
 title = "Drawbridge trial"
-rules = "0x34b9ce0df0aa2b15"
+rules = "0xc2f1bbc97f9e3bac"
 longer = false
-when = "2026-11-20 08:50:27"
+when = "2026-12-20 08:43:42"
 name = "Speedrunner"
 seats = ["bots/speedrunner.kmlp@t1.0"]
 humans = 0
 outcome = "cleared"
-ticks = 183
+ticks = 251
 replay = "best-runs/drawbridge/speedrunner.kreplay"
 
 [[runs]]
 board = "trials/trial_drawbridge"
 title = "Drawbridge trial"
-rules = "0x34b9ce0df0aa2b15"
+rules = "0xc2f1bbc97f9e3bac"
 longer = false
-when = "2026-11-20 08:50:27"
+when = "2026-12-20 08:43:42"
 name = "Steady bot"
 seats = ["scripted:0.6"]
 humans = 0
 outcome = "cleared"
-ticks = 363
+ticks = 345
 replay = "best-runs/drawbridge/steady-bot.kreplay"
 
 [[runs]]
 board = "trials/trial_ledges"
 title = "Ledges trial"
-rules = "0xf3455720e68df2d5"
+rules = "0xf176aee899eef4ec"
 longer = false
-when = "2026-11-20 08:50:27"
+when = "2026-12-20 08:43:42"
 name = "Scripted bot"
 seats = ["scripted:1.0"]
 humans = 0
 outcome = "cleared"
-ticks = 255
+ticks = 261
 replay = "best-runs/ledges/scripted-bot.kreplay"
 
 [[runs]]
 board = "trials/trial_ledges"
 title = "Ledges trial"
-rules = "0xf3455720e68df2d5"
+rules = "0xf176aee899eef4ec"
 longer = false
-when = "2026-11-20 08:50:27"
+when = "2026-12-20 08:43:42"
 name = "Speedrunner"
 seats = ["bots/speedrunner.kmlp@t1.0"]
 humans = 0
 outcome = "cleared"
-ticks = 167
+ticks = 237
 replay = "best-runs/ledges/speedrunner.kreplay"
 
 [[runs]]
 board = "trials/trial_ledges"
 title = "Ledges trial"
-rules = "0xf3455720e68df2d5"
+rules = "0xf176aee899eef4ec"
 longer = false
-when = "2026-11-20 08:50:27"
+when = "2026-12-20 08:43:42"
 name = "Steady bot"
 seats = ["scripted:0.6"]
 humans = 0
 outcome = "cleared"
-ticks = 234
+ticks = 313
 replay = "best-runs/ledges/steady-bot.kreplay"
 
 [[runs]]
 board = "trials/trial_loop"
 title = "Loop trial"
-rules = "0x2a298eea13eec247"
+rules = "0x13a56efb8bf1c96e"
 longer = false
-when = "2026-11-20 08:50:27"
+when = "2026-12-20 08:43:42"
 name = "Scripted bot"
 seats = ["scripted:1.0"]
 humans = 0
 outcome = "cleared"
-ticks = 244
+ticks = 268
 replay = "best-runs/loop/scripted-bot.kreplay"
 
 [[runs]]
 board = "trials/trial_loop"
 title = "Loop trial"
-rules = "0x2a298eea13eec247"
+rules = "0x13a56efb8bf1c96e"
 longer = false
-when = "2026-11-20 08:50:27"
+when = "2026-12-20 08:43:42"
 name = "Speedrunner"
 seats = ["bots/speedrunner.kmlp@t1.0"]
 humans = 0
 outcome = "cleared"
-ticks = 133
+ticks = 191
 replay = "best-runs/loop/speedrunner.kreplay"
 
 [[runs]]
 board = "trials/trial_loop"
 title = "Loop trial"
-rules = "0x2a298eea13eec247"
+rules = "0x13a56efb8bf1c96e"
 longer = false
-when = "2026-11-20 08:50:27"
+when = "2026-12-20 08:43:42"
 name = "Steady bot"
 seats = ["scripted:0.6"]
 humans = 0
 outcome = "cleared"
-ticks = 279
+ticks = 299
 replay = "best-runs/loop/steady-bot.kreplay"
 
 [[runs]]
 board = "trials/trial_pillars"
 title = "Pillars trial"
-rules = "0xb33ca120077fff2e"
+rules = "0xef7edcbbab322ca5"
 longer = false
-when = "2026-11-20 08:50:27"
+when = "2026-12-20 08:43:42"
 name = "Scripted bot"
 seats = ["scripted:1.0"]
 humans = 0
 outcome = "cleared"
-ticks = 270
+ticks = 262
 replay = "best-runs/pillars/scripted-bot.kreplay"
 
 [[runs]]
 board = "trials/trial_pillars"
 title = "Pillars trial"
-rules = "0xb33ca120077fff2e"
+rules = "0xef7edcbbab322ca5"
 longer = false
-when = "2026-11-20 08:50:27"
+when = "2026-12-20 08:43:42"
 name = "Speedrunner"
 seats = ["bots/speedrunner.kmlp@t1.0"]
 humans = 0
 outcome = "cleared"
-ticks = 180
+ticks = 322
 replay = "best-runs/pillars/speedrunner.kreplay"
 
 [[runs]]
 board = "trials/trial_pillars"
 title = "Pillars trial"
-rules = "0xb33ca120077fff2e"
+rules = "0xef7edcbbab322ca5"
 longer = false
-when = "2026-11-20 08:50:27"
+when = "2026-12-20 08:43:42"
 name = "Steady bot"
 seats = ["scripted:0.6"]
 humans = 0
 outcome = "cleared"
-ticks = 297
+ticks = 319
 replay = "best-runs/pillars/steady-bot.kreplay"
 
 [[runs]]
 board = "trials/trial_pinwheel"
 title = "Pinwheel trial"
-rules = "0x00a37e86f8391373"
+rules = "0xdb0fb443ef94f74a"
 longer = false
-when = "2026-11-20 08:50:27"
+when = "2026-12-20 08:43:42"
 name = "Scripted bot"
 seats = ["scripted:1.0"]
 humans = 0
 outcome = "cleared"
-ticks = 417
+ticks = 308
 replay = "best-runs/pinwheel/scripted-bot.kreplay"
 
 [[runs]]
 board = "trials/trial_pinwheel"
 title = "Pinwheel trial"
-rules = "0x00a37e86f8391373"
+rules = "0xdb0fb443ef94f74a"
 longer = false
-when = "2026-11-20 08:50:27"
+when = "2026-12-20 08:43:42"
 name = "Speedrunner"
 seats = ["bots/speedrunner.kmlp@t1.0"]
 humans = 0
 outcome = "cleared"
-ticks = 208
+ticks = 261
 replay = "best-runs/pinwheel/speedrunner.kreplay"
 
 [[runs]]
 board = "trials/trial_pinwheel"
 title = "Pinwheel trial"
-rules = "0x00a37e86f8391373"
+rules = "0xdb0fb443ef94f74a"
 longer = false
-when = "2026-11-20 08:50:27"
+when = "2026-12-20 08:43:42"
 name = "Steady bot"
 seats = ["scripted:0.6"]
 humans = 0
 outcome = "cleared"
-ticks = 473
+ticks = 349
 replay = "best-runs/pinwheel/steady-bot.kreplay"
 
 [[runs]]
 board = "trials/trial_spire"
 title = "Spire trial"
-rules = "0x5031c06bfbb00b3d"
+rules = "0x5ff6c9e9d8b694d4"
 longer = false
-when = "2026-11-20 08:50:27"
+when = "2026-12-20 08:43:42"
 name = "Scripted bot"
 seats = ["scripted:1.0"]
 humans = 0
 outcome = "cleared"
-ticks = 340
+ticks = 327
 replay = "best-runs/spire/scripted-bot.kreplay"
 
 [[runs]]
 board = "trials/trial_spire"
 title = "Spire trial"
-rules = "0x5031c06bfbb00b3d"
+rules = "0x5ff6c9e9d8b694d4"
 longer = false
-when = "2026-11-20 08:50:27"
+when = "2026-12-20 08:43:42"
 name = "Speedrunner"
 seats = ["bots/speedrunner.kmlp@t1.0"]
 humans = 0
 outcome = "cleared"
-ticks = 156
+ticks = 207
 replay = "best-runs/spire/speedrunner.kreplay"
 
 [[runs]]
 board = "trials/trial_spire"
 title = "Spire trial"
-rules = "0x5031c06bfbb00b3d"
+rules = "0x5ff6c9e9d8b694d4"
 longer = false
-when = "2026-11-20 08:50:27"
+when = "2026-12-20 08:43:42"
 name = "Steady bot"
 seats = ["scripted:0.6"]
 humans = 0
 outcome = "cleared"
-ticks = 309
+ticks = 334
 replay = "best-runs/spire/steady-bot.kreplay"
 
 [[runs]]
 board = "trials/trial_sunken_keep"
 title = "Sunken Keep trial"
-rules = "0x40bc2f2e6a99bb00"
+rules = "0xf59c6d1e5e6b8be9"
 longer = false
-when = "2026-11-20 08:50:27"
+when = "2026-12-20 08:43:42"
 name = "Scripted bot"
 seats = ["scripted:1.0"]
 humans = 0
 outcome = "cleared"
-ticks = 299
+ticks = 306
 replay = "best-runs/sunken_keep/scripted-bot.kreplay"
 
 [[runs]]
 board = "trials/trial_sunken_keep"
 title = "Sunken Keep trial"
-rules = "0x40bc2f2e6a99bb00"
+rules = "0xf59c6d1e5e6b8be9"
 longer = false
-when = "2026-11-20 08:50:27"
+when = "2026-12-20 08:43:42"
 name = "Speedrunner"
 seats = ["bots/speedrunner.kmlp@t1.0"]
 humans = 0
 outcome = "cleared"
-ticks = 179
+ticks = 193
 replay = "best-runs/sunken_keep/speedrunner.kreplay"
 
 [[runs]]
 board = "trials/trial_sunken_keep"
 title = "Sunken Keep trial"
-rules = "0x40bc2f2e6a99bb00"
+rules = "0xf59c6d1e5e6b8be9"
 longer = false
-when = "2026-11-20 08:50:27"
+when = "2026-12-20 08:43:42"
 name = "Steady bot"
 seats = ["scripted:0.6"]
 humans = 0
 outcome = "cleared"
-ticks = 241
+ticks = 309
 replay = "best-runs/sunken_keep/steady-bot.kreplay"
 
 [[runs]]
 board = "trials/trial_thornwood"
 title = "Thornwood trial"
-rules = "0xd6e958d49538b58c"
+rules = "0xc903a8f786f08655"
 longer = false
-when = "2026-11-20 08:50:27"
+when = "2026-12-20 08:43:42"
 name = "Scripted bot"
 seats = ["scripted:1.0"]
 humans = 0
 outcome = "cleared"
-ticks = 392
+ticks = 266
 replay = "best-runs/thornwood/scripted-bot.kreplay"
 
 [[runs]]
 board = "trials/trial_thornwood"
 title = "Thornwood trial"
-rules = "0xd6e958d49538b58c"
+rules = "0xc903a8f786f08655"
 longer = false
-when = "2026-11-20 08:50:27"
+when = "2026-12-20 08:43:42"
 name = "Speedrunner"
 seats = ["bots/speedrunner.kmlp@t1.0"]
 humans = 0
 outcome = "cleared"
-ticks = 154
+ticks = 253
 replay = "best-runs/thornwood/speedrunner.kreplay"
 
 [[runs]]
 board = "trials/trial_thornwood"
 title = "Thornwood trial"
-rules = "0xd6e958d49538b58c"
+rules = "0xc903a8f786f08655"
 longer = false
-when = "2026-11-20 08:50:27"
+when = "2026-12-20 08:43:42"
 name = "Steady bot"
 seats = ["scripted:0.6"]
 humans = 0
 outcome = "cleared"
-ticks = 417
+ticks = 232
 replay = "best-runs/thornwood/steady-bot.kreplay"
 
 [[runs]]
 board = "trials/trial_yard"
 title = "Yard trial"
-rules = "0xb79474cc5884425e"
+rules = "0xb69a61570bf0e317"
 longer = false
-when = "2026-11-20 08:50:27"
+when = "2026-12-20 08:43:42"
+name = "Scripted bot"
+seats = ["scripted:1.0"]
+humans = 0
+outcome = "cleared"
+ticks = 340
+replay = "best-runs/yard/scripted-bot.kreplay"
+
+[[runs]]
+board = "trials/trial_yard"
+title = "Yard trial"
+rules = "0xb69a61570bf0e317"
+longer = false
+when = "2026-12-20 08:43:42"
 name = "Speedrunner"
 seats = ["bots/speedrunner.kmlp@t1.0"]
 humans = 0
 outcome = "cleared"
-ticks = 258
+ticks = 364
 replay = "best-runs/yard/speedrunner.kreplay"
 
 [[runs]]
 board = "trials/trial_yard"
 title = "Yard trial"
-rules = "0xb79474cc5884425e"
+rules = "0xb69a61570bf0e317"
 longer = false
-when = "2026-11-20 08:50:27"
+when = "2026-12-20 08:43:42"
 name = "Steady bot"
 seats = ["scripted:0.6"]
 humans = 0
 outcome = "cleared"
-ticks = 543
+ticks = 430
 replay = "best-runs/yard/steady-bot.kreplay"

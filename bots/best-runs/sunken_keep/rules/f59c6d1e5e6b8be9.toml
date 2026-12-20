@@ -109,7 +109,7 @@ rival_skill = 0.9
 team = -1
 
 # Gives the player a sword
-has_sword = true
+has_sword = false
 
 # Gives the player a bow
 has_bow = true
@@ -247,7 +247,10 @@ air_dashes = 1
 dash_end_scale = 0.5
 
 # Frames after a dash starts in which a ground jump is a dash-jump; 0 turns them off
-dash_jump_window = 4
+dash_jump_window = 6
+
+# Frames after a ground jump, from the jump's own, in which a dash across makes it a dash-jump
+dash_jump_grace = 3
 
 # Upward speed a dash-jump adds to the jump
 dash_jump_lift = 4
@@ -279,6 +282,9 @@ sword_damage = 50
 # Bodies one swing can hit
 sword_max_targets = 1
 
+# A parried arrow goes into the quiver when there is room, rather than being sent back
+parry_catch = true
+
 # Speed multiplier applied to a deflected arrow
 parry_deflect_scale = 1.15
 
@@ -289,7 +295,7 @@ parry_deflect_life = 180
 bow_max_ammo = 3
 
 # Time to regenerate one arrow; 0 never does
-bow_regen = 0
+bow_regen = 60
 
 # Spent arrows lie where they land, to be picked back up
 arrow_pickup = false
@@ -308,8 +314,8 @@ arrow_damage = 40
 # which replaces all of it.
 
 [level.arena]
-half_width = 10
-half_height = 7.5
+half_width = 12
+half_height = 8
 spawn_separation = 14
 wrap = { x = true, y = true }
 
@@ -320,85 +326,129 @@ arrow = 8
 terminal_speed = 24
 
 [[level.walls]]
-center = [0, 2]
+center = [-9, 7.5]
+half = [3, 0.5]
+
+[[level.walls]]
+center = [0, 7.5]
 half = [2, 0.5]
 
 [[level.walls]]
-center = [-9.5, -4.5]
-half = [0.5, 1]
+center = [9, 7.5]
+half = [3, 0.5]
 
 [[level.walls]]
-center = [0, -4.5]
-half = [1, 1]
+center = [-11.5, 5.5]
+half = [0.5, 1.5]
 
 [[level.walls]]
-center = [9.5, -4.5]
-half = [0.5, 1]
+center = [11.5, 5.5]
+half = [0.5, 1.5]
+
+[[level.walls]]
+center = [-10, 3]
+half = [2, 1]
+
+[[level.walls]]
+center = [10, 3]
+half = [2, 1]
+
+[[level.walls]]
+center = [-10, -2]
+half = [2, 3]
+
+[[level.walls]]
+center = [10, -2]
+half = [2, 3]
+
+[[level.walls]]
+center = [0, -4]
+half = [2, 1]
+
+[[level.walls]]
+center = [-8, -5.5]
+half = [4, 0.5]
+
+[[level.walls]]
+center = [8, -5.5]
+half = [4, 0.5]
+
+[[level.walls]]
+center = [-8.5, -6.5]
+half = [3.5, 0.5]
+
+[[level.walls]]
+center = [8.5, -6.5]
+half = [3.5, 0.5]
+
+[[level.walls]]
+center = [-9, -7.5]
+half = [3, 0.5]
+
+[[level.walls]]
+center = [0, -7.5]
+half = [2, 0.5]
+
+[[level.walls]]
+center = [9, -7.5]
+half = [3, 0.5]
 
 [[level.platforms]]
-center = [-5, 5.5]
-half_length = 2
-
-[[level.platforms]]
-center = [5, 5.5]
-half_length = 2
-
-[[level.platforms]]
-center = [-6.5, 0.5]
-half_length = 2.5
-
-[[level.platforms]]
-center = [6.5, 0.5]
-half_length = 2.5
-
-[[level.platforms]]
-center = [0, -2.5]
+center = [-5, 6]
 half_length = 3
 
 [[level.platforms]]
-center = [-6, -5.5]
+center = [5, 6]
+half_length = 3
+
+[[level.platforms]]
+center = [0, 1]
+half_length = 4
+
+[[level.platforms]]
+center = [-4, -2]
 half_length = 2
 
 [[level.platforms]]
-center = [6, -5.5]
+center = [4, -2]
 half_length = 2
 
 [[level.spawns]]
-at = [-6.5, -5]
+at = [-5.5, -4.5]
 
 [[level.spawns]]
-at = [6.5, -5]
+at = [5.5, -4.5]
 
 [[level.monster_spawns]]
-at = [-5.5, 6]
+at = [-6.5, 6.5]
 group = "t1"
 
 [[level.monster_spawns]]
-at = [5.5, 6]
+at = [6.5, 6.5]
 group = "t2"
 
 [[level.monster_spawns]]
-at = [-0.5, 3]
+at = [-0.5, 1.5]
 group = "t3"
 
 [[level.monster_spawns]]
-at = [0.5, 3]
+at = [0.5, 1.5]
 group = "t4"
 
 [[level.monster_spawns]]
-at = [-9.5, -1]
+at = [-4.5, -1.5]
 group = "t5"
 
 [[level.monster_spawns]]
-at = [9.5, -1]
+at = [4.5, -1.5]
 group = "t6"
 
 [[level.monster_spawns]]
-at = [-2.5, -7]
+at = [-3.5, -4.5]
 group = "t7"
 
 [[level.monster_spawns]]
-at = [2.5, -7]
+at = [3.5, -4.5]
 group = "t8"
 
 [ability.claw]
@@ -760,10 +810,10 @@ hp = 50
 hits = 1
 contact_damage = 6
 locomotion = "hop"
-move_speed = 7
+move_speed = 4.5
 move_accel = 30
-jump_speed = 10
-hop_interval = 40
+jump_speed = 8
+hop_interval = 80
 brain = "brute"
 aggro_range = 0
 preferred_range = 0
@@ -772,7 +822,7 @@ stomp = "kill"
 stagger = 0
 knockback = 0
 armor = "none"
-turn_time = 8
+turn_time = 16
 abilities = ["splat"]
 
 [monster.wolf]

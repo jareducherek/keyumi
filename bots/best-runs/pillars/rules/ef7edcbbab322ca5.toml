@@ -109,7 +109,7 @@ rival_skill = 0.9
 team = -1
 
 # Gives the player a sword
-has_sword = true
+has_sword = false
 
 # Gives the player a bow
 has_bow = true
@@ -295,7 +295,7 @@ parry_deflect_life = 180
 bow_max_ammo = 3
 
 # Time to regenerate one arrow; 0 never does
-bow_regen = 0
+bow_regen = 60
 
 # Spent arrows lie where they land, to be picked back up
 arrow_pickup = false
@@ -314,8 +314,8 @@ arrow_damage = 40
 # which replaces all of it.
 
 [level.arena]
-half_width = 9
-half_height = 9
+half_width = 10
+half_height = 7.5
 spawn_separation = 14
 wrap = { x = true, y = true }
 
@@ -326,116 +326,122 @@ arrow = 8
 terminal_speed = 24
 
 [[level.walls]]
-center = [-5, 8.5]
+center = [-8.5, 7]
+half = [1.5, 0.5]
+
+[[level.walls]]
+center = [0, 7]
 half = [3, 0.5]
 
 [[level.walls]]
-center = [5, 8.5]
-half = [3, 0.5]
+center = [8.5, 7]
+half = [1.5, 0.5]
 
 [[level.walls]]
-center = [-8.5, 5]
-half = [0.5, 3]
+center = [-9.5, 5]
+half = [0.5, 1.5]
 
 [[level.walls]]
-center = [8.5, 5]
-half = [0.5, 3]
+center = [9.5, 5]
+half = [0.5, 1.5]
 
 [[level.walls]]
-center = [-2.5, 5]
+center = [0, 2]
+half = [2, 0.5]
+
+[[level.walls]]
+center = [-8.5, 1]
+half = [1.5, 0.5]
+
+[[level.walls]]
+center = [8.5, 1]
+half = [1.5, 0.5]
+
+[[level.walls]]
+center = [-9.5, -1]
+half = [0.5, 1.5]
+
+[[level.walls]]
+center = [9.5, -1]
+half = [0.5, 1.5]
+
+[[level.walls]]
+center = [-8.5, -4.5]
 half = [1.5, 1]
 
 [[level.walls]]
-center = [2.5, 5]
+center = [8.5, -4.5]
 half = [1.5, 1]
 
 [[level.walls]]
-center = [-5, 2.5]
-half = [1, 1.5]
+center = [-7.5, -6]
+half = [2.5, 0.5]
 
 [[level.walls]]
-center = [5, 2.5]
-half = [1, 1.5]
+center = [0, -6.5]
+half = [3, 1]
 
 [[level.walls]]
-center = [0, 0]
-half = [1, 1]
+center = [7.5, -6]
+half = [2.5, 0.5]
 
 [[level.walls]]
-center = [-5, -2.5]
-half = [1, 1.5]
+center = [-8.5, -7]
+half = [1.5, 0.5]
 
 [[level.walls]]
-center = [5, -2.5]
-half = [1, 1.5]
+center = [8.5, -7]
+half = [1.5, 0.5]
 
-[[level.walls]]
-center = [-8.5, -5]
-half = [0.5, 3]
+[[level.platforms]]
+center = [-4.5, 4.5]
+half_length = 1.5
 
-[[level.walls]]
-center = [8.5, -5]
-half = [0.5, 3]
+[[level.platforms]]
+center = [4.5, 4.5]
+half_length = 1.5
 
-[[level.walls]]
-center = [-2.5, -5]
-half = [1.5, 1]
-
-[[level.walls]]
-center = [2.5, -5]
-half = [1.5, 1]
-
-[[level.walls]]
-center = [-5, -8.5]
-half = [3, 0.5]
-
-[[level.walls]]
-center = [5, -8.5]
-half = [3, 0.5]
+[[level.platforms]]
+center = [0, -0.5]
+half_length = 3
 
 [[level.spawns]]
-at = [-5.5, -7.5]
+at = [-2.5, -5]
 
 [[level.spawns]]
-at = [5.5, -7.5]
+at = [2.5, -5]
 
 [[level.monster_spawns]]
-at = [-5.5, 6.5]
+at = [-5.5, 5]
 group = "t1"
 
 [[level.monster_spawns]]
-at = [5.5, 6.5]
+at = [5.5, 5]
 group = "t2"
 
 [[level.monster_spawns]]
-at = [-0.5, 2.5]
+at = [-0.5, 3]
 group = "t3"
 
 [[level.monster_spawns]]
-at = [0.5, 2.5]
+at = [0.5, 1]
 group = "t4"
 
 [[level.monster_spawns]]
-at = [-8.5, 0.5]
-group = "t7"
-
-[[level.monster_spawns]]
-at = [8.5, 0.5]
-group = "t8"
-
-[[level.monster_spawns]]
-at = [-0.5, -2.5]
+at = [-8.5, 0]
 group = "t5"
 
 [[level.monster_spawns]]
-at = [0.5, -2.5]
+at = [8.5, 0]
 group = "t6"
 
-[[level.events]]
-at = 600
-every = 600
-warn = 120
-turn_gravity = 90
+[[level.monster_spawns]]
+at = [-5.5, -2]
+group = "t7"
+
+[[level.monster_spawns]]
+at = [5.5, -2]
+group = "t8"
 
 [ability.claw]
 type = "melee"
@@ -796,10 +802,10 @@ hp = 50
 hits = 1
 contact_damage = 6
 locomotion = "hop"
-move_speed = 7
+move_speed = 4.5
 move_accel = 30
-jump_speed = 10
-hop_interval = 40
+jump_speed = 8
+hop_interval = 80
 brain = "brute"
 aggro_range = 0
 preferred_range = 0
@@ -808,7 +814,7 @@ stomp = "kill"
 stagger = 0
 knockback = 0
 armor = "none"
-turn_time = 8
+turn_time = 16
 abilities = ["splat"]
 
 [monster.wolf]

@@ -34,7 +34,7 @@ public:
               const std::string& current);
     [[nodiscard]] bool is_open() const { return open_; }
     // Up and down choose, left and right change (Shift for five steps),
-    // Delete puts one back, the mouse drags a slider and the wheel scrolls;
+    // Delete puts one back, the mouse drags a slider and the wheel chooses;
     // Tab or Esc closes.
     Result update(const MenuInput& nav, GameConfig& config);
     void draw(const GameConfig& config) const;

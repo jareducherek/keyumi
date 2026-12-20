@@ -58,12 +58,28 @@ private:
 void MenuScene::update() {
     Menu& menu = app_.menu;
     lay_out_menu(menu, ui_height());
+    // The Local page's bottom-right button, outside its list of rows.
+    if (menu.page == MenuPage::Local && IsMouseButtonPressed(MOUSE_BUTTON_LEFT) &&
+        CheckCollisionPointRec(ui_mouse(), back_to_players_box(ui_width(), ui_height()))) {
+        go_back();
+        return;
+    }
     app_.update_showcase();
     // While the name row is chosen only the arrows, Enter, and Esc move
     // through the page.
     const MenuInput keys = naming() ? typing_input() : services_.nav;
     const bool pinned = menu_pinned(menu);
     const ListInput input = list_input(keys, menu.list, [&](int place) { return menu_row(place, ui_width(), pinned); });
+    // A click on a setup row's arrow steps it that way, not on.
+    int arrow_step = 0;
+    if (input.clicked && input.pointed >= 0 && input.pointed < static_cast<int>(menu.entries.size())) {
+        const MenuEntry& pointed = menu.entries[static_cast<std::size_t>(input.pointed)];
+        const int position = menu.list.position(input.pointed);
+        if (pointed.adjustable() && position >= 0) {
+            const Rectangle row = menu_row(position, ui_width(), pinned);
+            arrow_step = arrow_pointed(row.x + 18.0f, row.y, row.height, pointed.title, Type::Label);
+        }
+    }
     bool activated = menu.list.update(input, [&](int row) { return menu.row_enabled(row); }) >= 0;
     follow_name_field();
 
@@ -72,8 +88,12 @@ void MenuScene::update() {
     const int left_right = (nav.right ? 1 : 0) - (nav.left ? 1 : 0);
     const MenuEntry current = menu.chosen();
     if (current.adjustable()) {
-        if (left_right != 0) app_.adjust_entry(current, left_right);
-        if (activated) app_.adjust_entry(current, 1);
+        if (arrow_step != 0) {
+            app_.adjust_entry(current, arrow_step);
+        } else {
+            if (left_right != 0) app_.adjust_entry(current, left_right);
+            if (activated) app_.adjust_entry(current, 1);
+        }
         activated = false;
     }
     // Back goes the way you came: from setting a match up to the join
@@ -134,12 +154,19 @@ void MenuScene::activate(const MenuEntry& entry) {
             scenes().push(make_hiscores_scene(app_, board ? board->key : "", false));
             break;
         }
+        case MenuAction::HiscoresBoard: {
+            // The board the setup names, on its own page, where the bots'
+            // times and their replays are a tab away; the index when the
+            // mode has no board.
+            const std::optional<BoardId> board = app_.board_now();
+            scenes().push(make_hiscores_scene(app_, board ? board->key : "", board.has_value()));
+            break;
+        }
         case MenuAction::Replays: scenes().push(make_replays_scene(app_)); break;
         case MenuAction::JoinAddress: scenes().push(make_address_panel(app_)); break;
         case MenuAction::HostLan:
         case MenuAction::JoinLan: app_.go_online(entry.action == MenuAction::HostLan, "lan", kDefaultPort); break;
-        case MenuAction::StartLocal:
-        case MenuAction::StartSpecs: app_.start_local_match(entry); break;
+        case MenuAction::StartLocal: app_.start_local_match(entry); break;
         default: break;
     }
 }

@@ -78,12 +78,12 @@ enum class MenuAction : std::uint8_t {
     Goal,
     Variant,
     Bots,
-    // Starts the match: with the players who joined here, or with the row's
-    // own specs in every seat.
+    // Starts the match with the players who joined here.
     StartLocal,
-    StartSpecs,
     JoinScreen,
     Hiscores,
+    // Hiscores, opened on the page of the board the setup now names.
+    HiscoresBoard,
     Replays,
     Settings,
     Help,
@@ -106,9 +106,6 @@ struct MenuEntry {
     MenuAction action = MenuAction::None;
     // The page an OpenPage row opens.
     MenuPage opens = MenuPage::Top;
-    // Seat 1's spec, then the spec every other seat gets, for StartSpecs.
-    std::string first = "human";
-    std::string others = "bot";
     bool enabled = true;
 
     [[nodiscard]] bool adjustable() const { return action >= MenuAction::Mode && action <= MenuAction::Bots; }
@@ -152,14 +149,15 @@ std::string chosen_bot_spec(const Menu& menu);
 
 void build_menu(Menu& menu, const std::string& ladder_error, const GameConfig& config);
 
-SeatSpecs entry_specs(const MenuEntry& entry);
-
 // Fits the page's rows to a screen this tall, scrolled to keep the chosen
 // one in sight, before it is updated and drawn.
 void lay_out_menu(Menu& menu, int screen_height);
 
 // The box of the row at place `position` on screen, counting down from the top.
 Rectangle menu_row(int position, int screen_width, bool pinned = true);
+// The Local page's "Back to who's playing" button, at the bottom right,
+// outside the menu's list of rows.
+Rectangle back_to_players_box(int screen_width, int screen_height);
 
 void draw_menu(const Menu& menu, const std::string& status, const GameState& preview, const GameConfig& config,
                const Texture2D* logo, const Theme* theme = nullptr);

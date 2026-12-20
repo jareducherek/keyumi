@@ -93,6 +93,41 @@ KEYUMI_TEST(a_run_takes_its_place_among_the_bots) {
     CHECK_EQ(log.table(kTrial, Showing::Bots).size(), std::size_t{1});
 }
 
+KEYUMI_TEST(a_board_shows_one_run_a_bot_its_best) {
+    const std::string bots = temp_path("keyumi_bot_runs_capped.toml");
+    std::ofstream(bots) << "[[runs]]\nboard = \"trials/trial_pillars\"\ntitle = \"Pillars trial\"\nrules = \"0x1234\"\n"
+                           "name = \"Speedrunner\"\nticks = 300\nreplay = \"best-runs/pillars/speedrunner.kreplay\"\n";
+    RunLog log;
+    std::vector<std::string> problems;
+    log.load_bots(bots, problems);
+    CHECK(problems.empty());
+    std::string error;
+    // The same bot again, faster, logged here, then slower: one entry, the
+    // fastest, with its replay, in the bots' table and everyone's alike.
+    RunRecord faster = run(250);
+    faster.humans = 0;
+    faster.name = "Speedrunner";
+    faster.replay = "replays/speedrunner-fast.kreplay";
+    CHECK(log.add(faster, "", error));
+    RunRecord slower = run(400);
+    slower.humans = 0;
+    slower.name = "Speedrunner";
+    CHECK(log.add(slower, "", error));
+    RunRecord other = run(200);
+    other.humans = 0;
+    other.name = "Steady bot";
+    CHECK(log.add(other, "", error));
+    const std::vector<const RunRecord*> bots_only = log.table(kTrial, Showing::Bots, 0);
+    CHECK_EQ(bots_only.size(), std::size_t{2});
+    CHECK_EQ(bots_only[0]->name, std::string("Steady bot"));
+    CHECK_EQ(bots_only[1]->ticks, 250);
+    CHECK_EQ(bots_only[1]->replay, std::string("replays/speedrunner-fast.kreplay"));
+    CHECK_EQ(log.table(kTrial, Showing::Everyone, 0).size(), std::size_t{2});
+    CHECK_EQ(log.par(kTrial)->name, std::string("Steady bot"));
+    // A kept-off run stands where its bot's kept run stands.
+    CHECK_EQ(log.place(slower), 2);
+}
+
 KEYUMI_TEST(only_people_set_bests_and_a_quit_ranks_nowhere) {
     RunLog log;
     std::string error;
@@ -256,7 +291,17 @@ std::vector<const RunRecord*> scan_table(const std::vector<const RunRecord*>& ev
     }
     std::stable_sort(entries.begin(), entries.end(),
                      [&](const RunRecord* a, const RunRecord* b) { return RunLog::better(board, *a, *b); });
-    return entries;
+    // One run a bot, its best, as the log's boards show them.
+    std::vector<const RunRecord*> kept;
+    std::vector<std::string> bots_seen;
+    for (const RunRecord* run : entries) {
+        if (run->bot()) {
+            if (std::find(bots_seen.begin(), bots_seen.end(), run->name) != bots_seen.end()) continue;
+            bots_seen.push_back(run->name);
+        }
+        kept.push_back(run);
+    }
+    return kept;
 }
 
 }  // namespace
@@ -337,10 +382,21 @@ KEYUMI_TEST(kept_answers_match_a_full_scan_as_runs_are_added) {
         const RunRecord& newest = log.runs().back();
         int place = 0;
         if (newest.scored()) {
+            // A bot kept off its board stands where its bot's kept run does.
+            const RunRecord* target = &newest;
+            const std::vector<const RunRecord*> ranked = scan_table(every, newest.board, Showing::Everyone);
+            if (newest.bot()) {
+                for (const RunRecord* other : ranked) {
+                    if (other->bot() && other->name == newest.name) {
+                        target = other;
+                        break;
+                    }
+                }
+            }
             int ahead = 0;
-            for (const RunRecord* other : scan_table(every, newest.board, Showing::Everyone)) {
-                if (other == &newest) break;
-                if (RunLog::better(newest.board, *other, newest)) ++ahead;
+            for (const RunRecord* other : ranked) {
+                if (other == target) break;
+                if (RunLog::better(newest.board, *other, *target)) ++ahead;
             }
             place = ahead + 1;
         }

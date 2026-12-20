@@ -189,18 +189,17 @@ int lone_leader(const Match& now) {
 std::unique_ptr<Scene> make_match_scene(App& app, bool with_menu) { return std::make_unique<MatchScene>(app, with_menu); }
 
 // A match from the menu: with the players who joined here, who wear what
-// they picked on the join screen, or with the row's own specs in every seat.
-void App::start_local_match(const MenuEntry& entry) {
-    const bool local = entry.action == MenuAction::StartLocal;
-    const SeatSpecs specs = local ? local_specs() : entry_specs(entry);
+// they picked on the join screen.
+void App::start_local_match(const MenuEntry& /*entry*/) {
+    const SeatSpecs specs = local_specs();
     for (int seat = 0; seat < kMaxPlayers; ++seat) {
-        const bool picked = local && seat < std::max(join->count(), 1);
+        const bool picked = seat < std::max(join->count(), 1);
         match.chosen_looks[static_cast<std::size_t>(seat)] =
             picked ? services.settings.looks[static_cast<std::size_t>(seat)] : std::nullopt;
     }
     follow_mode();
     start_match(match, specs, services.ladder, config, services.vfx);
-    if (local) count_attempt();
+    count_attempt();
     paused = false;
     accumulator = 0.0;
     scenes.push(make_match_scene(*this));

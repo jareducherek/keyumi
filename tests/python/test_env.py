@@ -7,7 +7,7 @@ import pytest
 from keyumi import GameConfig, load_config, load_configs
 from keyumi._core import ACTION_COMPONENTS, ACTION_SIZES, OBSERVATION_SIZE
 from keyumi.opponents import OpponentPool
-from keyumi.rulesets import CONFIG, SUITES, suite
+from keyumi.rulesets import CONFIG, SUITES, config_keys, suite
 from keyumi.vec_env import KeyumiVecEnv
 
 
@@ -187,3 +187,12 @@ def test_every_suite_loads_and_lays_its_mode_over_each_map():
     assert load_configs(["ffa", "config/modes/duel.toml"])[-1].hash() == load_config(CONFIG / "modes/duel.toml").hash()
     with pytest.raises(ValueError, match="no suite"):
         suite("nonesuch")
+
+
+def test_a_suite_stage_loads_on_its_own():
+    pillars = load_config(CONFIG / "modes/trials.toml", "trial_pillars")
+    assert [config.hash() for config in load_configs(["trials@pillars"])] == [pillars.hash()]
+    assert [config.hash() for config in load_configs(["trials@trial_pillars"])] == [pillars.hash()]
+    assert config_keys(["trials@pillars"]) == ["trials@trial_pillars"]
+    with pytest.raises(ValueError, match="no stage 'nonesuch'"):
+        load_configs(["trials@nonesuch"])

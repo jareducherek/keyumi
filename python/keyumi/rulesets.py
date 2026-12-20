@@ -6,6 +6,7 @@ A tool's ``--config`` takes mode files and suite names side by side:
     --config duel                      the seven duel arenas
     --config ffa config/modes/ffa4.toml
     --config solo                      the coop suite for a party of one
+    --config trials@pillars            one stage of a suite, by its map's name
 
 A suite lays a mode over each of a list of maps, which the map's entrances
 make work for any mode written against named entrance groups, so a policy can
@@ -90,11 +91,40 @@ def suite(name: str) -> list[GameConfig]:
     return configs
 
 
+def suite_entries(spec: str) -> list[tuple[str, str | None]] | None:
+    """The (mode, map) pairs a suite spec names, or None when it names no suite.
+
+    ``trials`` names the whole suite; ``trials@pillars`` names one stage of it,
+    by the stage's name or its map's stem (``pillars`` or ``trial_pillars``).
+    """
+    if spec in SUITES:
+        return SUITES[spec]
+    name, at, stage = spec.partition("@")
+    if not at or name not in SUITES or not stage:
+        return None
+    entries = [(mode, map_) for mode, map_ in SUITES[name]
+               if map_ is not None and stage in (map_, map_.removeprefix("trial_"))]
+    if not entries:
+        raise ValueError(f"no stage {stage!r} in the {name} suite; its stages are "
+                         + ", ".join(map_.removeprefix("trial_") for _, map_ in SUITES[name] if map_))
+    return entries
+
+
 def load_configs(specs: Sequence[str] | None) -> list[GameConfig]:
     """Mode files and suite names, in order; the shipped ruleset when there are none."""
     if not specs:
         return [load_config()]
-    return [config for spec in specs for config in (suite(spec) if spec in SUITES else [load_config(spec)])]
+    configs = []
+    for spec in specs:
+        entries = suite_entries(spec)
+        if entries is None:
+            configs.append(load_config(spec))
+        else:
+            loaded = [load_config(CONFIG / mode, map_) for mode, map_ in entries]
+            if spec in PARTIES:
+                loaded = [with_party(config, PARTIES[spec]) for config in loaded]
+            configs += loaded
+    return configs
 
 
 def config_keys(specs: Sequence[str] | None) -> list[str]:
@@ -104,6 +134,6 @@ def config_keys(specs: Sequence[str] | None) -> list[str]:
         return ["ruleset"]
     keys = []
     for spec in specs:
-        entries = SUITES.get(spec, [(spec, None)])
+        entries = suite_entries(spec) or [(spec, None)]
         keys += [pathlib.Path(mode).stem + (f"@{map}" if map else "") for mode, map in entries]
     return keys

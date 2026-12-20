@@ -66,7 +66,10 @@ by copying the scripted bot and then improve by self-play with PPO, all in
 this repository: the simulation is batched C++ behind a Python environment, so
 training runs on one machine. The bot that plays missions alone is improved by
 an experiment loop that judges every change against the current champion on
-fixed seeds ([docs/metrics.md](docs/metrics.md)).
+fixed seeds ([docs/metrics.md](docs/metrics.md)). The trials have a further
+tier, the Champion speedrunner: a specialist policy a stage, each carried on
+from the Speedrunner's weights on that stage alone, whose best runs head the
+trial hiscores boards (`python -m keyumi.training.specialists` remakes them).
 
 ```bash
 uv sync --extra dev --extra train   # Python 3.11+ and uv

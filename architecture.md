@@ -2094,6 +2094,27 @@ it cleared nearly all of them. `bots/speedrunner.kmlp` is the bracket's
 champion: its best Trials runs are the bots' hiscores, sampled, a run to beat. An
 `mlp:` seat spec takes `@tT` for the temperature, as the tools do.
 
+Above the generalist sits a specialist tier, the Champion speedrunner
+(`keyumi.training.specialists`, `bots/specialists/STAGE.kmlp`): a policy a
+stage, each carried on from the Speedrunner's weights on that stage alone
+(`--config trials@STAGE`). One network for ten stages splits its capacity and
+keeps a layout change's damage (the December 2026 Pillars retune left the
+generalist clearing 47% there); a specialist has one route to learn. Training
+is two phases, because a single annealed run settles on the first adequate
+route: a hot exploratory run (learning rate 1e-4, entropy 0.01, a tick costing
+0.01) whose snapshots are graded on fixed seeds, then an annealed
+consolidation (5e-5, entropy 0.005) from the best snapshot — on Pillars the
+exploratory snapshot was still missing 14% of runs but had found a route a
+second faster than anything settled, and consolidation made it the median.
+The winner is validated on fresh seeds (256 runs, clear share then median
+then best) before it is installed with its provenance in
+`bots/specialists/specialists.toml` and its best validated run is entered on
+its stage's hiscores board, replacing only that tier's entry. As trained in
+December 2026 the tier clears 98 to 100% a stage at medians summing to about
+32 seconds over the ten stages, against the generalist's 65 sampled and 113
+greedy; the cost is the mirror of the duel policies above — a specialist is
+hopeless off its stage, so the tier is ten policies, not one.
+
 ### The scripted bot
 
 The scripted bot is a real opponent, not a placeholder. It targets the nearest

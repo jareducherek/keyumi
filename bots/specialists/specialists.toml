@@ -1,0 +1,103 @@
+# The Champion speedrunner tier: a specialist policy a trial stage, each trained
+# from the shipped Speedrunner's weights by python -m keyumi.training.specialists.
+# median_s and best_s are its validated runs (fresh seeds, after selection).
+
+[crossroads]
+policy = "bots/specialists/crossroads.kmlp"
+source = "runs/specialists/crossroads-tune2/policy-2031616.kmlp"
+validated = "2026-12-20 11:05:44"
+seed = 999
+runs = 256
+clear = 1.0
+median_s = 4.4333
+best_s = 3.9667
+
+[drawbridge]
+policy = "bots/specialists/drawbridge.kmlp"
+source = "runs/specialists/drawbridge-tune/policy-2031616.kmlp"
+validated = "2026-12-20 10:29:57"
+seed = 999
+runs = 256
+clear = 1.0
+median_s = 4.3333
+best_s = 4.15
+
+[ledges]
+policy = "bots/specialists/ledges.kmlp"
+source = "runs/specialists/ledges-tune2/policy-10027008.kmlp"
+validated = "2026-12-20 11:08:38"
+seed = 999
+runs = 256
+clear = 1.0
+median_s = 3.0333
+best_s = 2.8667
+
+[loop]
+policy = "bots/specialists/loop.kmlp"
+source = "runs/specialists/loop-tune/policy-4063232.kmlp"
+validated = "2026-12-20 10:37:59"
+seed = 999
+runs = 256
+clear = 1.0
+median_s = 2.2167
+best_s = 2.0667
+
+[pillars]
+policy = "bots/specialists/pillars.kmlp"
+source = "runs/pillars-consolidate/policy-13041664.kmlp"
+validated = "2026-12-20 11:01:46"
+seed = 999
+runs = 256
+clear = 1.0
+median_s = 3.2667
+best_s = 2.9333
+
+[pinwheel]
+policy = "bots/specialists/pinwheel.kmlp"
+source = "runs/specialists/pinwheel-tune/policy-10027008.kmlp"
+validated = "2026-12-20 10:45:46"
+seed = 999
+runs = 256
+clear = 1.0
+median_s = 2.8833
+best_s = 2.4333
+
+[spire]
+policy = "bots/specialists/spire.kmlp"
+source = "runs/specialists/spire-tune/policy-8060928.kmlp"
+validated = "2026-12-20 10:49:33"
+seed = 999
+runs = 256
+clear = 1.0
+median_s = 2.25
+best_s = 2.15
+
+[sunken_keep]
+policy = "bots/specialists/sunken_keep.kmlp"
+source = "runs/specialists/sunken_keep-tune2/policy-6029312.kmlp"
+validated = "2026-12-20 11:11:51"
+seed = 999
+runs = 256
+clear = 0.9844
+median_s = 2.4167
+best_s = 2.2167
+
+[thornwood]
+policy = "bots/specialists/thornwood.kmlp"
+source = "runs/specialists/thornwood-tune/policy-10027008.kmlp"
+validated = "2026-12-20 10:57:39"
+seed = 999
+runs = 256
+clear = 0.9883
+median_s = 2.6833
+best_s = 2.4167
+
+[yard]
+policy = "bots/specialists/yard.kmlp"
+source = "runs/specialists/yard-tune/policy-10027008.kmlp"
+validated = "2026-12-20 11:01:29"
+seed = 999
+runs = 256
+clear = 1.0
+median_s = 4.3833
+best_s = 3.65

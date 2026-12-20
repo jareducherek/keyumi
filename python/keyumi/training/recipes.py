@@ -136,6 +136,12 @@ RECIPES: dict[str, list[Step]] = {
                                                        "--ent-coef", "0.005", "--anneal",
                                                        "--steps", "60000000", "--snapshot-every", "5000000"]),
     ],
+    # One specialist a trial (keyumi.training.specialists): the speedrunner's weights carried on
+    # stage by stage, each installed under bots/specialists/ and entered on its hiscores board as
+    # the Champion speedrunner. It orchestrates its own runs, so it takes no step arguments.
+    "specialists": [
+        Step("specialists", "specialists", [], always=True),
+    ],
     "ladder": [
         Step("ladder", "build_ladder", ["{runs}/duel", "--full", "--lobby", "{runs}/lobby", "--teams", "{runs}/teams",
                                         "--partner", "{runs}/partner"], always=True),
@@ -195,7 +201,7 @@ def command(step: Step, runs: pathlib.Path, extra: list[str]) -> list[str]:
     resumed = runs / step.resume if step.resume else runs
     args = [arg.format(runs=runs, resumed=resumed, champion=paths.bots_dir() / "solo", config=CONFIG)
             for arg in step.args]
-    if step.tool == "build_ladder":
+    if step.tool in ("build_ladder", "specialists"):
         return args
     run = runs / step.name
     interrupted = run.is_dir() and any(run.iterdir()) and not (run / "final.pt").exists()

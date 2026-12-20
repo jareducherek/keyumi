@@ -44,6 +44,19 @@ ticks = 424
 replay = "best-runs/crossroads/steady-bot.kreplay"
 
 [[runs]]
+board = "trials/trial_crossroads"
+title = "Crossroads trial"
+rules = "0x74ce03d2b751b8b9"
+longer = false
+when = "2026-12-20 11:05:44"
+name = "Champion speedrunner"
+seats = ["bots/specialists/crossroads.kmlp"]
+humans = 0
+outcome = "cleared"
+ticks = 238
+replay = "best-runs/crossroads/champion-speedrunner.kreplay"
+
+[[runs]]
 board = "trials/trial_drawbridge"
 title = "Drawbridge trial"
 rules = "0xc2f1bbc97f9e3bac"
@@ -81,6 +94,19 @@ humans = 0
 outcome = "cleared"
 ticks = 345
 replay = "best-runs/drawbridge/steady-bot.kreplay"
+
+[[runs]]
+board = "trials/trial_drawbridge"
+title = "Drawbridge trial"
+rules = "0xc2f1bbc97f9e3bac"
+longer = false
+when = "2026-12-20 10:29:57"
+name = "Champion speedrunner"
+seats = ["bots/specialists/drawbridge.kmlp"]
+humans = 0
+outcome = "cleared"
+ticks = 249
+replay = "best-runs/drawbridge/champion-speedrunner.kreplay"
 
 [[runs]]
 board = "trials/trial_ledges"
@@ -122,6 +148,19 @@ ticks = 313
 replay = "best-runs/ledges/steady-bot.kreplay"
 
 [[runs]]
+board = "trials/trial_ledges"
+title = "Ledges trial"
+rules = "0xf176aee899eef4ec"
+longer = false
+when = "2026-12-20 11:08:38"
+name = "Champion speedrunner"
+seats = ["bots/specialists/ledges.kmlp"]
+humans = 0
+outcome = "cleared"
+ticks = 172
+replay = "best-runs/ledges/champion-speedrunner.kreplay"
+
+[[runs]]
 board = "trials/trial_loop"
 title = "Loop trial"
 rules = "0x13a56efb8bf1c96e"
@@ -159,6 +198,19 @@ humans = 0
 outcome = "cleared"
 ticks = 299
 replay = "best-runs/loop/steady-bot.kreplay"
+
+[[runs]]
+board = "trials/trial_loop"
+title = "Loop trial"
+rules = "0x13a56efb8bf1c96e"
+longer = false
+when = "2026-12-20 10:37:59"
+name = "Champion speedrunner"
+seats = ["bots/specialists/loop.kmlp"]
+humans = 0
+outcome = "cleared"
+ticks = 124
+replay = "best-runs/loop/champion-speedrunner.kreplay"
 
 [[runs]]
 board = "trials/trial_pillars"
@@ -200,6 +252,19 @@ ticks = 319
 replay = "best-runs/pillars/steady-bot.kreplay"
 
 [[runs]]
+board = "trials/trial_pillars"
+title = "Pillars trial"
+rules = "0xef7edcbbab322ca5"
+longer = false
+when = "2026-12-20 11:01:46"
+name = "Champion speedrunner"
+seats = ["bots/specialists/pillars.kmlp"]
+humans = 0
+outcome = "cleared"
+ticks = 176
+replay = "best-runs/pillars/champion-speedrunner.kreplay"
+
+[[runs]]
 board = "trials/trial_pinwheel"
 title = "Pinwheel trial"
 rules = "0xdb0fb443ef94f74a"
@@ -237,6 +302,19 @@ humans = 0
 outcome = "cleared"
 ticks = 349
 replay = "best-runs/pinwheel/steady-bot.kreplay"
+
+[[runs]]
+board = "trials/trial_pinwheel"
+title = "Pinwheel trial"
+rules = "0xdb0fb443ef94f74a"
+longer = false
+when = "2026-12-20 10:45:46"
+name = "Champion speedrunner"
+seats = ["bots/specialists/pinwheel.kmlp"]
+humans = 0
+outcome = "cleared"
+ticks = 146
+replay = "best-runs/pinwheel/champion-speedrunner.kreplay"
 
 [[runs]]
 board = "trials/trial_spire"
@@ -278,6 +356,19 @@ ticks = 334
 replay = "best-runs/spire/steady-bot.kreplay"
 
 [[runs]]
+board = "trials/trial_spire"
+title = "Spire trial"
+rules = "0x5ff6c9e9d8b694d4"
+longer = false
+when = "2026-12-20 10:49:33"
+name = "Champion speedrunner"
+seats = ["bots/specialists/spire.kmlp"]
+humans = 0
+outcome = "cleared"
+ticks = 129
+replay = "best-runs/spire/champion-speedrunner.kreplay"
+
+[[runs]]
 board = "trials/trial_sunken_keep"
 title = "Sunken Keep trial"
 rules = "0xf59c6d1e5e6b8be9"
@@ -315,6 +406,19 @@ humans = 0
 outcome = "cleared"
 ticks = 309
 replay = "best-runs/sunken_keep/steady-bot.kreplay"
+
+[[runs]]
+board = "trials/trial_sunken_keep"
+title = "Sunken Keep trial"
+rules = "0xf59c6d1e5e6b8be9"
+longer = false
+when = "2026-12-20 11:11:51"
+name = "Champion speedrunner"
+seats = ["bots/specialists/sunken_keep.kmlp"]
+humans = 0
+outcome = "cleared"
+ticks = 133
+replay = "best-runs/sunken_keep/champion-speedrunner.kreplay"
 
 [[runs]]
 board = "trials/trial_thornwood"
@@ -356,6 +460,19 @@ ticks = 232
 replay = "best-runs/thornwood/steady-bot.kreplay"
 
 [[runs]]
+board = "trials/trial_thornwood"
+title = "Thornwood trial"
+rules = "0xc903a8f786f08655"
+longer = false
+when = "2026-12-20 10:57:39"
+name = "Champion speedrunner"
+seats = ["bots/specialists/thornwood.kmlp"]
+humans = 0
+outcome = "cleared"
+ticks = 145
+replay = "best-runs/thornwood/champion-speedrunner.kreplay"
+
+[[runs]]
 board = "trials/trial_yard"
 title = "Yard trial"
 rules = "0xb69a61570bf0e317"
@@ -393,3 +510,16 @@ humans = 0
 outcome = "cleared"
 ticks = 430
 replay = "best-runs/yard/steady-bot.kreplay"
+
+[[runs]]
+board = "trials/trial_yard"
+title = "Yard trial"
+rules = "0xb69a61570bf0e317"
+longer = false
+when = "2026-12-20 11:01:29"
+name = "Champion speedrunner"
+seats = ["bots/specialists/yard.kmlp"]
+humans = 0
+outcome = "cleared"
+ticks = 219
+replay = "best-runs/yard/champion-speedrunner.kreplay"
